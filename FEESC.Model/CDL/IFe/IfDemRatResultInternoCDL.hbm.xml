@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfDemRatResultInternoCDL" table="SIATUBLU.IF_DEM_RAT_RESULT_INTERNO" lazy="false">
+    <id name="Id" column="ID_IF_DEM_RAT_RESULT_INTERNO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_DEM_RAT_RESULT_INTERNO</param>
+      </generator>
+    </id>
+    <property name="CodDepe" column="COD_DEPE" type="System.String" />
+    <property name="AnoMesCmpe" column="ANO_MES_CMPE" type="System.String" />
+    <property name="DescRate" column="DESC_RATE" type="System.String" />
+    <property name="ValrRate" column="VALR_RATE" type="System.Int32" />
+    <many-to-one class="IfEventoContabilCDL" name="IfEventoContabil" column="ID_IF_EVENTO_CONTABIL" />
+    <property name="DataHoraInclusao" column="DATA_HORA_INCLUSAO" type="System.DateTime" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.PessoaPjContribuinteCDL" name="PessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" />
+    <many-to-one class="IfTipoPartidaCDL" name="IfTipoPartida" column="ID_IF_TIPO_PARTIDA" />
+  </class>
+</hibernate-mapping>

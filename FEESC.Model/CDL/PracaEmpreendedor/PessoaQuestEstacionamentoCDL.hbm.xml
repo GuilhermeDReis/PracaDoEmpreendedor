@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.PracaEmpreendedor" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PessoaQuestEstacionamentoCDL" table="SIATUBLU.PESSOA_QUEST_ESTACIONAMENTO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_PESSOA_QUEST_ESTACIONAMENTO</param>
+      </generator>
+    </id>
+    <property name="IdPessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" type="System.Int32" />
+    <property name="Pergunta" column="PERGUNTA" type="System.String" />
+    <property name="Resposta" column="RESPOSTA" type="System.String" />
+    <property name="PerguntaSomatoria" column="PERGUNTA_SOMATORIA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

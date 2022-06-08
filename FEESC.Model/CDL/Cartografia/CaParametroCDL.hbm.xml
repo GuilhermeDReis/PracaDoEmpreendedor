@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaParametroCDL" table="FEESC.CA_PARAMETRO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_PARAMETRO</param>
+      </generator>
+    </id>
+    <property name="Campo" column="CAMPO" type="System.String" />
+    <property name="Valor" column="VALOR" type="System.String" />
+  </class>
+</hibernate-mapping>

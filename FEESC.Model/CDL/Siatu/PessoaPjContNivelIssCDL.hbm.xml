@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PessoaPjContNivelIssCDL" table="SIATUBLU.PESSOA_PJ_CONT_NIVEL_ISS" lazy="false">
+    <id name="Id" column="ID_PESSOA_PJ_CONT_NIVEL_ISS" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_PESSOA_PJ_CONT_NIVEL_ISS</param>
+      </generator>
+    </id>
+    <property name="QtdPessoas" column="QTD_PESSOAS" type="System.Double" />
+    <many-to-one class="PessoaPjContribuinteCDL" name="PessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" />
+    <many-to-one class="PessoaNivelIssCDL" name="PessoaNivelIss" column="ID_PESSOA_NIVEL_ISS" />
+  </class>
+</hibernate-mapping>

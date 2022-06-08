@@ -1,0 +1,36 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ReceitaLiberacaoTipoCDL" table="VS_RECEITA_LIBERACAO_TIPO" lazy="false" dynamic-update="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VSRLIT</param>
+      </generator>
+    </id>
+    <many-to-one class="ReceitaLiberacaoCDL" name="ReceitaLiberacao" column="ID_RECEITA_LIBERACAO" />    
+    <property name="NumInicio" column="NUM_INICIO" type="System.Int32" />
+    <property name="NumFinal" column="NUM_FINAL" type="System.Int32" />
+    <many-to-one class="ReceitaTipoCDL" name="ReceitaTipo" column="ID_RECEITA_TIPO" />    
+  </class>
+  <sql-query name="SelectLiberacaoIntervalo">
+    <return alias="alvara"  class="AlvaraSanitarioCDL"></return>
+    select
+    alv.id as {alvara.Id},
+    alv.id_pessoa as {alvara.Pessoa},
+    alv.exercicio as {alvara.Exercicio},
+    alv.data_emissao as {alvara.DataEmissao},
+    alv.data_validade as {alvara.DataValidade},
+    alv.data_peticao as {alvara.DataPeticao},
+    alv.id_tipo_processo as {alvara.TipoProcesso},
+    alv.id_imovel_unidade as {alvara.ImovelUnidade},
+    alv.obs as {alvara.Obs},
+    alv.id_processo as {alvara.Processo},
+    alv.projeto_aprovado as {alvara.ProjetoAprovado}
+    from VS_alvara_sanitario alv
+    where alv.id =
+    (select alv1.id
+    from VS_alvara_sanitario alv1
+    where alv1.id_pessoa = ?
+    and alv1.data_validade = (SELECT (MAX(ALV3.Data_Validade))
+    FROM VS_ALVARA_SANITARIO ALV3
+    WHERE ALV3.ID_PESSOA = ALV1.ID_PESSOA))
+  </sql-query>
+</hibernate-mapping>

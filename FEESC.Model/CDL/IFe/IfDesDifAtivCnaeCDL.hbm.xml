@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfDesDifAtivCnaeCDL" table="SIATUBLU.IF_DES_DIF_ATIV_CNAE" lazy="false">
+    <id name="Id" column="ID_IF_DES_DIF_ATIV_CNAE" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_DES_DIF_ATIV_CNAE</param>
+      </generator>
+    </id>
+    <many-to-one name="ObjIfDesDif"  class="IfDesDifCDL" column="ID_IF_DES_DIF"></many-to-one>    
+    <property name="Aliquota" column="ALIQUOTA" type="System.Decimal" />
+    <property name="ValorFaturado" column="VALOR_FATURADO" type="System.Decimal" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.FiscalizServicoCDL" name="FiscalizServico" column="ID_FISCALIZ_SERVICO"/>
+    <many-to-one class="FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL" name="AtividadeEconomicaCNAE" column="ID_ATIVIDADE_ECONOMICA_CNAE"/>    
+  </class>
+</hibernate-mapping>

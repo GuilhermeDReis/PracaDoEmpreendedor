@@ -1,0 +1,85 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProcessoCDL" table="SIATUBLU.PROCESSO" lazy="false">
+    <id name="Id" column="ID_PROCESSO"  >
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_PROCESSO</param>
+      </generator>
+    </id>
+    <property name="Numero" column="NUMERO"  />
+    <property name="DataAbertura" column="DATA_ABERTURA"  />
+    <property name="DataEncerramento" column="DATA_ENCERRAMENTO"  />
+    <property name="IdPessoa" column="ID_PESSOA"   />
+    <property name="IdPessoaProprietImov" column="ID_PESSOA_PROPRIET_IMOV"   />
+    <property name="IdPessoaResponExecObra" column="ID_PESSOA_RESPON_EXEC_OBRA"   />
+    <property name="IdImovelTipoUso" column="ID_IMOVEL_TIPO_USO"   />
+    <property name="NroPavimentos" column="NRO_PAVIMENTOS"   />
+    <property name="NroAptos" column="NRO_APTOS"   />
+    <property name="NroSalas" column="NRO_SALAS"   />
+    <property name="NroUnidades" column="NRO_UNIDADES"   />
+    <property name="NroAprovacao" column="NRO_APROVACAO"   />
+    <property name="ResponTecnico" column="RESPON_TECNICO"   />
+    <property name="AreaExistente" column="AREA_EXISTENTE"   />
+    <property name="AreaDemolicao" column="AREA_DEMOLICAO"   />
+    <property name="DataAprovacao" column="DATA_APROVACAO"   />
+    <property name="DataHabitese" column="DATA_HABITESE"   />
+    <property name="IdImovel" column="ID_IMOVEL"   />
+    <property name="NroIncra" column="NRO_INCRA"   />
+    <property name="AreaConstrucao" column="AREA_CONSTRUCAO"   />
+    <property name="DataHabiteseExistente" column="DATA_HABITESE_EXISTENTE"   />
+    <property name="NroSubsolos" column="NRO_SUBSOLOS"   />
+    <property name="NroBlocos" column="NRO_BLOCOS"   />
+    <property name="DiferencaArea" column="DIFERENCA_AREA"   />
+    <property name="AreaAprovAnterior" column="AREA_APROV_ANTERIOR"   />
+    <property name="AreaConstrResidencial" column="AREA_CONSTR_RESIDENCIAL"   />
+    <property name="AreaConstrComercial" column="AREA_CONSTR_COMERCIAL"   />
+    <property name="AreaConstrIndustrial" column="AREA_CONSTR_INDUSTRIAL"   />
+    <property name="MotivoPedido" column="MOTIVO_PEDIDO"   />
+    <property name="ModificativoProjNro" column="MODIFICATIVO_PROJ_NRO"   />
+    <property name="AprovacaoAnterior" column="APROVACAO_ANTERIOR"   />
+    <property name="NroHabitese" column="NRO_HABITESE"   />
+    <property name="AreaConstrucaoReformar" column="AREA_CONSTRUCAO_REFORMAR"   />
+    <property name="FrenteTerreno" column="FRENTE_TERRENO"   />
+    <property name="Alinhamento" column="ALINHAMENTO"/>
+    <property name="AlinhamentoEixo" column="ALINHAMENTO_EIXO"/>
+    <property name="AreaTerreno" column="AREA_TERRENO"/>
+    <property name="NroParcelas" column="NRO_PARCELAS"/>
+    <property name="AreaPlacas" column="AREA_PLACAS"/>
+    <property name="NroCopias" column="NRO_COPIAS"/>
+    <property name="NroCertidao" column="NRO_CERTIDAO"/>
+    <property name="Vlr" column="VLR"   />
+    <property name="AreaResidencial" column="AREA_RESIDENCIAL"   />
+    <property name="AreaComIndHabColetiva" column="AREA_COM_IND_HAB_COLETIVA"   />
+    <property name="AreaModificadaReformada" column="AREA_MODIFICADA_REFORMADA"   />
+    <property name="AreaAumentoResidencial" column="AREA_AUMENTO_RESIDENCIAL"   />
+    <property name="AreaAumentoComIndHab" column="AREA_AUMENTO_COM_IND_HAB"   />
+    <property name="AreaComercial" column="AREA_COMERCIAL"   />
+    <property name="AreaIndustrial" column="AREA_INDUSTRIAL"   />
+    <property name="AreaResidenHabColetiva" column="AREA_RESIDEN_HAB_COLETIVA"   />
+    <property name="AreaAumentoComercial" column="AREA_AUMENTO_COMERCIAL"   />
+    <property name="AreaAumentoIndustrial" column="AREA_AUMENTO_INDUSTRIAL"   />
+    <property name="AreaAumentoResHabColetiva" column="AREA_AUMENTO_RES_HAB_COLETIVA"   />
+    <property name="AreaModifRefResidencial" column="AREA_MODIF_REF_RESIDENCIAL"   />
+    <property name="AreaModifRefComercial" column="AREA_MODIF_REF_COMERCIAL"   />
+    <property name="AreaModifRefIndustrial" column="AREA_MODIF_REF_INDUSTRIAL"   />
+    <property name="Vlr2" column="VLR2"   />
+    <property name="NroDias" column="NRO_DIAS"   />
+    <property name="NroDiasXNroVagas" column="NRO_DIAS_X_NRO_VAGAS"   />
+    <property name="AreaAtualMenosDimin" column="AREA_ATUAL_MENOS_DIMIN"   />
+    <property name="IdCaractSubitMatConstrucao" column="ID_CARACT_SUBIT_MAT_CONSTRUCAO"   />
+    <property name="IdCaractSubitCobertura" column="ID_CARACT_SUBIT_COBERTURA"   />
+    <property name="AreaModifRefResHabColeti" column="AREA_MODIF_REF_RES_HAB_COLETI"   />
+    <property name="ChaveErpProtocolo" column="CHAVE_ERP_PROTOCOLO"   />
+    <property name="NroProcessoConsulta" column="NRO_PROCESSO_CONSULTA"   />
+    <property name="IdCaractSubit2Cobertura" column="ID_CARACT_SUBIT2_COBERTURA"   />
+    <property name="IdCaractSubit2Construcao" column="ID_CARACT_SUBIT2_CONSTRUCAO"   />
+    <property name="Exercicio" column="EXERCICIO" />
+    <property name="OrigemGravacao" column="ORIGEM_GRAVACAO"   />
+    <property name="PossuiHabitese" column="POSSUI_HABITESE"  />
+    <property name="NumeroAtends" column="NUMERO_ATENDS"   />
+    <property name="IdProcessoVinculoRespon" column="ID_PROCESSO_VINCULO_RESPON"   />
+    <property name="IdItbiNivel" column="ID_ITBI_NIVEL" />
+    <property name="IdItbiPessoa" column="ID_ITBI_PESSOA" />
+    <property name="IdImovelPatrimonio" column="ID_IMOVEL_PATRIMONIO" />
+    
+  </class>
+</hibernate-mapping>

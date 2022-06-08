@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmConsemaCnaeCDL" table="FEESC.FM_CONSEMA_CNAE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_CONSEMA_CNAE</param>
+      </generator>
+    </id>
+    <many-to-one class="FmConsemaCDL" name="Consema" column="ID_CONSEMA" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL" name="Cnae" column="ID_CNAE" />
+  </class>
+</hibernate-mapping>

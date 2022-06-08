@@ -1,0 +1,21 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsAutorizacaoVacinacaoCDL" table="FEESC.VS_AUTORIZACAO_VACINACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_AUTORIZACAO_VACINACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="ViPessoaPfPjSiatuCDL" name="Pessoa" column="ID_PESSOA" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="UsuarioAutorizacao" column="ID_USUARIO_AUTORIZACAO" />
+    <!---<many-to-one class="FEESC.Model.CDL.Siatu.LogradouroCDL, FEESC.Model" name="Logradouro" column="ID_LOGRADOURO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.BairroCDL, FEESC.Model" name="Bairro" column="ID_BAIRRO" />
+    <property name="Numero" column="NUMERO" type="System.Int32" />-->
+    <property name="Endereco" column="ENDERECO" type="System.String" />
+    <property name="RelacaoFuncionarios" column="RELACAO_FUNCIONARIOS" type="System.String" />
+    <property name="DataVacinacao" column="DATA_VACINACAO" type="System.DateTime" />
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL, FEESC.Model" name="Processo" column="ID_PROCESSO" />
+    <property name="RequerenteOutraCidade" column="REQUERENTE_OUTRA_CIDADE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="RelacaoResponsaveisAlvara" column="RELACAO_RESPONSAVEIS_ALVARA" type="System.String" />
+  </class>
+</hibernate-mapping>

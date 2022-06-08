@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Faema" 
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnSetorDocEntregaCDL" table="FEESC.GN_SETOR_DOC_ENTREGA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_SETOR_DOC_ENTREGA</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="Setor" column="ID_SETOR" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorDocInicial" column="ID_SETOR_DOC_INICIAL" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorDocAdicional" column="ID_SETOR_DOC_ADICIONAL" />
+    <property name="OrientacaoSetorInicial" column="ORIENTACAO_SETOR_INICIAL" type="System.String" />
+    <property name="OrientacaoSetorAdicional" column="ORIENTACAO_SETOR_ADICIONAL" type="System.String" />
+  </class>
+</hibernate-mapping>

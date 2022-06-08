@@ -1,0 +1,24 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Secretaria" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaSefazCnaeSelecionadoCDL" table="FEESC.CA_SEFAZ_CNAE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SEFAZ_CNAE_SECUNDARIO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL" name="Cnae" column="ID_CNAE" />
+    <many-to-one class="CaSefazCDL" name="Sefaz" column="ID_SEFAZ" />
+    <property name="CnaeLocal" column="CNAE_LOCAL" />
+    <property name="CnaeSomenteEscritorio" column="CNAE_SOMENTE_ESCRITORIO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="EstabeleceLocalConsulta" column="ESTABELECE_LOCAL_CONSULTA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL"></property>
+    <property name="Primario" column="PRIMARIO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL"></property>
+    
+    <many-to-one name="Mei" column="id_atividade_mei" class="FEESC.Model.CDL.Cartografia.Consultas.Estabelecer.CaAtividadeMeiCDL"></many-to-one>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaQuestionarioRespostaCDL" column="ID_QUESTIONARIO_RESPOSTA" name="RespostaCNAE"></many-to-one>
+    <many-to-one class="FEESC.Model.CDL.Siatu.AtividadeCnaeAuxiliarCDL" column="ID_CNAE_AUXILIAR" name="AtividadeAuxiliar"></many-to-one>
+    
+    <bag name="AtividadesAuxiliares" table="CA_SEFAZ_ATIVIDADE_AUXILIAR" lazy="true" inverse="true" >
+      <key column="ID_CA_SEFAZ_CNAE"></key>
+      <many-to-many column="ID_ATIVIDADE_AUXILIAR" class="FEESC.Model.CDL.Siatu.AtividadeCnaeAuxiliarCDL"/>
+    </bag>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,35 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FichaHomologadoCDL" table="SIATUBLU.FICHA_HOMOLOGADO" lazy="false">
+    <id name="Id" column="ID_FICHA_HOMOLOGADO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_FICHA_HOMOLOGADO</param>
+      </generator>
+    </id>
+    <property name="NumeroAutuacao" column="NUMERO_AUTUACAO" type="System.String" />
+    <property name="NumeroNotificacao" column="NUMERO_NOTIFICACAO" type="System.Int32" />
+    <property name="NumeroInscricao" column="NUMERO_INSCRICAO" type="System.String" />
+    <property name="Livro" column="LIVRO" type="System.String" />
+    <property name="Folha" column="FOLHA" type="System.String" />
+    <property name="DataInscricao" column="DATA_INSCRICAO" type="System.DateTime" />
+    <property name="NumeroOriginal" column="NUMERO_ORIGINAL" type="System.String" />
+    <property name="ValorTributo" column="VALOR_TRIBUTO" type="System.Int32" />
+    <property name="ValorMultaInfracao" column="VALOR_MULTA_INFRACAO" type="System.Double" />
+    <property name="ValorMultaNotificacao" column="VALOR_MULTA_NOTIFICACAO" type="System.Double" />
+    <property name="ValorJuros" column="VALOR_JUROS" type="System.Double" />
+    <property name="ValorCorrecao" column="VALOR_CORRECAO" type="System.Double" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <property name="DataAceite" column="DATA_ACEITE" type="System.DateTime" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="VlrTributoLancado" column="VLR_TRIBUTO_LANCADO" type="System.Double" />
+    <property name="VlrMultaInfracaoLancado" column="VLR_MULTA_INFRACAO_LANCADO" type="System.Double" />
+    <property name="VlrMultaNotificacaoLancado" column="VLR_MULTA_NOTIFICACAO_LANCADO" type="System.Double" />
+    <property name="VlrJurosLancado" column="VLR_JUROS_LANCADO" type="System.Double" />
+    <property name="VlrCorrecaoLancado" column="VLR_CORRECAO_LANCADO" type="System.Double" />
+    <property name="ValorJurosDa" column="VALOR_JUROS_DA" type="System.Double" />
+    <property name="VlrJurosDaLancado" column="VLR_JUROS_DA_LANCADO" type="System.Double" />
+    <property name="ValorPago" column="VALOR_PAGO" type="System.Double" />
+    <property name="ValorJurosMora" column="VALOR_JUROS_MORA" type="System.Double" />
+    <property name="Aliquota" column="ALIQUOTA" type="System.Double" />
+    <property name="DtAtualizacao" column="DT_ATUALIZACAO" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

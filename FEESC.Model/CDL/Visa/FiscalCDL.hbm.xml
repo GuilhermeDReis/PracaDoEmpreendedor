@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FiscalCDL" table="VS_FISCAL" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VSFISC</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Siatu.UsuarioCDL" name="Usuario" column="ID_USUARIO"/>
+    <many-to-one class="FEESC.Framework.CDL.SisAplicacaoCDL" name="Aplicacao" column="ID_APLICACAO" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="DataHoraInativacao" column="DATA_HORA_INATIVACAO" />
+    <property name="ObsInativacao" column="OBS_INATIVACAO" />
+    <many-to-one class="FEESC.Model.CDL.Faema.GnTipoFiscalCDL" name="TipoFiscal" column="ID_TIPO_FISCAL"/>   
+
+  </class>
+</hibernate-mapping>

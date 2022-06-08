@@ -1,0 +1,13 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ImovelProprietarioCDL" table="siatublu.IMOVEL_PROPRIETARIO" lazy="false">    
+    <id name="Id" column="ID_IMOVEL_PROPRIETARIO">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IMOVEL_PROPRIETARIO</param>
+      </generator>
+    </id>
+    <many-to-one name="Pessoa" class="ViPessoaTodasCDL" column="ID_PESSOA" />
+    <many-to-one name="Imovel" class="ViImovelCDL" column="ID_IMOVEL" />
+    <property name="Percentual" column="PERCENTUAL" />
+    <property name="Principal" column="PRINCIPAL" />
+  </class>
+</hibernate-mapping>

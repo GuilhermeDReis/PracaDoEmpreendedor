@@ -1,0 +1,29 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ISSParcelamentoCDL" table="SIATUBLU.ISS_PARCELAMENTO" lazy="false">
+    <id name="Id" column="ID_ISS_PARCELAMENTO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">siatublu.SQ_ISS_PARCELAMENTO</param>
+      </generator>
+    </id>
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="DataGeracao" column="DATA_GERACAO" type="System.DateTime" />
+    <property name="QtdParcelas" column="QTD_PARCELAS" type="System.Int32" />
+    <property name="VlrTotal" column="VLR_TOTAL" type="System.Double" />
+    <property name="DataVenc1aParcela" column="DATA_VENC_1A_PARCELA" type="System.DateTime" />
+    <property name="NumeroDam" column="NUMERO_DAM" type="System.String" />
+    <property name="Abatimento" column="ABATIMENTO" type="System.Double" />
+    <many-to-one class="LancamentoCDL" name="Lancamento" column="ID_LANCAMENTO" />
+    <many-to-one class="FiscalizacaoCDL" name="Fiscalizacao" column="ID_FISCALIZACAO" />
+    <many-to-one class="ISSParcSituacaoCDL" name="ISSParcSituacao" column="ID_ISS_PARC_SITUACAO" />
+    <many-to-one class="ISSParcSituacaoMotivoCDL" name="ISSParcSituacaoMotivo" column="ID_ISS_PARC_SITUACAO_MOTIVO" />
+    <many-to-one class="UsuarioCDL" name="Usuario" column="ID_USUARIO" />
+    <many-to-one class="TributoCDL" name="Tributo" column="ID_TRIBUTO" />
+    <property name="Temp" column="TEMP" type="System.Int32" />
+    <property name="EhParcEspSimNacional" column="EH_PARC_ESP_SIM_NACIONAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="MotivSimNacional" column="MOTIV_SIM_NACIONAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="IdTipoParcelamento" column="ID_TIPO_PARCELAMENTO" type="System.Int32" />
+    <property name="VlrDescJuros" column="VLR_DESC_JUROS" type="System.Double" />
+    <property name="VlrDescMulta" column="VLR_DESC_MULTA" type="System.Double" />
+  </class>
+</hibernate-mapping>

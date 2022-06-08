@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas.Estabelecer" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaConsultaDireitoAdquiridoCDL" table="FEESC.CA_CONSULTA_DIREITO_ADQUIRIDO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_CONSULTA_DIREITO_ADQ</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaConsultaCDL" name="Consulta" column="ID_CONSULTA" />
+    <many-to-one class="CaDireitoAdquiridoCDL" name="DireitoAdquirido" column="ID_DIREITO_ADQUIRIDO" />
+  </class>
+</hibernate-mapping>

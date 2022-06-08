@@ -1,0 +1,45 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViLoteCDL" table="siatublu.VI_LOTE" lazy="false" mutable="false">
+    <id name="Id" column="ID_LOTE">
+      <generator class="assigned"/>
+    </id>
+    <property column="AREA_TERRENO" name="AreaTerreno" />
+    <property column="ID_ZONA_FISCAL_SETOR" name="IdZonaFiscalSetor" />
+    <property column="ZONA_FISCAL" name="ZonaFiscal" />
+    <property column="SETOR" name="Setor" />
+    <property column="TESTADA_PRINCIPAL" name="TestadaPrincipal" />
+    <property column="MEDIDA_TESTADA2" name="MedidaTestada2" />
+    <property column="MEDIDA_TESTADA3" name="MedidaTestada3" />
+    <property column="MEDIDA_TESTADA4" name="MedidaTestada4" />
+    <property column="SITUACAO" name="Situacao" />
+    <property column="TOPOGRAFIA" name="Topografia" />
+    <property column="PEDOLOGIA" name="Pedologia" />
+    <property column="QUOTA_INUNDACAO" name="QuotaInundacao" />
+    <property column="GEOMETRIA" name="Geometria" />
+    <property column="CALCADA" name="Calcada" />
+    <property column="ID_QUADRA" name="IdQuadra" />
+    <property column="VIA_PUBLICA_PROJ" name="ViaPublicaProj" />
+    <property column="ID_LOTE_LIMITE" name="IdLoteLimite" />
+    <property column="LIMITE" name="Limite" />
+    <property column="ID_LOTE_IRREGULARIDADE" name="IdLoteIrregularidade" />
+    <property column="IRREGULARIDADE" name="Irregularidade" />
+    <property column="ID_LOTE_OCUPACAO" name="IdLoteOcupacao" />
+    <property column="TIPO_OCUPACAO" name="TipoOcupacao" />
+    <property column="ID_LOTE_CALCADA" name="IdLoteCalcada" />
+    <property column="LOTE_CALCADA" name="LoteCalcada" />
+    <property column="ID_LOTE_TIPO_INSERCAO" name="IdLoteTipoInsercao" />
+    <property column="TIPO_INSERCAO" name="TipoInsercao" />    
+    <many-to-one name="LogradouroTestada1" class="LogradouroCDL" column="ID_LOGRADOURO_TESTADA1"/>
+    <many-to-one name="LogradouroTestada2" class="LogradouroCDL" column="ID_LOGRADOURO_TESTADA2"/>
+    <many-to-one name="LogradouroTestada3" class="LogradouroCDL" column="ID_LOGRADOURO_TESTADA3"/>
+    <many-to-one name="LogradouroTestada4" class="LogradouroCDL" column="ID_LOGRADOURO_TESTADA4"/>  
+    <property column="NUMERO_INSCRICOES" name="NumeroInscricoes" />
+    <property column="PERCENTUAL_AREA_RURAL" name="PercentualAreaRural" />
+    <property column="PERCENTUAL_AREA_URBANA" name="PercentualAreaUrbana" />
+    <property column="ID_LOTEAMENTO" name="IdLoteamento" />
+    <property column="LOTEAMENTO" name="Loteamento" />
+    <property column="LOTEAMENTO_LOTE" name="LoteamentoLote" />
+    <property column="LOTEAMENTO_QUADRA" name="LoteamentoQuadra" />
+    <property column="ACUMULO_METRICO" name="AcumuloMetrico" />
+  </class>  
+</hibernate-mapping>

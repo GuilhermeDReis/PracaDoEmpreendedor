@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaCadastroAvisoAplicacaoCDL" table="FEESC.CA_CADASTRO_AVISO_APLICACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_CA_CADASTRO_AVISO_APLICACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="CaCadastroAvisoCDL" name="Aviso" column="ID_AVISO" />
+    <many-to-one class="FEESC.Framework.CDL.SisAplicacaoCDL" name="Aplicacao" column="ID_APLICACAO" />
+  </class>
+</hibernate-mapping>

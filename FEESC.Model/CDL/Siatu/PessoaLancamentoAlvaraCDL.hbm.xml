@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PessoaLancamentoAlvaraCDL" table="SIATUBLU.PESSOA_LANCAMENTO_ALVARA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_PESSOA_LANCAMENTO_ALVARA</param>
+      </generator>
+    </id>
+    <property name="IdLancamento" column="ID_LANCAMENTO" type="System.Int32" />
+    <property name="IdPessoa" column="ID_PESSOA" type="System.Int32" />
+    <property name="CodigoValidacao" column="CODIGO_VALIDACAO" type="System.String" />
+    <property name="Exercicio" column="exercicio" type="System.Double" />
+  </class>
+</hibernate-mapping>

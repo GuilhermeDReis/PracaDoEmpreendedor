@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ExecucaoTipoArquivoCDL" table="SIATUBLU.EXECUCAO_TIPO_ARQUIVO" lazy="false">
+    <id name="Id" column="ID_EXECUCAO_TIPO_ARQUIVO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_EXECUCAO_TIPO_ARQUIVO</param>
+      </generator>
+    </id>
+    <property name="Tipo" column="TIPO" type="System.Int32" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+  </class>
+</hibernate-mapping>

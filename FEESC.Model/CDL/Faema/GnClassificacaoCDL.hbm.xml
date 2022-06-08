@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnClassificacaoCDL" table="FEESC.GN_CLASSIFICACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_CLASSIFICACAO</param>
+      </generator>
+    </id>
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="TipoProcesso" column="ID_TIPO_PROCESSO" />
+    <property name="Zona" column="ZONA" type="System.String" />
+    <property name="TipoCalculo" column="TIPO_CALCULO" type="System.Int32" />
+    <property name="MaximoPermitido" column="QUANTIDADE_MAXIMA_PERMITIDA" type="System.Int32" />
+    <property name="Unidade" column="UNIDADE" type="System.String" />
+  </class>
+</hibernate-mapping>

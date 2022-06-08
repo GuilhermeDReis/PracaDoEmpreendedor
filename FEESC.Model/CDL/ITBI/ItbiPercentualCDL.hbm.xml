@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ItbiPercentualCDL" table="SIATUBLU.ITBI_PERCENTUAL" lazy="false">
+    <id name="Id" column="ID_PERCENTUAL" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_ITBI_PERCENTUAL</param>
+      </generator>
+    </id>
+    <property name="DtPercentual" column="DT_PERCENTUAL" type="System.DateTime" />
+    <property name="PrFinanciado" column="PR_FINANCIADO" type="System.Double" />
+    <property name="PrNormal" column="PR_NORMAL" type="System.Double" />
+    <many-to-one class="ItbiNaturezaTransmissaoCDL" name="ItbNaturezaTransmissao" column="ID_ITB_NATUREZA_TRANSMISSAO" />
+  </class>
+</hibernate-mapping>

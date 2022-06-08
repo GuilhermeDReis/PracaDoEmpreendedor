@@ -1,0 +1,49 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Siatu"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LancamentoCDL" table="SIATUBLU.VI_LANCAMENTO" 
+         lazy="false" mutable="false">
+    <id name="Id" column="ID_LANCAMENTO" >
+      <generator class="assigned"/>        
+    </id>
+    <property name="DataEmissao" column="DATA_EMISSAO" />
+    <property name="Exercicio" column="EXERCICIO" />
+    <property name="ValorLancamento" column="VALOR_LANCADO"  />
+    <property name="ValorAtualizado" column="VALOR_ATUALIZADO" />
+    <property name="ValorLancamentoUfir" column="VALOR_LANCAMENTO" />
+    <property name="ValorSaldo" column="VALOR_SALDO"/>    
+    <property name="DataAceite" column="DATA_ACEITE"  />
+    <property name="DataQuitacao" column="DATA_QUITACAO" />
+    <property name="LancSituacao" column="LANC_SITUACAO" />
+    <property name="IdImovel" column="ID_IMOVEL" />
+    <property name="IdTributo" column="ID_TRIBUTO" />
+    
+    <many-to-one class="FEESC.Model.CDL.Siatu.TributoCDL" name="Tributo" column="ID_TRIBUTO" fetch="select" />    
+    <many-to-one class="FEESC.Model.CDL.Visa.ViPessoaPfPjSiatuCDL" not-found="ignore" name="Pessoa" column="ID_PESSOA" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.LancamentoSituacaoMotivoCDL" name="LancamentoSituacaoMotivo" column="ID_LANCAMENTO_SITUACAO_MOTIVO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.LancamentoSituacaoCDL" name="LancamentoSituacao" column="ID_LANCAMENTO_SITUACAO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.OrigemLancamentoCDL" name="OrigemLancamento" column="ID_ORIGEM_LANCAMENTO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="Processo" column="ID_PROCESSO" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.MultaCDL" name="Multa" column="ID_MULTA" />
+    <many-to-one class="FEESC.Model.CDL.IFe.IfIssDocCDL" name="IfIssDoc" column="ID_IF_ISS_DOC"/>
+    <many-to-one class="FEESC.Model.CDL.ConPub.ConcursoPublicoCDL" name="ConcursoPublico" column="ID_CONCURSO_PUBLICO"/>
+
+    <bag name="CarneLancamento" inverse="true" lazy="true" >
+      <key column="ID_LANCAMENTO" />
+      <one-to-many class="CarneLancamentoCDL"/>
+    </bag>
+    <bag name="GuiaLancamento" inverse="true" lazy="true">
+      <key column="ID_LANCAMENTO" />
+      <one-to-many class="GuiaLancamentoCDL"/>
+    </bag>
+    <bag name="AlvaraLancamento" table="FEESC.VS_ALVARA_SANITARIO_LANCAMENTO" fetch="select">
+      <key column="ID_LANCAMENTO"/>
+      <many-to-many column="ID_ALVARA_SANITARIO" class="FEESC.Model.CDL.Visa.AlvaraSanitarioCDL"/>
+    </bag>
+    <bag name="LicencaLancamento" table="FEESC.VS_ALVARA_SANITARIO_LANCAMENTO" fetch="select" >
+      <key column="ID_LANCAMENTO"/>
+      <many-to-many column="ID_LICENCA_TRANSPORTE" class="FEESC.Model.CDL.Visa.LicencaTransporteCDL"/>
+    </bag>
+    <property name="IdItbi" column="ID_ITBI" />
+  </class>
+</hibernate-mapping>

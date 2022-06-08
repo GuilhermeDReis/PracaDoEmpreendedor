@@ -1,0 +1,17 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="ViEnderecoCDL" table="siatublu.VI_ENDERECO" lazy="false" mutable="false">
+		<id name="Id" column="ID_ENDERECO">
+			<generator class="assigned"/>
+		</id>
+    <many-to-one name="ObjBairro" class ="BairroCDL" column="id_Bairro" ></many-to-one>
+    <many-to-one name="ObjLogradouro" class="LogradouroCDL" column ="id_Logradouro"></many-to-one>
+		<property name="Endereco" column="ENDERECO" />
+		<property name="Numero" column="NUMERO" />
+		<property name="Complemento" column="COMPLEMENTO" />
+		<property name="Bairro" column="BAIRRO" />
+		<property name="Cep" column="CEP" />    
+    <property name="Municipio" column="MUNICIPIO" />
+    <property name="Estado" column="ESTADO"/> 
+    
+  </class>
+</hibernate-mapping>

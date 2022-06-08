@@ -1,0 +1,48 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Faema"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViGnProcessoCDL"
+         table="FEESC.VI_GN_PROCESSO" lazy="false" mutable="false" >
+    <id name="Id" column="ID_GN_PROCESSO">
+      <generator class="assigned" />
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Visa.ViPessoaPfPjSiatuCDL, FEESC.Model.CDL" name="Pessoa" column="ID_PESSOA" fetch="select" />
+    <!--<many-to-one class="FEESC.Model.CDL.Siatu.ViImovelCDL, FEESC.Model.CDL" name="Imovel" column="ID_IMOVEL" />-->
+    <property name="IdImovelSiatu" column="ID_IMOVEL"/>
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL" name="TipoProcesso" column="ID_TIPO_PROCESSO" />
+    <!--<many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL, FEESC.Model.CDL" name="ProcessoSiatu" column="ID_PROCESSO" fetch="select" /> -->
+    <property name="IdProcessoSiatu" column="ID_PROCESSO"/>
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" fetch="select" />
+    <!-- <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaConsultaCDL" name="Consulta" column="ID_CONSULTA" fetch="select"/> -->
+    <property name="IdConsulta" column="ID_CONSULTA"/>    
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="ResponsavelFaema" column="ID_USUARIO_RESPONSAVEL_FAEMA" fetch="select" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="TecnicoFaema" column="ID_USUARIO_TECNICO_FAEMA" fetch="select"  />    
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="ResponsavelVisa" column="ID_USUARIO_RESPONSAVEL_VISA" fetch="select" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="TecnicoVisa" column="ID_USUARIO_TECNICO_VISA" fetch="select" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="ResponsavelSeplan" column="ID_USUARIO_RESPONSAVEL_SEPLAN" fetch="select" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="TecnicoSeplan" column="ID_USUARIO_TECNICO_SEPLAN" fetch="select" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="ResponsavelPraca" column="ID_USUARIO_RESPONSAVEL_PRACA" fetch="select" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="TecnicoPraca" column="ID_USUARIO_TECNICO_PRACA" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorPrincipal" column="ID_SETOR_PRINCIPAL" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorSeplan" column="ID_SETOR_SEPLAN" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorVisa" column="ID_SETOR_VISA" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorSefaz" column="ID_SETOR_SEFAZ" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorFaema" column="ID_SETOR_FAEMA" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorPraca" column="ID_SETOR_PRACA" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorGeologia" column="ID_SETOR_GEOLOGIA" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorSeplanDPV" column="ID_SETOR_SEPLAN_DPV" fetch="select" />
+
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorAuxSeplan" column="ID_SETOR_AUX_SEPLAN" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorAuxVisa" column="ID_SETOR_AUX_VISA" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorAuxSefaz" column="ID_SETOR_AUX_SEFAZ" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorAuxFaema" column="ID_SETOR_AUX_FAEMA" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorAuxPraca" column="ID_SETOR_AUX_PRACA" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorAuxGeologia" column="ID_SETOR_AUX_GEOLOGIA" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorAuxSeplanDPV" column="ID_SETOR_AUX_SEPLAN_DPV" fetch="select" />    
+    
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="ResponsavelGeologia" column="ID_USUARIO_RESP_GEOLOGIA" fetch="select" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="TecnicoGeologia" column="ID_USUARIO_TECNICO_GOELOGIA" fetch="select" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="ResponsavelSeplanDPV" column="ID_USUARIO_RESP_SEPLAN_DPV" fetch="select" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="TecnicoSeplanDPV" column="ID_USUARIO_TECNICO_SEPLAN_DPV" fetch="select" />    
+  </class>
+</hibernate-mapping>

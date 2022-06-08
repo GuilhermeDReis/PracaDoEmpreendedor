@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsResponsavelSetorCDL" table="FEESC.VS_RESPONSAVEL_SETOR" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_VS_RESPONSAVEL_SETOR</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL" name="Responsavel" column="ID_RESPONSAVEL" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL" name="Setor" column="ID_SETOR" />
+  </class>
+</hibernate-mapping>

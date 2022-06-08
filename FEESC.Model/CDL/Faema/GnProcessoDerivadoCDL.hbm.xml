@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnProcessoDerivadoCDL" table="FEESC.GN_PROCESSO_DERIVADO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_PROCESSO_DERIVADO</param>
+      </generator>
+    </id>
+    <many-to-one class="GnProcessoCDL" name="GnProcessoOrigem" column="ID_GN_PROCESSO_ORIGEM" />
+    <many-to-one class="GnProcessoCDL" name="GnProcessoDerivado" column="ID_GN_PROCESSO_DERIVADO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL" name="TipoProcessoSolicitado" column="ID_TIPO_PROCESSO_SOLICITADO" />
+  </class>
+</hibernate-mapping>

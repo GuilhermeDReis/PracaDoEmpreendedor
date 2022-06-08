@@ -1,0 +1,30 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViItbiLinhaECDL" table="SIATUBLU.VI_ITBI_LINHA_E" lazy="false">
+    <id name="Id" column="ID_ITBI">
+      <generator class="assigned"/>
+    </id>
+    <property name="LinhaE" column="LINHA_E" type="System.String" />
+    <property name="IdItbi" column="ID_ITBI" type="System.Double" />
+    <property name="IdCarne" column="ID_CARNE" type="System.Double" />
+    <property name="IdDocArrecadacao" column="ID_DOC_ARRECADACAO" type="System.Double" />
+    <property name="IdParcela" column="ID_PARCELA" type="System.Double" />
+    <property name="IdImovel" column="ID_IMOVEL" type="System.Double" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Double" />
+    <property name="DataGeracao" column="DATA_GERACAO" type="System.String" />
+    <property name="DataVencimento" column="DATA_VENCIMENTO" type="System.String" />
+    <property name="NroParcela" column="NRO_PARCELA" type="System.Double" />
+    <property name="Parcela" column="PARCELA" type="System.String" />
+    <property name="CodigoBarras" column="CODIGO_BARRAS" type="System.String" />
+    <property name="ValorPrincipal" column="VALOR_PRINCIPAL" type="System.Double" />
+    <property name="ValorCorrecao" column="VALOR_CORRECAO" type="System.Double" />
+    <property name="ValorMulta" column="VALOR_MULTA" type="System.Double" />
+    <property name="ValorTotal" column="VALOR_TOTAL" type="System.Double" />
+    <property name="LinhaDigitavel" column="LINHA_DIGITAVEL" type="System.String" />
+    <property name="NumeroDocumentoBoleto" column="NUMERO_DOCUMENTO_BOLETO" type="System.String" />
+    <property name="NossoNumero" column="NOSSO_NUMERO" type="System.String" />
+    <property name="Componentes" column="COMPONENTES" type="System.String" />
+    <property name="AgenciaCedente" column="AGENCIA_CEDENTE" type="System.String" />
+    <property name="CodBancoFicha" column="COD_BANCO_FICHA" type="System.String" />
+    <property name="NomeBanco" column="NOME_BANCO" type="System.String" />
+  </class>
+</hibernate-mapping>

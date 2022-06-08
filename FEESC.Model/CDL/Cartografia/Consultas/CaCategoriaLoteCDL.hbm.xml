@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaCategoriaLoteCDL" table="FEESC.CA_CATEGORIA_LOTE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CACALO</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="AreaMinLote" column="AREA_MIN_LOTE" type="System.Int32" />
+    <property name="TestadaMinima" column="TESTADA_MINIMA" type="System.Int32" />
+  </class>
+</hibernate-mapping>

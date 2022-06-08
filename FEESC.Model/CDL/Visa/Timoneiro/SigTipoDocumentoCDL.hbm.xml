@@ -1,0 +1,10 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa.Timoneiro" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SigTipoDocumentoCDL" table="TIMONEIRO.SIG_TIPO_DOCUMENTO" lazy="false">
+    <id name="Id" column="ID_SIG_TIPO_DOCUMENTO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SIG_TIPO_DOCUMENTO</param>
+      </generator>
+    </id>
+    <property name="TipoDocumento" column="TIPO_DOCUMENTO" type="System.String" />
+  </class>
+</hibernate-mapping>

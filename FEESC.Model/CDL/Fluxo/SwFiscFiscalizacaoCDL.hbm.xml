@@ -1,0 +1,22 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Fluxo" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscFiscalizacaoCDL" table="FEESC.SW_FISC_FISCALIZACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_FISC_FISCALIZACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL, FEESC.Model.CDL" name="Processo" column="ID_PROCESSO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ViImovelCDL, FEESC.Model.CDL" name="Imovel" column="ID_IMOVEL" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ViImovelUnidadeCDL, FEESC.Model.CDL" name="ImovelUnidade" column="ID_IMOVEL_UNIDADE" />
+    <many-to-one class="FEESC.Model.CDL.Visa.ViPessoaPfPjSiatuCDL, FEESC.Model.CDL" name="Pessoa" column="ID_Pessoa" />
+    <many-to-one class="SwFiscStatusFiscalizacaoCDL" name="Status" column="STATUS"/>    
+    <property name="IndRetorno" column="IND_RETORNO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Controle" column="CONTROLE" type="System.Int32" />
+    <property name="DataCriacao" column="DATA_CRIACAO" type="System.DateTime" />
+    <bag name="Ocorrencia" inverse="true" lazy="true" generic="true" order-by="Id desc" >
+      <key column="ID_FISCALIZACAO"/>
+      <one-to-many class="SwFiscOcorrenciaCDL" not-found="ignore" />
+    </bag>
+  </class>
+</hibernate-mapping>

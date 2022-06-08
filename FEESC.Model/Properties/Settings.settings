@@ -1,0 +1,12 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="FEESC.Model.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="FEESC_Model_WebRefTJSC_ServicoPJ" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://esaj-ws.tjsc.jus.br/tjws/services/ServicoPJ</Value>
+    </Setting>
+    <Setting Name="FEESC_Model_WebRefTJSC_HOMOLOGADO_ServicoPJ" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://esaj-hml.tjsc.jus.br/tjws/services/ServicoPJ</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

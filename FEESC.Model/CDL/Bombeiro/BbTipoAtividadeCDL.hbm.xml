@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Bombeiro" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="BbTipoAtividadeCDL" table="FEESC.BB_TIPO_ATIVIDADE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_BB_TIPO_ATIVIDADE</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <many-to-one class="BbAtividadeCDL" name="Atividade" column="ID_ATIVIDADE" />
+  </class>
+</hibernate-mapping>

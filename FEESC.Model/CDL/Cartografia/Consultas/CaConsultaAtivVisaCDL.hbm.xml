@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaConsultaAtivVisaCDL" table="FEESC.CA_CONSULTA_ATIV_VISA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_CONSULTA_ATIV_VISA</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Visa.AtoCDL" name="Ato" column="ID_ATO" />
+    <many-to-one class="CaConsultaCDL" name="Consulta" column="ID_CONSULTA" />
+    <property name="Obrigatorio" column="OBRIGATORIO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="NenhumAtoSeAplica" column="ato_nao_se_aplica" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    
+  </class>
+</hibernate-mapping>

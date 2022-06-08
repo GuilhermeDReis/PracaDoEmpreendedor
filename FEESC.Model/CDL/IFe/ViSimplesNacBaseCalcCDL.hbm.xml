@@ -1,0 +1,13 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="ViSimplesNacBaseCalcCDL" table="siatublu.VI_SIMPLES_NAC_BASE_CALC" 
+         lazy="false" mutable="false">
+    <id name="Id" column="ID" >
+      <generator class="assigned"/>
+    </id>
+    <property column="CPF_CNPJ" name="CpfCnpj" />
+    <property column="BASECALCULO" name="BaseCalculo" />
+    <property column="INCIDENCIA" name="Incidencia" />
+    <property column="COMPETENCIA_CONSTANTE_GUIA" name="CompetenciaConstanteGuia" />
+    
+  </class>	
+</hibernate-mapping>

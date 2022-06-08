@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CarneLancamentoCDL" table="SIATUBLU.CARNE_LANCAMENTO" lazy="false">
+    <id name="Id" column="ID_CARNE_LANCAMENTO">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_CARNE_LANCAMENTO</param>
+      </generator>
+    </id>    
+    <many-to-one class="LancamentoSiatuCDL" name="Lancamento" column="ID_LANCAMENTO" />
+    <many-to-one class="CarneCDL" name="Carne" column="ID_CARNE" />
+    <property name="Percentual" column="PERCENTUAL" type="System.Double" />
+  </class>
+</hibernate-mapping>

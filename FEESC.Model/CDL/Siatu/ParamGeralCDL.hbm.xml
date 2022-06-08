@@ -1,0 +1,18 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ParamGeralCDL" table="siatublu.PARAM_GERAL" lazy="false">
+    <id name="Id" column="ID_PARAM_GERAL" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_PARAM_GERAL</param>
+      </generator>
+    </id>
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="NomePrefeito" column="NOME_PREFEITO" type="System.String" />
+    <property name="NomeSecretPlanejamento" column="NOME_SECRET_PLANEJAMENTO" type="System.String" />
+    <property name="NomeSecretFinancas" column="NOME_SECRET_FINANCAS" type="System.String" />
+    <property name="ExecutandoBuscaGuiasNfse" column="EXECUTANDO_BUSCA_GUIAS_NFSE" type="System.String" />
+    <property name="NumVersaoDesIf" column="NUM_VERSAO_DESIF" type="System.String" />
+    <property name="endatendiptu" column="endatendiptu" type="System.String" />
+    <property name="dtcontestariptuin" column="dtcontestariptuin" type="System.DateTime" />
+    <property name="dtcontestariptufim" column="dtcontestariptufim" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaCriterioPorteAtividadeCDL" table="FEESC.CA_CRITERIO_PORTE_ATIVIDADE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CACPA</param>
+      </generator>
+    </id>
+    <many-to-one class="CaCriterioCDL" name="Criterio" column="ID_CRITERIO" />
+    <many-to-one class="CaPorteCDL" name="Porte" column="ID_PORTE" />
+    <many-to-one class="FEESC.Model.CDL.Integracao.GnSecretariaCDL" name="Secretaria" column="ID_SECRETARIA" />
+    <property name="Atividade" column="ID_ATIVIDADE" type="System.Int32" />
+    <many-to-one class="FEESC.Model.CDL.Faema.FmIdentificacaoGrupoConsemaCDL" name="IdentificacaoGrupoConsema" column="ID_IDENTIFICACAO_GRUPO_CONSEMA" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.Estabelecer.CaTipoEstudoConsultaCDL" name="TipoEstudo" column="ID_TIPO_ESTUDO_CONSULTA"></many-to-one>
+  </class>
+</hibernate-mapping>

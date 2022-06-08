@@ -1,0 +1,22 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PessoaCDL" table="SIATUBLU.PESSOA" lazy="false">
+    <id name="Id" column="ID_PESSOA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_PESSOA</param>
+      </generator>
+    </id>
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="Cmc" column="CMC" type="System.Int32" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="NomeMae" column="NOME_MAE" type="System.String" />
+    <property name="NomeFantasia" column="NOME_FANTASIA" type="System.String" />
+    <property name="PessoaTipo" column="PESSOA_TIPO" type="System.Int32" />
+    <property name="Tipo" column="TIPO" type="System.Int32" />
+    <property name="NumeroCadastro" column="NUMERO_CADASTRO" type="System.Int32" />
+    <property name="DataCadastro" column="DATA_CADASTRO" type="System.DateTime" />
+    <property name="EnviadoProdam" column="ENVIADO_PRODAM" type="System.String" />
+    <property name="IdPessoaCadastroUnico" column="ID_PESSOA_CADASTRO_UNICO" type="System.Int32" />
+    <many-to-one name="EnderecoCorrespondencia" class="EnderecoCDL" column="ID_ENDERECO_CORRESPONDENCIA" />
+    <many-to-one name="EnderecoFisico" class="EnderecoCDL" column="ID_ENDERECO_FISICO" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.PracaEmpreendedor" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="BcBoletimCanceladoCDL" table="FEESC.BC_BOLETIM_CANCELADO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_BC_BOLETIM_CANCELADO</param>
+      </generator>
+    </id>
+    <many-to-one class="BcBoletimInformacaoCDL" name="BoletimInformacao" column="ID_BOLETIM_INFORMACAO" />
+    <property name="MotivoCancelamento" column="MOTIVO_CANCELAMENTO" type="System.String" />
+    <property name="DataCancelamento" column="DATA_CANCELAMENTO" type="System.DateTime" />
+    <property name="IdUsuarioCancSiatuWeb" column="ID_USUARIO_CANC_SIATUWEB" type="System.Int32" not-null="false"/>
+    <property name="IdPessoaCancPortal" column="ID_PESSOA_CANC_PORTAL" type="System.Int32" not-null="false"/>
+  </class>
+</hibernate-mapping>

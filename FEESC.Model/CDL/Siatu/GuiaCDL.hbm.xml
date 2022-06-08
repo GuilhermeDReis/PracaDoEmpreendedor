@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Siatu"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Siatu.GuiaCDL" table="SIATUBLU.GUIA" lazy="false">
+    <id name="Id" column="ID_GUIA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_GUIA</param>
+      </generator>
+    </id>
+    <property name="DataGeracao" column="DATA_GERACAO" type="System.DateTime" />
+    <property name="DataVencimento" column="DATA_VENCIMENTO" type="System.DateTime" />
+    <property name="NumeroDam" column="NUMERO_DAM" type="System.String" />
+    <property name="Observacoes" column="OBSERVACOES" type="System.String" />
+    <property name="VlrAbatimento" column="VLR_ABATIMENTO" type="System.Double" />
+  </class>
+</hibernate-mapping>

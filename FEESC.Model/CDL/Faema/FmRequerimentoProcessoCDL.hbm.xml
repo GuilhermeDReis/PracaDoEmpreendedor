@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmRequerimentoProcessoCDL" table="FEESC.FM_REQUERIMENTO_PROCESSO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_FM_REQUERIMENTO_PROCESSO</param>
+      </generator>
+    </id>
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <property name="DataRequerimento" column="DATA_REQUERIMENTO" type="System.DateTime" />
+    <property name="DataDevolucao" column="DATA_DEVOLUCAO" type="System.DateTime" />
+    <property name="IdUsuarioPortal" column="ID_USUARIO_PORTAL" type="System.Int32" />
+    <property name="IdAnaliseProcesso" column="ID_ANALISE_PROCESSO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

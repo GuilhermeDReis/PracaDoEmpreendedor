@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Visa.ViPessoaSiatuCDL" table="VI_PESSOA_SIATU" lazy="false" mutable="false">
+    <id name="Cmc" column="CMC">
+      <generator class="assigned"/>
+    </id>
+    <property name="RazaoSocial" column="RAZAO_SOCIAL" />
+    <property name="DescAtivEconomica" column="DESC_ATIV_ECONOMICA" />
+    <property name="CpfCnpj" column="CPF_CNPJ" />
+    <property name="InscricaoEstadual" column="INSCRICAO_ESTADUAL" />
+    <property name="Situacao" column="SITUACAO" />
+    <property name="NomeFantasia" column="NOME_FANTASIA" />
+    <property name="DataInicioAtividades" column="DATA_INICIO_ATIVIDADES" />
+    <property name="Endereco" column="ENDERECO" />
+  </class>
+</hibernate-mapping>

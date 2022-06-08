@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnGrupoCamposTipProcCampoCDL" table="FEESC.GN_GRUPO_CAMPOS_TIP_PROC_CAMPO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_GRUPO_CAMP_TIP_PROC_CAMP</param>
+      </generator>
+    </id>
+    <many-to-one class="GnGrupoCamposTipoProcCDL" name="Grupo" column="ID_GRUPO" />
+    <many-to-one class="GnCamposCDL" name="Campo" column="ID_CAMPO" />
+  </class>
+</hibernate-mapping>

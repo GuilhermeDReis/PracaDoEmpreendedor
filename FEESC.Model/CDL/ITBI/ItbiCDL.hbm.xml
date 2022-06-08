@@ -1,0 +1,63 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ItbiCDL" table="SIATUBLU.ITBI" lazy="false">
+    <id name="Id" column="ID_ITBI" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_ITBI</param>
+      </generator>
+    </id>
+    <property name="Zona" column="ZONA" type="System.String" />
+    <property name="CadastroIncra" column="CADASTRO_INCRA" type="System.String" />
+    <property name="Imovel" column="ID_IMOVEL" type="System.Int32"/>
+    <property name="IdLogradouro" column="ID_LOGRADOURO" type="System.Int32" />
+    <property name="LogradouroRural" column="LOGRADOURO_RURAL" type="System.String" />
+    <property name="IdBairro" column="ID_BAIRRO" type="System.Int32" />
+    <property name="Numero" column="NUMERO" type="System.String" />
+    <property name="Complemento" column="COMPLEMENTO" type="System.String" />
+    <property name="Loteamento" column="LOTEAMENTO" type="System.String" />
+    <property name="CImSubitemSituacao" column="ID_C_IM_SUBITEM_SITUACAO" type="System.Int32" />
+    <property name="CImSubitemPedologia" column="ID_C_IM_SUBITEM_PEDOLOGIA" type="System.Int32" />
+    <property name="CImSubitemTopografia" column="ID_C_IM_SUBITEM_TOPOGRAFIA" type="System.Int32" />
+    <property name="CImSubitemGeometria" column="ID_C_IM_SUBITEM_GEOMETRIA" type="System.Int32" />
+    <property name="CImSubitemQuotaInu" column="ID_C_IM_SUBITEM_QUOTA_INU" type="System.Int32"/>
+    <property name="AreaTerreno" column="AREA_TERRENO" type="System.Double" />
+    <property name="TestadaPrincipal" column="TESTADA_PRINCIPAL" type="System.Double" />
+    <property name="AreaConstruidaRural" column="AREA_CONSTRUIDA_RURAL" type="System.Double" />
+    <property name="DescBenfeitoriasRural" column="DESC_BENFEITORIAS_RURAL" type="System.String" />
+    <property name="ValorDeclarado" column="VALOR_DECLARADO" type="System.Double" />
+    <property name="ValorFinanciado" column="VALOR_FINANCIADO" type="System.Double" />
+    <property name="ValorVenalTerreno" column="VALOR_VENAL_TERRENO" type="System.Double" />
+    <property name="ValorVenalBenfeitoria" column="VALOR_VENAL_BENFEITORIA" type="System.Double" />
+    <property name="ValorTotal" column="VALOR_TOTAL" type="System.Double" />
+    <property name="DataArrematacao" column="DATA_ARREMATACAO" type="System.DateTime" />
+    <property name="DataAdjudicacao" column="DATA_ADJUDICACAO" type="System.DateTime" />
+    <property name="IncideImposto" column="INCIDE_IMPOSTO" />
+    <property name="ValorImposto" column="VALOR_IMPOSTO" type="System.Double" />
+    <property name="ValorAvaliado" column="VALOR_AVALIADO" type="System.Double" />
+    <property name="ObservacaoPrefeitura" column="OBSERVACAO_PREFEITURA" type="System.String" />
+    <property name="ObservacaoCartorio" column="OBSERVACAO_CARTORIO" type="System.String" />
+    <property name="Usuario" column="ID_USUARIO" type="System.Int32" />
+    <property name="SituacaoItbi" column="ID_SITUACAO_ITBI" type="System.Int32"/>
+    <property name="Processo" column="ID_PROCESSO" type="System.Int32"/>
+    <property name="IdPlantaGenerica" column="ID_PLANTA_GENERICA" type="System.Int32" />
+    <property name="IdItbiParamFinanciamento" column="ID_ITBI_PARAM_FINANCIAMENTO" type="System.Int32" />
+    <property name="IdPercentualNatTrans" column="ID_PERCENTUAL_NAT_TRANS" type="System.Int32" />
+    <property name="DataAvaliacao" column="DATA_AVALIACAO" type="System.DateTime" />
+    <property name="DataInclusao" column="DATA_INCLUSAO" type="System.DateTime" />
+    <property name="DataVencimento" column="DATA_VENCIMENTO" type="System.DateTime" />
+    <property name="UsuRegistroMatric" column="ID_USU_REGISTRO_MATRIC" type="System.Int32" />
+    <property name="DataRegistroMatric" column="DATA_REGISTRO_MATRIC" type="System.DateTime" />
+    <property name="NumRegistroMatricula" column="NUM_REGISTRO_MATRICULA" type="System.String" />
+    <property name="CohabSc" column="COHAB_SC" />
+    <property name="ObsCancelar" column="OBS_CANCELAR" type="System.String" />
+    <property name="TituloAquisitivo" column="TITULO_AQUISITIVO" type="System.String" />
+    <property name="Situacao" column="SITUACAO" type="System.String" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <property name="Apenassobreterreno" column="APENASSOBRETERRENO" />
+    <property name="NumCadastroAintegrar" column="NUM_CADASTRO_AINTEGRAR" type="System.Int32" />
+    <property name="AtualizPropImovelSiatu" column="ATUALIZA_PROP_IMOVEL_SIATU" type="System.String" />
+    <property name="TipoAtualizaPropImvSiatu" column="TIPO_ATUALIZA_PROP_IMV_SIATU" type="System.Int32" />
+    <property name="DataRegAtualizPropImv" column="DATA_REG_ATUALIZ_PROP_IMV" type="System.DateTime" />
+    <property name="IdUsuRegAtualizPropImv" column="ID_USU_REG_ATUALIZ_PROP_IMV" type="System.Int32" />
+    <property name="ProcessoErp" column="PROCESSO_ERP" type="System.String" />
+  </class>
+</hibernate-mapping>

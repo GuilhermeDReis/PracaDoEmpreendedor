@@ -1,0 +1,21 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaConsultaAtivFaemaCDL" table="FEESC.CA_CONSULTA_ATIV_FAEMA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_CONSULTA_ATIV_FAEMA</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Faema.FmConsemaCDL" name="Consema" column="ID_CONSEMA" />
+    <many-to-one class="CaConsultaCDL" name="Consulta" column="ID_CONSULTA" />
+    <many-to-one class="CaPorteCDL" name="Porte" column="ID_PORTE" />
+    <many-to-one class="CaCampoCDL" name="Campo" column="ID_CAMPO" />
+    <property name="ValorInformado" column="VALOR_INFORMADO"  />
+    <property name="Adequacao" column="ADEQUACAO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaAdequacaoAtivZonaCDL" name="ObjAdequacao" column="ID_ADEQUACAO" />
+
+    <bag name="GruposPotenciaisSonoros" lazy="true" inverse="true" table="ca_consulta_faema_pot_sonoro">
+      <key column="id_consulta_ativ_faema"></key>
+      <one-to-many class="CaConsultaFaemaPotSonoroCDL"/>
+    </bag>
+  </class>
+</hibernate-mapping>

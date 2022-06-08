@@ -1,0 +1,31 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ParcelaCDL" table="SIATUBLU.PARCELA" lazy="false">
+    <id name="Id" column="ID_PARCELA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_PARCELA</param>
+      </generator>
+    </id>
+    <property name="NroParcela" column="NRO_PARCELA" type="System.Int32" />
+    <property name="DataVencimento" column="DATA_VENCIMENTO" type="System.DateTime" />
+    <property name="JurosAmortizacao" column="JUROS_AMORTIZACAO" type="System.Double" />
+    <property name="ValorParcela" column="VALOR_PARCELA" type="System.Double" />
+    <many-to-one class="CarneCDL" name="Carne" column="ID_CARNE" />
+    <property name="Desconto" column="DESCONTO" type="System.Double" />
+    <property name="DataPagamento" column="DATA_PAGAMENTO" type="System.DateTime" />
+    <property name="ValorPago" column="VALOR_PAGO" type="System.Double" />
+    <property name="TipoParcela" column="TIPO_PARCELA" type="System.Int32" />
+    <property name="ValorLixo" column="VALOR_LIXO" type="System.Double" />
+    <property name="ValorLimpeza" column="VALOR_LIMPEZA" type="System.Double" />
+    <property name="ValorIluminacao" column="VALOR_ILUMINACAO" type="System.Double" />
+    <property name="ValorExpediente" column="VALOR_EXPEDIENTE" type="System.Double" />
+    <property name="ValorIssTll" column="VALOR_ISS_TLL" type="System.Double" />
+    <property name="ValorTso" column="VALOR_TSO" type="System.Double" />
+    <property name="ValorPrecoPub" column="VALOR_PRECO_PUB" type="System.Double" />
+    <property name="SituacaoParcela" column="SITUACAO_PARCELA" type="System.Double" />
+    <property name="ValorAutenticado" column="VALOR_AUTENTICADO" type="System.Double" />
+    <property name="ValorSuspenso" column="VALOR_SUSPENSO" type="System.Double" />
+    <property name="IdDaParcelamento" column="ID_DA_PARCELAMENTO" type="System.Int32" not-null="false"/>
+    <property name="IdIssParcelamento" column="ID_ISS_PARCELAMENTO" type="System.Int32" not-null="false" />
+    <property name="IdMultaParcelamento" column="ID_MULTA_PARCELAMENTO" type="System.Int32" not-null="false"/>
+  </class>
+</hibernate-mapping>

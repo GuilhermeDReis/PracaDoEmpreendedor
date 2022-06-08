@@ -1,0 +1,43 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnRetornoReginCDL" table="FEESC.GN_RETORNO_REGIN" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_RETORNO_REGIN</param>
+      </generator>
+    </id>
+    <property name="Consulta" column="ID_CONSULTA"/>
+    <property name="IdPessoaEstabelecida" column="ID_PESSOA_ESTABELECIDA"/>
+    <property name="Nome" column="NOME"/>
+    <property name="NomeFantasia" column="NOME_FANTASIA"/>
+    <property name="Nire" column="NIRE"/>
+    <property name="Cnpj" column="CNPJ"/>
+    <property name="InscricaoEstadual" column="INSCRICAO_ESTADUAL"/>
+    <property name="CodTipoRegistro" column="COD_TIPO_REGISTRO"/>
+    <property name="DescTipoRegistro" column="DESC_TIPO_REGISTRO"/>
+    <property name="CodTipoEstabelecimento" column="COD_TIPO_ESTABELECIMENTO"/>
+    <property name="DescTipoEstabelecimento" column="DESC_TIPO_ESTABELECIMENTO"/>
+    <property name="CodTipoContribuinte" column="COD_TIPO_CONTRIBUINTE"/>
+    <property name="DescTipoContribuinte" column="DESC_TIPO_CONTRIBUINTE"/>
+    <property name="CodNatJuridica" column="COD_NAT_JURIDICA"/>
+    <property name="DescNatJuridica" column="DESC_NAT_JURIDICA"/>
+    <property name="CodSituacaoCadastras" column="COD_SITUACAO_CADASTRAL"/>
+    <property name="DescSituacaoCadastral" column="DESC_SITUACAO_CADASTRAL"/>
+    <property name="DataConstituicao" column="DATA_CONSTITUICAO"/>
+    <property name="DataInicioAtividades" column="DATA_INICIO_ATIVIDADES"/>
+    <property name="CapitalSocial" column="CAPITAL_SOCIAL"/>
+    <property name="CodEnquadramentoFiscal" column="COD_ENQUADRAMENTO_FISCAL"/>
+    <property name="DescEnquadramentoFiscal" column="DESC_ENQUADRAMENTO_FISCAL"/>
+    <property name="AreaUtilizada" column="AREA_UTILIZADA"/>
+    <property name="EndLogradouro" column="END_LOGRADOURO"/>
+    <property name="EndNumero" column="END_NUMERO"/>
+    <property name="EndQuadraLote" column="END_QUADRA_LOTE"/>
+    <property name="EndComplemento" column="END_COMPLEMENTO"/>
+    <property name="EndReferencia" column="END_REFERENCIA"/>
+    <property name="EndBairro" column="END_BAIRRO"/>
+    <property name="EndMunicipio" column="END_MUNICIPIO"/>
+    <property name="EndUf" column="END_UF"/>
+    <property name="EndCep" column="END_CEP"/>
+    <property name="DataInclusaoReg" column="DATA_INCLUSAO_REG"/>
+    <property name="DataInclusaoPmb" column="DATA_INCLUSAO_PMB"/>
+  </class>
+</hibernate-mapping>

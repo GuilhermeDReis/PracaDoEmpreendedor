@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="OcorrenciaProjetoCDL" table="SIATUBLU.OCORRENCIA_PROJETO" lazy="false">
+    <id name="Id" column="ID_OCORR_PROJETO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_OCORRENCIA_PROJETO</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <many-to-one class="UsuarioCDL" name="UsuResponsavel" column="ID_USU_RESPONSAVEL" />
+    <many-to-one class="OcorrenciaProjetoSituacaoCDL" name="OcorrenciaProjetoSituacao" column="ID_OCORRENCIA_PROJETO_SITUACAO" />
+  </class>
+</hibernate-mapping>

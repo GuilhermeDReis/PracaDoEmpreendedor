@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaAtividadeLayerCDL" table="FEESC.CA_ATIVIDADE_LAYER" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_ATIVIDADE_LAYER</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.EdicaoWeb.CaEdicaoLayerCDL" name="Layer" column="ID_LAYER" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL" name="Cnae" column="ID_CNAE" />
+    <many-to-one class="CaTipoConsultaImobCDL" name="TipoConsulta" column="ID_TIPO_CONSULTA" />
+    <property name="Exceto" column="EXCETO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

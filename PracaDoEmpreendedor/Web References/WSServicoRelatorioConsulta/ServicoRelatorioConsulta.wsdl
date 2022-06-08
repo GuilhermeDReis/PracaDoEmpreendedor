@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="EmitirRelatorioPorNumeroDaConsulta">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="numeroDaConsulta" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EmitirRelatorioPorNumeroDaConsultaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmitirRelatorioPorNumeroDaConsultaResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaDataCorteLeiGrauDeImpacto">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="numeroConsulta" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidaDataCorteLeiGrauDeImpactoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ValidaDataCorteLeiGrauDeImpactoResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="EmitirRelatorioPorNumeroDaConsultaSoapIn">
+    <wsdl:part name="parameters" element="tns:EmitirRelatorioPorNumeroDaConsulta" />
+  </wsdl:message>
+  <wsdl:message name="EmitirRelatorioPorNumeroDaConsultaSoapOut">
+    <wsdl:part name="parameters" element="tns:EmitirRelatorioPorNumeroDaConsultaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidaDataCorteLeiGrauDeImpactoSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidaDataCorteLeiGrauDeImpacto" />
+  </wsdl:message>
+  <wsdl:message name="ValidaDataCorteLeiGrauDeImpactoSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidaDataCorteLeiGrauDeImpactoResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ServicoRelatorioConsultaSoap">
+    <wsdl:operation name="EmitirRelatorioPorNumeroDaConsulta">
+      <wsdl:input message="tns:EmitirRelatorioPorNumeroDaConsultaSoapIn" />
+      <wsdl:output message="tns:EmitirRelatorioPorNumeroDaConsultaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidaDataCorteLeiGrauDeImpacto">
+      <wsdl:input message="tns:ValidaDataCorteLeiGrauDeImpactoSoapIn" />
+      <wsdl:output message="tns:ValidaDataCorteLeiGrauDeImpactoSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServicoRelatorioConsultaSoap" type="tns:ServicoRelatorioConsultaSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="EmitirRelatorioPorNumeroDaConsulta">
+      <soap:operation soapAction="http://tempuri.org/EmitirRelatorioPorNumeroDaConsulta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaDataCorteLeiGrauDeImpacto">
+      <soap:operation soapAction="http://tempuri.org/ValidaDataCorteLeiGrauDeImpacto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServicoRelatorioConsultaSoap12" type="tns:ServicoRelatorioConsultaSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="EmitirRelatorioPorNumeroDaConsulta">
+      <soap12:operation soapAction="http://tempuri.org/EmitirRelatorioPorNumeroDaConsulta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidaDataCorteLeiGrauDeImpacto">
+      <soap12:operation soapAction="http://tempuri.org/ValidaDataCorteLeiGrauDeImpacto" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ServicoRelatorioConsulta">
+    <wsdl:port name="ServicoRelatorioConsultaSoap" binding="tns:ServicoRelatorioConsultaSoap">
+      <soap:address location="http://localhost:50515/ServicoRelatorioConsulta.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServicoRelatorioConsultaSoap12" binding="tns:ServicoRelatorioConsultaSoap12">
+      <soap12:address location="http://localhost:50515/ServicoRelatorioConsulta.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

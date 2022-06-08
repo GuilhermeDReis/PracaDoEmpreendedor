@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PalestraAgendaCDL" table="VS_PALESTRA_AGENDA" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSPAAG</param>
+      </generator>
+    </id>
+    <many-to-one class="PalestraCDL" name="Palestra" column="ID_PALESTRA" />
+    <property name="DataPalestra" column="DATA_PALESTRA" />
+    <property name="HoraPalestra" column="HORA_PALESTRA" />        
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaRespostaEstacionamentoCDL" table="FEESC.CA_RESPOSTA_ESTACIONAMENTO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_CA_RESPOSTA_ESTACIONAMENTO</param>
+      </generator>
+    </id>
+    <property name="IdCaSefaz" column="ID_CA_SEFAZ" type="System.Int32" />
+    <property name="IdCaQuestionarioEstac" column="ID_CA_QUESTIONARIO_ESTAC" type="System.Int32" />
+    <property name="Resposta" column="RESPOSTA" type="System.String" />
+  </class>
+</hibernate-mapping>

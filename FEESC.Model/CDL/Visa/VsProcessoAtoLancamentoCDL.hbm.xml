@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsProcessoAtoLancamentoCDL" table="FEESC.VS_PROCESSO_ATO_LANCAMENTO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_VS_PROCESSO_ATO_LANCAMENTO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="Processo" column="ID_PROCESSO" />
+    <many-to-one class="AtoCDL" name="Ato" column="ID_ATO" />
+    <property name="Quantidade" column="QUANTIDADE" type="System.Double" />
+    <property name="ValorUfir" column="VALOR_UFIR" />
+    <property name="Data" column="DATA" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.LancamentoCDL" name="Lancamento" column="ID_LANCAMENTO" />
+  </class>
+</hibernate-mapping>

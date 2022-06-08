@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.SiatuWeb" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwRenovaAlvaraCDL" table="FEESC.SW_RENOVA_ALVARA" lazy="false">
+    <id name="Id" column="ID_RENOVA_ALVARA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SWREAL</param>
+      </generator>
+    </id>
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="DtDeclaracao" column="DT_DECLARACAO" type="System.DateTime" />
+    <property name="NumEmpregados" column="NUM_EMPREGADOS" type="System.Int32" />
+    <property name="Area" column="AREA" type="System.Double" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ViPessoaTodasCDL" name="Contador" column="ID_CONTADOR" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ViPessoaTodasCDL" name="Contribuinte" column="ID_CONTRIBUINTE" fetch="select" />
+    <property name="CnpjContribuinte" column="CNPJ_CONTRIBUINTE" type="System.String" />
+    <property name="DtCancelamento" column="DT_CANCELAMENTO" type="System.DateTime" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="UsrCancelamento" column="ID_USR_CANCELAMENTO" fetch="select" />
+    <property name="EnviaAlvaraContador" column="ENVIA_ALVARA_CONTADOR" type="System.Char" />
+  </class>
+</hibernate-mapping>

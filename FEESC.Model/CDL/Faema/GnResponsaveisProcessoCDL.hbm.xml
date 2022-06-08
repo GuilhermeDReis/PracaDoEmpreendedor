@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnResponsaveisProcessoCDL" table="FEESC.GN_RESPONSAVEIS_PROCESSO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_RESPONSAVEIS_PROCESSO</param>
+      </generator>
+    </id>
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="Usuario" column="ID_SIS_USUARIO" />        
+    <many-to-one class="FEESC.Model.CDL.Integracao.GnSecretariaCDL, FEESC.Model.CDL" name="Secretaria" column="ID_SECRETARIA" />
+    <property name="DataHora" column="DATA_HORA" type="System.DateTime" />
+    <property name="TipoResponsavel" column="TIPO_RESPONSAVEL" />
+    <many-to-one class="FmFiscLaudoVistoriaCDL" name="Laudo" column="ID_LAUDO"/>
+    <many-to-one class="GnProcessoSetorCDL" name="GnProcessoSetor" column="ID_GN_PROCESSO_SETOR"/>
+  </class>
+</hibernate-mapping>

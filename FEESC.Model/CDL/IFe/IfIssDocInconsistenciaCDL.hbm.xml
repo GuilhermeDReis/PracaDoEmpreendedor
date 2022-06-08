@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfIssDocInconsistenciaCDL" table="SIATUBLU.IF_ISS_DOC_INCONSISTENCIA" lazy="false">
+    <id name="Id" column="ID_IF_ISS_DOC_INCONSISTENCIA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_ISS_DOC_INCONSISTENCIA</param>
+      </generator>
+    </id>    
+    <property name="IdRemessaConteudo" column="ID_REMESSA_CONTEUDO" type="System.Int32" />
+    <property name="NumeroControle" column="NUMERO_CONTROLE" type="System.String" />
+    <property name="VlrAutenticado" column="VLR_AUTENTICADO" type="System.Double" />
+    <property name="DataPagamento" column="DATA_PAGAMENTO" type="System.DateTime" />
+    <property name="DataHora" column="DATA_HORA" type="System.DateTime" />
+    <property name="Corrigido" column="CORRIGIDO" type="System.String" />
+  </class>
+</hibernate-mapping>

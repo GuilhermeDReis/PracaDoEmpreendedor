@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmItemAnaliseCDL" table="FEESC.FM_ITEM_ANALISE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_ITEM_ANALISE</param>
+      </generator>
+    </id>
+    <many-to-one class="FmAnaliseProcessoCDL" name="AnaliseProcesso" column="ID_ANALISE_PROCESSO" fetch="select" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="Usuario" column="ID_USUARIO" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Parecer" column="PARECER" type="System.String" />    
+    <property name="DataConclusao" column="DATA_CONCLUSAO" type="System.DateTime" />
+    <property name="Atendido" column="ATENDIDO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="GnDocProcessoCDL" name="GnDocProcesso" column="ID_DOC_PROCESSO" fetch="select"/>
+    <many-to-one class="GnDocProcessoCDL" name="GnDocProcessoOrigem" column="ID_DOC_PROCESSO_ORIGEM" fetch="select"/>
+    <property name="TipoItem" column="TIPO_ITEM"/>
+    <property name="DataEnvioUsuPortal" column="DATA_ENVIO_USU_PORTAL"/>
+  </class>
+</hibernate-mapping>

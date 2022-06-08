@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfTabRetornoErroCDL" table="SIATUBLU.IF_TAB_RETORNO_ERRO" lazy="false">
+    <id name="Id" column="ID_IF_TAB_RETORNO_ERRO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_TAB_RETORNO_ERRO</param>
+      </generator>
+    </id>
+    <property name="CodigoErro" column="CODIGO_ERRO" type="System.Int32" />
+    <property name="DescricaoErro" column="DESCRICAO_ERRO" type="System.String" />
+    <property name="OndeOcorre" column="ONDE_OCORRE" type="System.String" />
+  </class>
+</hibernate-mapping>

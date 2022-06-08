@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Visa"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Visa.AlvaraSanitarioDocsPendentesCDL" table="VS_ALVARA_SANITARIO" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSALSN</param>
+      </generator>
+    </id>
+    <property name="DataValidade" column="DATA_VALIDADE" />
+    <property name="Exercicio" column="EXERCICIO" />
+    <property name="NumeroAlvara" column="NUMERO_ALVARA" />
+    <property name="DataEmissao" column="DATA_EMISSAO" />
+    <property name="DataPeticao" column="DATA_PETICAO" />
+    <property name="RazaoSocial" column="RAZAO_SOCIAL" />
+    <property name="DocumentacaoPendente" column="DOCUMENTACAO_PENDENTE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <!--<many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="Processo" column="ID_PROCESSO" />-->
+  </class>
+</hibernate-mapping>

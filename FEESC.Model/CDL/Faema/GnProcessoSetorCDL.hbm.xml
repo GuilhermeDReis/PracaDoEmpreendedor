@@ -1,0 +1,22 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Faema"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnProcessoSetorCDL" table="FEESC.GN_PROCESSO_SETOR" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_PROCESSO_SETOR</param>
+      </generator>
+    </id>
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="Setor" column="ID_SW_FISC_SETOR" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscStatusFiscalizacaoCDL, FEESC.Model.CDL" name="StatusProcesso" column="ID_FISC_STATUS_FICALIZACAO" />
+    <property name="Prioridade" column="PRIORIDADE" />
+    <property name="Parecer" column="PARECER" />
+    <property name="Encaminhamento" column="ENCAMINHAMENTO" />
+    <property name="Deferido" column="DEFERIDO" />
+    <property name="DataHora" column="DATA_HORA" type="System.DateTime" />
+    <property name="IsSetorResponsavelProcesso" column="RESPONSAVEL_PROCESSO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="DataParecer" column="data_parecer" type="System.DateTime" />
+  </class>
+</hibernate-mapping>
+

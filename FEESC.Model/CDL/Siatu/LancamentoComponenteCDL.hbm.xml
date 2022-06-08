@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Siatu"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LancamentoComponenteCDL" table="SIATUBLU.LANCAMENTO_COMPONENTE"
+         lazy="false" mutable="false">
+    <id name="Id" column="ID_LANCAMENTO_COMPONENTE" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_LANCAMENTO_COMPONENTE</param>
+      </generator>
+    </id>
+    <property name="Valor" column="VALOR" />
+    <property name="IdLancamento" column="ID_LANCAMENTO" />
+    <property name="Percentual" column="PERCENTUAL"  />
+    <property name="Descricao" column="DESCRICAO" />
+    <property name="IdReceitaConta" column="ID_RECEITA_CONTA" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,59 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Visa"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Visa.AlvaraSanitarioCDL" table="VS_ALVARA_SANITARIO" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSALSN</param>
+      </generator>
+    </id>
+    <property name="DataValidade" column="DATA_VALIDADE" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ViPessoaTodasCDL" name="Pessoa" column="ID_PESSOA" fetch="select" not-found="ignore" />
+    <property name="Exercicio" column="EXERCICIO" />
+    <property name="NumeroAlvara" column="NUMERO_ALVARA" />
+    <property name="DataEmissao" column="DATA_EMISSAO" />
+    <property name="DataPeticao" column="DATA_PETICAO" />
+    <property name="Obs" column="OBS" />
+    <property name="IdLogradouro" column="ID_LOGRADOURO" />
+    <property name="IdBairro" column="ID_BAIRRO" />
+    <property name="NumeroParede" column="NUMERO_PAREDE" />
+    <property name="DescricaoLogradouro" column="DESCRICAO_LOGRADOURO" />
+    <property name="RazaoSocial" column="RAZAO_SOCIAL" />
+    <property name="EhCovs" column="EH_COVS" />
+
+    <property name="ProjetoAprovado" column="PROJETO_APROVADO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="Processo" column="ID_PROCESSO" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Visa.TipoProcessoCDL" name="TipoProcesso" column="ID_TIPO_PROCESSO" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ViImovelUnidadeCDL" name="ImovelUnidade" column="ID_IMOVEL_UNIDADE" fetch="select" />
+    <property name="DocumentacaoEntregue" column="DOCUMENTACAO_ENTREGUE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Ativo" column="ATIVO" />
+    <property name="DocumentacaoPendente" column="DOCUMENTACAO_PENDENTE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+
+    <property name="StatusDocumentacao" column="STATUS_DOCUMENTACAO" type="PersistentEnumStatusDocumentacaoAlvara" />
+    <property name="Status" column="STATUS" type="PersistentEnumStatusAlvara" />
+
+    <many-to-one class="FEESC.Model.CDL.Visa.AlvaraSanitarioCDL" name="AlvaraSanitarioAnterior" column="ID_ALVARA_SANITARIO_ANTERIOR" fetch="select" />
+    <property name="AlvaraSanitarioAtual" column="ALVARA_SANITARIO_ATUAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+
+    <bag name="Atos" table="VS_ALVARA_SANITARIO_ATO" inverse="true" lazy="false">
+      <key column="ID_ALVARA_SANITARIO" />
+      <many-to-many column="ID_ATO" class="AtoCDL"/>
+    </bag>
+    <bag name="Tecnicos" table="VS_ALVARA_SANITARIO_TECNICO" inverse="true" lazy="false">
+      <key column="ID_ALVARA_SANITARIO"/>
+      <many-to-many column="ID_RESPONSAVEL_TECNICO" class="ResponsavelTecnicoCDL"/>
+    </bag>
+    <bag name="TecnicosBaixados" table="VS_RESPONSAVEL_TECNICO_BAIXA" fetch="select">
+      <key column="ID_ALVARA"/>
+      <many-to-many column="ID_RESPONSAVEL_TECNICO" class="ResponsavelTecnicoCDL"/>
+    </bag>
+    <bag name="Lancamentos" table="VS_ALVARA_SANITARIO_LANCAMENTO" inverse="true" fetch="select">
+      <key column="ID_ALVARA_SANITARIO"/>
+      <many-to-many column="ID_LANCAMENTO" class="FEESC.Model.CDL.Siatu.LancamentoCDL"/>
+    </bag>
+  </class>
+  <sql-query name="SQNumAlvaraNextval">
+    <return-scalar column="NUMERO_ALVARA" type="Int64"/>
+    SELECT SQ_NUMERO_ALVARA.NEXTVAL AS NUMERO_ALVARA FROM DUAL
+  </sql-query>
+</hibernate-mapping>

@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa.Timoneiro" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GrupoInvestimentoCDL" table="TIMONEIRO.GRUPO_INVESTIMENTO" lazy="false">
+    <id name="Id" column="ID_GRUPO_INVESTIMENTO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GRUPO_INVESTIMENTO</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <bag name="Investimentos" table="TIMONEIRO.GRUPO_INVEST_TP_INVEST">
+      <key column="ID_GRUPO_INVESTIMENTO" />
+      <many-to-many class="TipoInvestimentoCDL" column="ID_TIPO_INVESTIMENTO" />
+    </bag>
+  </class>
+</hibernate-mapping>

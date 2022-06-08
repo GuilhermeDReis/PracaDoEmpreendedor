@@ -1,0 +1,11 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema.ProcessoLicenciamento" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmTipoSolicitacaoProcessoCDL" table="FEESC.fm_tipo_solicitacao_processo" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_fm_tipo_solicitacao_proc</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="descricao" type="System.String" />
+    <property name="Ativo" column="ativo" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL"></property>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,27 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SimplesNacArrecadacaoCDL" table="SIATUBLU.SIMPLES_NAC_ARRECADACAO" lazy="false">
+    <id name="Id" column="ID_SIMPLES_NAC_ARRECADACAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_SIMPLES_NAC_ARRECADACAO</param>
+      </generator>
+    </id>
+    <property name="DataArrecadacaoDoc" column="DATA_ARRECADACAO_DOC" type="System.DateTime" />
+    <property name="DataVenctoDoc" column="DATA_VENCTO_DOC" type="System.DateTime" />
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="EsferaReceita" column="ESFERA_RECEITA" type="System.String" />
+    <property name="CompetenciaConstanteGuia" column="COMPETENCIA_CONSTANTE_GUIA" type="System.DateTime" />
+    <property name="ValorPrincParcUfMun" column="VALOR_PRINC_PARC_UF_MUN" type="System.Double" />
+    <property name="ValorMultaParcUfMun" column="VALOR_MULTA_PARC_UF_MUN" type="System.Double" />
+    <property name="ValorJurosParcUfMun" column="VALOR_JUROS_PARC_UF_MUN" type="System.Double" />
+    <property name="ValorAutenticacaoGuia" column="VALOR_AUTENTICACAO_GUIA" type="System.Double" />
+    <property name="NumeroAutenticacaoBanco" column="NUMERO_AUTENTICACAO_BANCO" type="System.String" />
+    <property name="CodigoBancoArrecadacaoGuia" column="CODIGO_BANCO_ARRECADACAO_GUIA" type="System.String" />
+    <property name="PrefixoAgenciaArrecadacao" column="PREFIXO_AGENCIA_ARRECADACAO" type="System.String" />
+    <property name="CodigoSiafi" column="CODIGO_SIAFI" type="System.String" />
+    <property name="CodigoGuiaSerpro" column="CODIGO_IDENTIF_GUIA_SERPRO" type="System.String" />
+    <property name="IdSimplesNacArquivoBanco" column="ID_SIMPLES_NAC_ARQUIVO_BANCO" type="System.Int32" />
+    <property name="IdPessoa" column="ID_PESSOA" type="System.Int32" />
+    <property name="SeqRegDetalhe" column="SEQ_REG_DETALHE" type="System.String" />
+    <property name="EnviadoProdam" column="ENVIADO_PRODAM" type="System.String" />    
+  </class>
+</hibernate-mapping>

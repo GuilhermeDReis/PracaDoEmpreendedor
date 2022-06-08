@@ -1,0 +1,25 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="EnderecoCDL" table="SIATUBLU.ENDERECO" lazy="false">
+    <id name="Id" column="ID_ENDERECO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_ENDERECO</param>
+      </generator>
+    </id>
+    <many-to-one class="EstadoCDL" name="Estado" column="ID_ESTADO" />
+    <many-to-one class="MunicipioCDL" name="Municipio" column="ID_MUNICIPIO" />
+    <many-to-one class="LogradouroCDL" name="Logradouro" column="ID_LOGRADOURO" />
+    <many-to-one class="BairroCDL" name="Bairro" column="ID_BAIRRO" />
+    <property name="DescLogradouro" column="LOGRADOURO" type="System.String" />
+    <property name="DescBairro" column="BAIRRO" type="System.String" />
+    <property name="DescMunicipio" column="MUNICIPIO" type="System.String" />
+    <property name="Complemento" column="COMPLEMENTO" type="System.String" />
+    <property name="Numero" column="NUMERO" type="System.String" />    
+    <property name="Cep" column="CEP" type="System.String" />
+    <property name="CaixaPostal" column="CAIXA_POSTAL" type="System.String" />
+    <property name="Uf" column="UF" type="System.String" />
+    <property name="NumeroCadastro" column="NUMERO_CADASTRO" type="System.Int32" />    
+    <property name="Tipo" column="TIPO" type="System.Int32" />
+    <property name="NcAntigo" column="NC_ANTIGO" type="System.Int32" />
+    <property name="EhNovo" column="EH_NOVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />   
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,43 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.SiatuWeb" 
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViImovelProprietarioCDL" table="VI_IMOVEL_PROPRIETARIO" lazy="false" mutable="false">
+    <id name="Id" column="IMV_ID_IMOVEL">
+      <generator class="assigned"/>
+    </id>
+    <property name="ImvCpfCnpjProp" column="IMV_CPF_CNPJ_PROPR"/>
+    <property name="ImvNomeProp" column="IMV_NOME_PROP" />
+    <property name="ImvInscCadastral" column="IMV_INSC_CADASTRAL"/>
+    <property name="ImvNumCad" column="IMV_NUM_CAD" />
+    <property name="ImvIdBairro" column="IMV_ID_BAIRRO"/>
+    <property name="ImvBairro" column="IMV_BAIRRO" />
+    <property name="ImvIdLograouro" column="IMV_ID_LOGRADOURO"  />
+    <property name="ImvLograd" column="IMV_LOGRAD" />
+    <property name="ImvNum" column="IMV_NUM"/>
+    <property name="ImvCep" column="IMV_CEP"/>
+    <property name="ImvComplemento" column="IMV_COMPLEMENTO"/>
+     
+    <property name="PessIdPessoa" column="PESS_ID_PESSOA"/>
+    <property name="PessCpfCnpj" column="PESS_CPF_CNPJ" />
+    <property name="PessNome" column="PESS_NOME"/>
+    <property name="PessFantasia" column="PESS_FANTASIA" />
+    <property name="PessCmc" column="PESS_CMC"/>
+    <property name="PessAtividade" column="PESS_ATIVIDADE" />
+    <property name="PessSituacaoAlvara" column="PESS_SITUACAO_ALVARA"  />
+    <property name="PessTelefone" column="PESS_TELEFONE" />
+
+    <property name="PropBairroFisico" column="PROP_BAIRRO_FISICO"/>
+    <property name="PropLogradTipoFisico" column="PROP_LOGRAD_TIPO_FISICO" />
+    <property name="PropLogradFisico" column="PROP_LOGRAD_FISICO"/>
+    <property name="PropNumImvFisico" column="PROP_NUM_IMOVEL_FISICO" />
+    <property name="PropComplemFisico" column="PROP_COMPLEM_FISICO"/>
+    <property name="PropCepFisico" column="PROP_CEP_FISICO" />
+
+    <property name="PropBairroCorresp" column="PROP_BAIRRO_CORRESP"/>
+    <property name="PropLogradTipoCorresp" column="PROP_LOGRAD_TIPO_CORRESP" />
+    <property name="PropLogradCorresp" column="PROP_LOGRAD_CORRESP"/>
+    <property name="PropNumImvCorresp" column="PROP_NUM_IMOVEL_CORRESP" />
+    <property name="PropComplemCorresp" column="PROP_COMPLEM_CORRESP"/>
+    <property name="PropCepCorresp" column="PROP_CEP_CORRESP" />
+  </class>
+</hibernate-mapping>

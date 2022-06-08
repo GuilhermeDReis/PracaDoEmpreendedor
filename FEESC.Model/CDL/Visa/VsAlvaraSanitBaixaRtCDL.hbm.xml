@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsAlvaraSanitBaixaRtCDL" table="VS_ALVARA_SANIT_BAIXA_RT" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_ALVARA_SANIT_BAIXA_RT</param>
+      </generator>
+    </id>
+    <many-to-one class="AlvaraSanitarioCDL" name="AlvaraSanitario" column="ID_ALVARA_SANITARIO" />
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <property name="DataPeticao" column="DATA_PETICAO" type="System.DateTime" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Situacao" column="SITUACAO" type="PersistentEnumSituacaoBaixaRT" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="Processo" column="ID_PROCESSO" />
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

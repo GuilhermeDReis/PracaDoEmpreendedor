@@ -1,0 +1,32 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="ViImovelUnidadePessoaCDL" table="siatublu.VI_IMOVEL_UNIDADE_PESSOA" lazy="false" mutable="false">
+		<id name="Id" column="ID_IMOVEL_UNIDADE">
+			<generator class="assigned"/>
+		</id>
+    <property column="INSCRICAO_CADASTRAL" name="InscricaoCadastral" />       
+    <property column="NUMERO_CADASTRO" name="NumeroCadastro" />
+    <property column="UNIDADE_AVALIACAO" name="UnidadeAvaliacao" />
+    <property column="TIPO_USO" name="TipoUso" />
+    <property column="TIPOLOGIA" name="Tipologia" />
+    <property column="AREA_CONSTRUIDA"  name="AreaConstruida" />
+    <property column="FRACAO_IDEAL"  name="FracaoIdeal" />
+    <property column="AREA_REAL"  name="AreaReal" />
+    <property column="LOGRADOURO_IMOVEL"  name="LogradouroImovel" />
+    <property column="NUMERO_IMOVEL"  name="NumeroImovel" />
+    <property column="COMPLEMENTO_IMOVEL"  name="ComplementoImovel" />
+    <property column="BAIRRO_IMOVEL"  name="BairroImovel" />
+    <property column="CIDADE_IMOVEL" name="CidadeImovel" />
+		<property column="CEP_IMOVEL" name="CepImovel" />
+    <property column="IMOVEL_ATIVO" name="ImovelAtivo" />
+		<property column="IMOVEL_UNIDADE_ATIVO"  name="ImovelUnidadeAtivo" />
+		<property column="ID_LOTE"  name="IdLote" />
+		<property column="ID_IMOVEL"  name="IdImovel" />
+		<property column="ID_IMOVEL_LOTE"  name="IdImovelLote" />
+		<property column="TRDSIQ"  name="Trdsiq" />
+		<property column="CPF_CNPJ"  name="CpfCnpj" />
+		<property column="CMC"  name="Cmc" />
+		<property column="PESSOA_TIPO"  name="PessoaTipo" />
+		<property column="TEM_PESSOA_PJ_IMOVEL"  name="TemPessoaPjImovel" />
+		<property column="TEM_PESSOA_PJ_IMOVEL_UNIDADE"  name="TemPessoaPjImovelUnidade" />       
+  </class>	
+</hibernate-mapping>

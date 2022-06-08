@@ -1,0 +1,39 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Visa"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViPessoaPfPjSiatuCDL" 
+         table="VI_PESSOA_PF_PJ_SIATU" lazy="false" mutable="false">
+    <id name="Id" column="ID_PESSOA">
+      <generator class="assigned"/>
+    </id>
+    <property name="IdPessoa" column="ID_PESSOA"/>
+    <property name="NomeFantasia" column="NOME_FANTASIA" type="System.String" />
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="InscricaoEstadual" column="INSCRICAO_ESTADUAL" type="System.String" />
+    <property name="CpfCnpjPesquisa" column="CPF_CNPJ_PESQUISA" type="System.String" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="Cmc" column="CMC" type="System.String" />
+    <property name="EnderecoFisico" column="ENDERECO_FISICO" type="System.String" />
+    <property name="EnderecoCorrespondencia" column="ENDERECO_CORRESPONDENCIA" type="System.String" />
+    <property name="Atividade" column="ATIVIDADE" type="System.String" />
+    <property name="SituacaoAlvara" column="SITUACAO_ALVARA" type="System.String" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+    <property name="LogradouroFisico" column="LOGRADOURO_FISICO" type="System.String" />
+    <property name="CepFisico" column="CEP_FISICO" type="System.String" />
+    <property name="NumFisico" column="NUM_FISICO"  />
+    <property name="ComplFisico" column="COMPL_FISICO" type="System.String" />
+    <property name="BairroFisico" column="BAIRRO_FISICO" type="System.String" />
+    <property name="IdBairroFisico" column="ID_BAIRRO_FISICO" type="System.Int32" />
+    <property name="IdLogradouroFisico" column="ID_LOGRAD_FISICO" type="System.Int32" />
+    <property name="MunicipioFisico" column="MUNICIPIO_FISICO" type="System.String" />
+    <property name="RegimeTributacao" column="REGIME_TRIBUTACAO" type="System.String" />
+    <property name="IdMunicipioFisico" column="ID_MUNICIPIO_FISICO" type="System.Int32" />
+    <property name="IdEnderecoCorrespondencia" column="ID_ENDERECO_CORRESPONDENCIA" type="System.Int32" />
+    <property name="IdEnderecoFisico" column="ID_ENDERECO_FISICO" type="System.Int32" />
+    <property name="DataAbertura" column="DATA_ABERTURA" type="System.DateTime" />
+    <property name="Tipo" column="TIPO" type="System.String" />
+    <property name="Rg" column="RG" type="System.String" />
+    <property name="OrgaoExpedidor" column="ORGAO_EXPEDIDOR" type="System.String" />
+    <property name="Email" column="EMAIL" type="System.String" />
+  </class>
+</hibernate-mapping>

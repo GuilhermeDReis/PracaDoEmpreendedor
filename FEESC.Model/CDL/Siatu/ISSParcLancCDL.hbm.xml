@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ISSParcLancCDL" table="SIATUBLU.ISS_PARC_LANC" lazy="false">
+    <id name="Id" column="ID_ISS_PARC_LANC" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">siatublu.SQ_ISS_PARC_LANC</param>
+      </generator>
+    </id>
+    <many-to-one class="ISSParcelamentoCDL" name="ISSParcelamento" column="ID_ISS_PARCELAMENTO" />
+    <many-to-one class="LancamentoCDL" name="Lancamento" column="ID_LANCAMENTO" />
+    <property name="Percentual" column="PERCENTUAL" type="System.Double" />
+    <property name="IdFiscalizNotificacao" column="ID_FISCALIZ_NOTIFICACAO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnConteudoLicencaCDL" table="FEESC.GN_CONTEUDO_LICENCA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_CONTEUDO_LICENCA</param>
+      </generator>
+    </id>
+    <property name="Conteudo" column="CONTEUDO" type="System.String" />
+    <property name="Sessao" column="SESSAO" type="System.Int32" />
+    <many-to-one class="GnLicencaImovelCDL" name="LicencaImovel" column="ID_LICENCA_IMOVEL" />
+    <property name="ConteudoClob" column="CONTEUDO_CLOB" type="AnsiString"/>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Siatu.UsuarioNivelCDL" table="SIATUBLU.USUARIO_NIVEL" lazy="false">
+    <id name="Id" column="ID_USUARIO_NIVEL" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_USUARIO_NIVEL</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Nivel" column="NIVEL" type="System.Int32" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="RetornaDocumentosProcesso">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idProcesso" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaDocumentosProcessoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaDocumentosProcessoResult" type="tns:ArrayOfVsDocProcessoCDL" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfVsDocProcessoCDL">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="VsDocProcessoCDL" nillable="true" type="tns:VsDocProcessoCDL" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="VsDocProcessoCDL">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:GenericCDL">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="IdDocumento" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="IdProcesso" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="DataGeracao" type="s:dateTime" />
+              <s:element minOccurs="0" maxOccurs="1" name="Descricao" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="Aprovado" type="s:boolean" />
+              <s:element minOccurs="1" maxOccurs="1" name="Status" type="tns:EnumStatusDocumentoProcesso" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="GenericCDL" abstract="true">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="EnumStatusDocumentoProcesso">
+        <s:restriction base="s:string">
+          <s:enumeration value="AguardandoAnalise" />
+          <s:enumeration value="Deferido" />
+          <s:enumeration value="Indeferido" />
+          <s:enumeration value="NaoSeAplica" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="RetornaDocumentoProcessoPorId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idDocProc" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaDocumentoProcessoPorIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaDocumentoProcessoPorIdResult" type="tns:DocumentoProcesso" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DocumentoProcesso">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="NomeDocumento" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdProcesso" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Observacao" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TemObservacao" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeUsuarioObservacao" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Situacao" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdDocumentoProcesso" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Enviado" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataEnvio" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArquivo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArquivoCMSDK" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AtualizaDocumentos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="listaDocsSituacao" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AtualizaDocumentosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AtualizaDocumentosResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdicionarObservacaoDocumentoProcesso">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idDocProc" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="observacao" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idUsuarioSiatu" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AdicionarObservacaoDocumentoProcessoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AdicionarObservacaoDocumentoProcessoResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaDocumentosProcessoPorSetor">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idProcesso" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idSetor" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaDocumentosProcessoPorSetorResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaDocumentosProcessoPorSetorResult" type="tns:ArrayOfVsDocProcessoCDL" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaAtosDoProcesso">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idProcesso" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idTipoProcesso" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaAtosDoProcessoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaAtosDoProcessoResult" type="tns:ArrayOfAtosUniversal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfAtosUniversal">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="AtosUniversal" nillable="true" type="tns:AtosUniversal" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AtosUniversal">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Codigo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Descricao" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Quantidade" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Valor" type="s:double" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RetornaAtosDoProcessoDeInclusaoAtividade">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idProcesso" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaAtosDoProcessoDeInclusaoAtividadeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaAtosDoProcessoDeInclusaoAtividadeResult" type="tns:ArrayOfAtosUniversal" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaTodosAtos">
+        <s:complexType />
+      </s:element>
+      <s:element name="RetornaTodosAtosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaTodosAtosResult" type="tns:ArrayOfAtoGenerico" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfAtoGenerico">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="AtoGenerico" nillable="true" type="tns:AtoGenerico" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AtoGenerico">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Descricao" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Codigo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CodigoDesc" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RetornaTecnicosDoAlvara">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idProcesso" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaTecnicosDoAlvaraResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaTecnicosDoAlvaraResult" type="tns:ArrayOfResponsavelTec" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfResponsavelTec">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ResponsavelTec" nillable="true" type="tns:ResponsavelTec" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ResponsavelTec">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="nome" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="numeroConselho" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RetornaTecnicosDaInclusaoDeRt">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idProcesso" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaTecnicosDaInclusaoDeRtResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaTecnicosDaInclusaoDeRtResult" type="tns:ArrayOfResponsavelTec" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaTecnicosDaBaixaDeRt">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idProcesso" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaTecnicosDaBaixaDeRtResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaTecnicosDaBaixaDeRtResult" type="tns:ArrayOfResponsavelTec" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaDadosProcesso">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idProcesso" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaDadosProcessoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaDadosProcessoResult" type="tns:DadosProcesso" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DadosProcesso">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="NumeroProcesso" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExercicioProcesso" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdTipoProcesso" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdPessoaRequerenteProcesso" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DataPeticao" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdPessoaContador" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeTipoProcesso" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RetornaEnderecoPessoa">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoa" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaEnderecoPessoaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaEnderecoPessoaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaContatosPessoa">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoa" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaContatosPessoaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaContatosPessoaResult" type="tns:ContatoPessoa" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ContatoPessoa">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="telefone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="nome" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RetornaAnalisesPendentes">
+        <s:complexType />
+      </s:element>
+      <s:element name="RetornaAnalisesPendentesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaAnalisesPendentesResult" type="tns:ArrayOfAnaliseDocumentacao" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfAnaliseDocumentacao">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="AnaliseDocumentacao" nillable="true" type="tns:AnaliseDocumentacao" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AnaliseDocumentacao">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IdAnalise" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdProcesso" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataSolicitacao" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdPessoa" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Processo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeRequerente" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CpfCnpj" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdTipoProcesso" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="TipoProcesso" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SegundaAnalise" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Destacar" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataConclusao" nillable="true" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RetornaAnalisePendentesPorProcesso">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="processo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaAnalisePendentesPorProcessoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaAnalisePendentesPorProcessoResult" type="tns:ArrayOfAnaliseDocumentacao" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaProcessosComAnalises">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="atos" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="processo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="concluida" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="dtConclusaoInicio" nillable="true" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="dtConclusaoFim" nillable="true" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="dtPeticaoInicio" nillable="true" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="dtPeticaoFim" nillable="true" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaProcessosComAnalisesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaProcessosComAnalisesResult" type="tns:ArrayOfAnaliseDocumentacao" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerificaAnaliseConcluida">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idAnalise" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerificaAnaliseConcluidaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="VerificaAnaliseConcluidaResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaAnalisePendentesPorAtos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="atos" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaAnalisePendentesPorAtosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaAnalisePendentesPorAtosResult" type="tns:ArrayOfAnaliseDocumentacao" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaDocumentosProcessoPorIdProc">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idProcesso" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaDocumentosProcessoPorIdProcResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaDocumentosProcessoPorIdProcResult" type="tns:ArrayOfDocumentoProcesso" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfDocumentoProcesso">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="DocumentoProcesso" nillable="true" type="tns:DocumentoProcesso" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RetornaArquivo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idArquivo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaArquivoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaArquivoResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaTodosArquivosProcesso">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idProcesso" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornaTodosArquivosProcessoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornaTodosArquivosProcessoResult" type="tns:ArrayOfBase64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfBase64Binary">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="base64Binary" nillable="true" type="s:base64Binary" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RetornarTodosArquivosDocumentoProcesso">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idDocumentoProcesso" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RetornarTodosArquivosDocumentoProcessoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RetornarTodosArquivosDocumentoProcessoResult" type="tns:ArrayOfArquivoDocumentoProcesso" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfArquivoDocumentoProcesso">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ArquivoDocumentoProcesso" nillable="true" type="tns:ArquivoDocumentoProcesso" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArquivoDocumentoProcesso">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="DataEnvio" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataDeferimento" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArquivo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IdArquivoCMSDK" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DescricaoDeferimento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeUsuarioDeferimento" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NomeUsuarioUpload" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="FinalizarAnalise">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="estado" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="idUsuario" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="observacao" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="idAnaliseDoc" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="FinalizarAnaliseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FinalizarAnaliseResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="RetornaDocumentosProcessoSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaDocumentosProcesso" />
+  </wsdl:message>
+  <wsdl:message name="RetornaDocumentosProcessoSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaDocumentosProcessoResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaDocumentoProcessoPorIdSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaDocumentoProcessoPorId" />
+  </wsdl:message>
+  <wsdl:message name="RetornaDocumentoProcessoPorIdSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaDocumentoProcessoPorIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="AtualizaDocumentosSoapIn">
+    <wsdl:part name="parameters" element="tns:AtualizaDocumentos" />
+  </wsdl:message>
+  <wsdl:message name="AtualizaDocumentosSoapOut">
+    <wsdl:part name="parameters" element="tns:AtualizaDocumentosResponse" />
+  </wsdl:message>
+  <wsdl:message name="AdicionarObservacaoDocumentoProcessoSoapIn">
+    <wsdl:part name="parameters" element="tns:AdicionarObservacaoDocumentoProcesso" />
+  </wsdl:message>
+  <wsdl:message name="AdicionarObservacaoDocumentoProcessoSoapOut">
+    <wsdl:part name="parameters" element="tns:AdicionarObservacaoDocumentoProcessoResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaDocumentosProcessoPorSetorSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaDocumentosProcessoPorSetor" />
+  </wsdl:message>
+  <wsdl:message name="RetornaDocumentosProcessoPorSetorSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaDocumentosProcessoPorSetorResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaAtosDoProcessoSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaAtosDoProcesso" />
+  </wsdl:message>
+  <wsdl:message name="RetornaAtosDoProcessoSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaAtosDoProcessoResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaAtosDoProcessoDeInclusaoAtividadeSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaAtosDoProcessoDeInclusaoAtividade" />
+  </wsdl:message>
+  <wsdl:message name="RetornaAtosDoProcessoDeInclusaoAtividadeSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaAtosDoProcessoDeInclusaoAtividadeResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaTodosAtosSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaTodosAtos" />
+  </wsdl:message>
+  <wsdl:message name="RetornaTodosAtosSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaTodosAtosResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaTecnicosDoAlvaraSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaTecnicosDoAlvara" />
+  </wsdl:message>
+  <wsdl:message name="RetornaTecnicosDoAlvaraSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaTecnicosDoAlvaraResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaTecnicosDaInclusaoDeRtSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaTecnicosDaInclusaoDeRt" />
+  </wsdl:message>
+  <wsdl:message name="RetornaTecnicosDaInclusaoDeRtSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaTecnicosDaInclusaoDeRtResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaTecnicosDaBaixaDeRtSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaTecnicosDaBaixaDeRt" />
+  </wsdl:message>
+  <wsdl:message name="RetornaTecnicosDaBaixaDeRtSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaTecnicosDaBaixaDeRtResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaDadosProcessoSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaDadosProcesso" />
+  </wsdl:message>
+  <wsdl:message name="RetornaDadosProcessoSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaDadosProcessoResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaEnderecoPessoaSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaEnderecoPessoa" />
+  </wsdl:message>
+  <wsdl:message name="RetornaEnderecoPessoaSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaEnderecoPessoaResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaContatosPessoaSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaContatosPessoa" />
+  </wsdl:message>
+  <wsdl:message name="RetornaContatosPessoaSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaContatosPessoaResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaAnalisesPendentesSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaAnalisesPendentes" />
+  </wsdl:message>
+  <wsdl:message name="RetornaAnalisesPendentesSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaAnalisesPendentesResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaAnalisePendentesPorProcessoSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaAnalisePendentesPorProcesso" />
+  </wsdl:message>
+  <wsdl:message name="RetornaAnalisePendentesPorProcessoSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaAnalisePendentesPorProcessoResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaProcessosComAnalisesSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaProcessosComAnalises" />
+  </wsdl:message>
+  <wsdl:message name="RetornaProcessosComAnalisesSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaProcessosComAnalisesResponse" />
+  </wsdl:message>
+  <wsdl:message name="VerificaAnaliseConcluidaSoapIn">
+    <wsdl:part name="parameters" element="tns:VerificaAnaliseConcluida" />
+  </wsdl:message>
+  <wsdl:message name="VerificaAnaliseConcluidaSoapOut">
+    <wsdl:part name="parameters" element="tns:VerificaAnaliseConcluidaResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaAnalisePendentesPorAtosSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaAnalisePendentesPorAtos" />
+  </wsdl:message>
+  <wsdl:message name="RetornaAnalisePendentesPorAtosSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaAnalisePendentesPorAtosResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaDocumentosProcessoPorIdProcSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaDocumentosProcessoPorIdProc" />
+  </wsdl:message>
+  <wsdl:message name="RetornaDocumentosProcessoPorIdProcSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaDocumentosProcessoPorIdProcResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaArquivoSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaArquivo" />
+  </wsdl:message>
+  <wsdl:message name="RetornaArquivoSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaArquivoResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornaTodosArquivosProcessoSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornaTodosArquivosProcesso" />
+  </wsdl:message>
+  <wsdl:message name="RetornaTodosArquivosProcessoSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornaTodosArquivosProcessoResponse" />
+  </wsdl:message>
+  <wsdl:message name="RetornarTodosArquivosDocumentoProcessoSoapIn">
+    <wsdl:part name="parameters" element="tns:RetornarTodosArquivosDocumentoProcesso" />
+  </wsdl:message>
+  <wsdl:message name="RetornarTodosArquivosDocumentoProcessoSoapOut">
+    <wsdl:part name="parameters" element="tns:RetornarTodosArquivosDocumentoProcessoResponse" />
+  </wsdl:message>
+  <wsdl:message name="FinalizarAnaliseSoapIn">
+    <wsdl:part name="parameters" element="tns:FinalizarAnalise" />
+  </wsdl:message>
+  <wsdl:message name="FinalizarAnaliseSoapOut">
+    <wsdl:part name="parameters" element="tns:FinalizarAnaliseResponse" />
+  </wsdl:message>
+  <wsdl:portType name="AnaliseDocumentosSoap">
+    <wsdl:operation name="RetornaDocumentosProcesso">
+      <wsdl:input message="tns:RetornaDocumentosProcessoSoapIn" />
+      <wsdl:output message="tns:RetornaDocumentosProcessoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDocumentoProcessoPorId">
+      <wsdl:input message="tns:RetornaDocumentoProcessoPorIdSoapIn" />
+      <wsdl:output message="tns:RetornaDocumentoProcessoPorIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AtualizaDocumentos">
+      <wsdl:input message="tns:AtualizaDocumentosSoapIn" />
+      <wsdl:output message="tns:AtualizaDocumentosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AdicionarObservacaoDocumentoProcesso">
+      <wsdl:input message="tns:AdicionarObservacaoDocumentoProcessoSoapIn" />
+      <wsdl:output message="tns:AdicionarObservacaoDocumentoProcessoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDocumentosProcessoPorSetor">
+      <wsdl:input message="tns:RetornaDocumentosProcessoPorSetorSoapIn" />
+      <wsdl:output message="tns:RetornaDocumentosProcessoPorSetorSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAtosDoProcesso">
+      <wsdl:input message="tns:RetornaAtosDoProcessoSoapIn" />
+      <wsdl:output message="tns:RetornaAtosDoProcessoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAtosDoProcessoDeInclusaoAtividade">
+      <wsdl:input message="tns:RetornaAtosDoProcessoDeInclusaoAtividadeSoapIn" />
+      <wsdl:output message="tns:RetornaAtosDoProcessoDeInclusaoAtividadeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTodosAtos">
+      <wsdl:input message="tns:RetornaTodosAtosSoapIn" />
+      <wsdl:output message="tns:RetornaTodosAtosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTecnicosDoAlvara">
+      <wsdl:input message="tns:RetornaTecnicosDoAlvaraSoapIn" />
+      <wsdl:output message="tns:RetornaTecnicosDoAlvaraSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTecnicosDaInclusaoDeRt">
+      <wsdl:input message="tns:RetornaTecnicosDaInclusaoDeRtSoapIn" />
+      <wsdl:output message="tns:RetornaTecnicosDaInclusaoDeRtSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTecnicosDaBaixaDeRt">
+      <wsdl:input message="tns:RetornaTecnicosDaBaixaDeRtSoapIn" />
+      <wsdl:output message="tns:RetornaTecnicosDaBaixaDeRtSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDadosProcesso">
+      <wsdl:input message="tns:RetornaDadosProcessoSoapIn" />
+      <wsdl:output message="tns:RetornaDadosProcessoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaEnderecoPessoa">
+      <wsdl:input message="tns:RetornaEnderecoPessoaSoapIn" />
+      <wsdl:output message="tns:RetornaEnderecoPessoaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaContatosPessoa">
+      <wsdl:input message="tns:RetornaContatosPessoaSoapIn" />
+      <wsdl:output message="tns:RetornaContatosPessoaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAnalisesPendentes">
+      <wsdl:input message="tns:RetornaAnalisesPendentesSoapIn" />
+      <wsdl:output message="tns:RetornaAnalisesPendentesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAnalisePendentesPorProcesso">
+      <wsdl:input message="tns:RetornaAnalisePendentesPorProcessoSoapIn" />
+      <wsdl:output message="tns:RetornaAnalisePendentesPorProcessoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaProcessosComAnalises">
+      <wsdl:input message="tns:RetornaProcessosComAnalisesSoapIn" />
+      <wsdl:output message="tns:RetornaProcessosComAnalisesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VerificaAnaliseConcluida">
+      <wsdl:input message="tns:VerificaAnaliseConcluidaSoapIn" />
+      <wsdl:output message="tns:VerificaAnaliseConcluidaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAnalisePendentesPorAtos">
+      <wsdl:input message="tns:RetornaAnalisePendentesPorAtosSoapIn" />
+      <wsdl:output message="tns:RetornaAnalisePendentesPorAtosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDocumentosProcessoPorIdProc">
+      <wsdl:input message="tns:RetornaDocumentosProcessoPorIdProcSoapIn" />
+      <wsdl:output message="tns:RetornaDocumentosProcessoPorIdProcSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaArquivo">
+      <wsdl:input message="tns:RetornaArquivoSoapIn" />
+      <wsdl:output message="tns:RetornaArquivoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTodosArquivosProcesso">
+      <wsdl:input message="tns:RetornaTodosArquivosProcessoSoapIn" />
+      <wsdl:output message="tns:RetornaTodosArquivosProcessoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RetornarTodosArquivosDocumentoProcesso">
+      <wsdl:input message="tns:RetornarTodosArquivosDocumentoProcessoSoapIn" />
+      <wsdl:output message="tns:RetornarTodosArquivosDocumentoProcessoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="FinalizarAnalise">
+      <wsdl:input message="tns:FinalizarAnaliseSoapIn" />
+      <wsdl:output message="tns:FinalizarAnaliseSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AnaliseDocumentosSoap" type="tns:AnaliseDocumentosSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="RetornaDocumentosProcesso">
+      <soap:operation soapAction="http://tempuri.org/RetornaDocumentosProcesso" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDocumentoProcessoPorId">
+      <soap:operation soapAction="http://tempuri.org/RetornaDocumentoProcessoPorId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AtualizaDocumentos">
+      <soap:operation soapAction="http://tempuri.org/AtualizaDocumentos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdicionarObservacaoDocumentoProcesso">
+      <soap:operation soapAction="http://tempuri.org/AdicionarObservacaoDocumentoProcesso" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDocumentosProcessoPorSetor">
+      <soap:operation soapAction="http://tempuri.org/RetornaDocumentosProcessoPorSetor" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAtosDoProcesso">
+      <soap:operation soapAction="http://tempuri.org/RetornaAtosDoProcesso" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAtosDoProcessoDeInclusaoAtividade">
+      <soap:operation soapAction="http://tempuri.org/RetornaAtosDoProcessoDeInclusaoAtividade" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTodosAtos">
+      <soap:operation soapAction="http://tempuri.org/RetornaTodosAtos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTecnicosDoAlvara">
+      <soap:operation soapAction="http://tempuri.org/RetornaTecnicosDoAlvara" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTecnicosDaInclusaoDeRt">
+      <soap:operation soapAction="http://tempuri.org/RetornaTecnicosDaInclusaoDeRt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTecnicosDaBaixaDeRt">
+      <soap:operation soapAction="http://tempuri.org/RetornaTecnicosDaBaixaDeRt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDadosProcesso">
+      <soap:operation soapAction="http://tempuri.org/RetornaDadosProcesso" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaEnderecoPessoa">
+      <soap:operation soapAction="http://tempuri.org/RetornaEnderecoPessoa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaContatosPessoa">
+      <soap:operation soapAction="http://tempuri.org/RetornaContatosPessoa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAnalisesPendentes">
+      <soap:operation soapAction="http://tempuri.org/RetornaAnalisesPendentes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAnalisePendentesPorProcesso">
+      <soap:operation soapAction="http://tempuri.org/RetornaAnalisePendentesPorProcesso" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaProcessosComAnalises">
+      <soap:operation soapAction="http://tempuri.org/RetornaProcessosComAnalises" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerificaAnaliseConcluida">
+      <soap:operation soapAction="http://tempuri.org/VerificaAnaliseConcluida" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAnalisePendentesPorAtos">
+      <soap:operation soapAction="http://tempuri.org/RetornaAnalisePendentesPorAtos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDocumentosProcessoPorIdProc">
+      <soap:operation soapAction="http://tempuri.org/RetornaDocumentosProcessoPorIdProc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaArquivo">
+      <soap:operation soapAction="http://tempuri.org/RetornaArquivo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTodosArquivosProcesso">
+      <soap:operation soapAction="http://tempuri.org/RetornaTodosArquivosProcesso" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornarTodosArquivosDocumentoProcesso">
+      <soap:operation soapAction="http://tempuri.org/RetornarTodosArquivosDocumentoProcesso" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FinalizarAnalise">
+      <soap:operation soapAction="http://tempuri.org/FinalizarAnalise" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AnaliseDocumentosSoap12" type="tns:AnaliseDocumentosSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="RetornaDocumentosProcesso">
+      <soap12:operation soapAction="http://tempuri.org/RetornaDocumentosProcesso" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDocumentoProcessoPorId">
+      <soap12:operation soapAction="http://tempuri.org/RetornaDocumentoProcessoPorId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AtualizaDocumentos">
+      <soap12:operation soapAction="http://tempuri.org/AtualizaDocumentos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AdicionarObservacaoDocumentoProcesso">
+      <soap12:operation soapAction="http://tempuri.org/AdicionarObservacaoDocumentoProcesso" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDocumentosProcessoPorSetor">
+      <soap12:operation soapAction="http://tempuri.org/RetornaDocumentosProcessoPorSetor" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAtosDoProcesso">
+      <soap12:operation soapAction="http://tempuri.org/RetornaAtosDoProcesso" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAtosDoProcessoDeInclusaoAtividade">
+      <soap12:operation soapAction="http://tempuri.org/RetornaAtosDoProcessoDeInclusaoAtividade" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTodosAtos">
+      <soap12:operation soapAction="http://tempuri.org/RetornaTodosAtos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTecnicosDoAlvara">
+      <soap12:operation soapAction="http://tempuri.org/RetornaTecnicosDoAlvara" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTecnicosDaInclusaoDeRt">
+      <soap12:operation soapAction="http://tempuri.org/RetornaTecnicosDaInclusaoDeRt" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTecnicosDaBaixaDeRt">
+      <soap12:operation soapAction="http://tempuri.org/RetornaTecnicosDaBaixaDeRt" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDadosProcesso">
+      <soap12:operation soapAction="http://tempuri.org/RetornaDadosProcesso" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaEnderecoPessoa">
+      <soap12:operation soapAction="http://tempuri.org/RetornaEnderecoPessoa" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaContatosPessoa">
+      <soap12:operation soapAction="http://tempuri.org/RetornaContatosPessoa" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAnalisesPendentes">
+      <soap12:operation soapAction="http://tempuri.org/RetornaAnalisesPendentes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAnalisePendentesPorProcesso">
+      <soap12:operation soapAction="http://tempuri.org/RetornaAnalisePendentesPorProcesso" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaProcessosComAnalises">
+      <soap12:operation soapAction="http://tempuri.org/RetornaProcessosComAnalises" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerificaAnaliseConcluida">
+      <soap12:operation soapAction="http://tempuri.org/VerificaAnaliseConcluida" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaAnalisePendentesPorAtos">
+      <soap12:operation soapAction="http://tempuri.org/RetornaAnalisePendentesPorAtos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaDocumentosProcessoPorIdProc">
+      <soap12:operation soapAction="http://tempuri.org/RetornaDocumentosProcessoPorIdProc" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaArquivo">
+      <soap12:operation soapAction="http://tempuri.org/RetornaArquivo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornaTodosArquivosProcesso">
+      <soap12:operation soapAction="http://tempuri.org/RetornaTodosArquivosProcesso" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RetornarTodosArquivosDocumentoProcesso">
+      <soap12:operation soapAction="http://tempuri.org/RetornarTodosArquivosDocumentoProcesso" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FinalizarAnalise">
+      <soap12:operation soapAction="http://tempuri.org/FinalizarAnalise" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AnaliseDocumentos">
+    <wsdl:port name="AnaliseDocumentosSoap" binding="tns:AnaliseDocumentosSoap">
+      <soap:address location="http://localhost:59626/SiatuWeb/AnaliseDocumentos.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AnaliseDocumentosSoap12" binding="tns:AnaliseDocumentosSoap12">
+      <soap12:address location="http://localhost:59626/SiatuWeb/AnaliseDocumentos.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

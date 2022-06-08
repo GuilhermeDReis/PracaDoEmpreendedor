@@ -1,0 +1,11 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="ViPessoaProdamAtivServCDL" table="siatublu.VI_PESSOA_PRODAM_ATIV_SERV" lazy="false" mutable="false">
+		<id name="Id" column="ID_FISCALIZ_SERVICO">
+			<generator class="assigned"/>
+		</id>
+    <property column="CODIGO" name="Codigo" />
+    <property column="CODIGO_GRUPO_SERVICO" name="CodigoGrupoServico" />
+    <property column="DESCRICAO_SERVICO_GRUPO" name="DescricaoServicoGrupo" />
+    <property column="ALIQUOTA_SERVICO" name="AliquotaServico" />     
+  </class>	
+</hibernate-mapping>

@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="HistoricoCDL" table="VI_VS_HISTORICO_PROCESSO" lazy="false">
+    <id name="Sequencia" column="SEQUENCIA">
+      <generator class="assigned"/>
+    </id>
+    <property name="Id_processo" column="ID_PROCESSO" />
+    <property name="Data" column="DATA" />
+    <property name="Nome_departamento_origem" column="NOME_DEPARTAMENTO_ORIGEM" />
+    <property name="Nome_departamento_destino" column="NOME_DEPARTAMENTO_DESTINO" />
+    <property name="Situacao" column="SITUACAO" />
+    <property name="Data_recebimento" column="DATA_RECEBIMENTO" />
+    <property name="Prazo" column="PRAZO" />
+    <property name="Final_prazo" column="FINAL_PRAZO" />
+    <property name="Despacho" column="DESPACHO" />
+    <property name="Encerramento" column="ENCERRAMENTO" />
+    <property name="Horario" column="HORARIO" />
+    <property name="Data_suspensao" column="DATA_SUSPENSAO" />
+  </class>
+</hibernate-mapping>

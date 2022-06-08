@@ -1,0 +1,20 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="MedicoDentistaCDL" table="VS_MEDICO_DENTISTA" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSMEDE</param>
+      </generator>
+    </id>
+    <many-to-one class="ViPessoaPfPjSiatuCDL" name="PfPjSiatu" column="ID_PESSOA" fetch="select"/>
+    <many-to-one class="AtividadeMedicaCDL" name="AtivMedica" column="ID_ATIVIDADE_MEDICA" fetch="select" />
+    <property name="Tipo" column="TIPO" type="System.Int32" />
+    <property name="CrmCro" column="CRM_CRO" type="System.String" />
+    <property name="RgMedico" column="RG_MEDICO" type="System.String" />
+    <property name="DataEmissaoRg" column="DATA_EMISSAO_RG" type="System.DateTime" />
+    <property name="FoneConsultorio" column="FONE_CONSULTORIO" type="System.String" />
+    <property name="Celular" column="CELULAR" type="System.String" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="HomePage" column="HOME_PAGE" type="System.String" />
+    <many-to-one class="MedicoDentistaCDL" name="MedVisaRespTecnico" column="ID_MED_VISA_RESP_TECNICO" fetch="select" />
+  </class>
+</hibernate-mapping>

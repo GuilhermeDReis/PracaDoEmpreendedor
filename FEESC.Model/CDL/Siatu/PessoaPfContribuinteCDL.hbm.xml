@@ -1,0 +1,41 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PessoaPfContribuinteCDL" table="SIATUBLU.PESSOA_PF_CONTRIBUINTE" lazy="false">
+    <id name="Id" column="ID_PESSOA_PF_CONTRIBUINTE" type="System.Int32">
+      <generator class="assigned" />
+    </id>
+    <many-to-one class="PessoaCDL" name="PessoaContador" column="ID_PESSOA_CONTADOR" />
+    <property name="CmcDv" column="CMC_DV" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Cmc" column="CMC" type="System.String" />
+    <property name="Rg" column="RG" type="System.String" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="DataAbertura" column="DATA_ABERTURA" type="System.DateTime" />
+    <property name="DataEncerramento" column="DATA_ENCERRAMENTO" type="System.DateTime" />
+    <property name="DataHabilitacao" column="DATA_HABILITACAO" type="System.DateTime" />
+    <property name="Observacoes" column="OBSERVACOES" type="System.String" />
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="Fax" column="FAX" type="System.String" />
+    <property name="AtividadeAtualConvertida" column="ATIVIDADE_ATUAL_CONVERTIDA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="DescConsultViabil" column="DESC_CONSULT_VIABIL" type="System.String" />
+    <many-to-one class="AtividadeEconomicaCboCDL" name="AtividadeEconomicaCbo" column="ID_ATIVIDADE_ECONOMICA_CBO" />
+    <!-- <many-to-one class="AtividadeEconomicaCNAECDL" name="AtividadeEconomicaAtual" column="ID_ATIVIDADE_ECONOMICA_ATUAL" />-->
+    <property name="NumeroEmpregados" column="NUMERO_EMPREGADOS" type="System.Int32" />
+    <property name="PessoaTipoAlvara" column="ID_PESSOA_TIPO_ALVARA" type="System.Int32" not-null="false" />
+    <property name="PessoaAtividadeTributacao" column="ID_PESSOA_ATIVIDADE_TRIBUTACAO" type="System.Int32" not-null="false" />
+    <property name="ProcessoEncerramento" column="ID_PROCESSO_ENCERRAMENTO" type="System.Int32" not-null="false" />
+    <property name="PessoaSituacaoAlvara" column="ID_PESSOA_SITUACAO_ALVARA" type="System.Int32" not-null="false" />
+    <property name="PessoaSituacaoMotivo" column="ID_PESSOA_SITUACAO_MOTIVO" type="System.Int32" not-null="false" />
+    <property name="PessoaContadorEndereco" column="ID_PESSOA_CONTADOR_ENDERECO" type="System.Int32" not-null="false" />
+    <!--<property name="IsencaoTipo" column="ID_ISENCAO_TIPO" type="System.Int32" />-->
+    <property name="PessoaNivelIss" column="ID_PESSOA_NIVEL_ISS" type="System.Int32" not-null="false" />
+    <property name="CmcContador" column="CMC_CONTADOR" type="System.String" />
+    <property name="ComplementoDescAtividade" column="COMPLEMENTO_DESC_ATIVIDADE" type="System.String" />
+    <property name="EnviaAlvaraContador" column="ENVIA_ALVARA_CONTADOR" type="System.Char" />
+    <property name="MatriculaOrgaoRegistro" column="MATRICULA_ORGAO_REGISTRO" type="System.String" />
+    <property name="PessoaCategoriaUso" column="ID_PESSOA_CATEGORIA_USO" type="System.Int32" not-null="false" />
+    <property name="PessoaAtividadeEconomica" column="ID_PESSOA_ATIVIDADE_ECONOMICA" type="System.Int32" not-null="false" />
+    <property name="EhMei" column="EH_MEI" type="System.String" />
+    <property name="DataMei" column="DATA_MEI" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

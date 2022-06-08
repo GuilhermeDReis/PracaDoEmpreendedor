@@ -1,0 +1,28 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Regin" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PedidoViabilidadeReginCDL" table="FEESC.PEDIDO_VIABILIDADE_REGIN" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_PEDIDO_VIABILIDADE_REGIN</param>
+      </generator>
+    </id>
+    <!--<many-to-one class="ProtocoloReginCDL" name="ProtocoloRegin" column="ID_PROTOCOLO_REGIN" fetch="select"/>-->
+	<property name="IdProtocoloRegin" column="ID_PROTOCOLO_REGIN" />
+    <property name="CodigoCriacaoConsulta" column="CODIGO_CRIACAO_CONSULTA" type="System.String" />
+    <property name="UrlCriacaoConsulta" column="URL_CRIACAO_CONSULTA" type="System.String" />
+    <property name="DataCriacaoConsulta" column="DATA_CRIACAO_CONSULTA" type="System.DateTime" />
+    <property name="IdConsulta" column="ID_CONSULTA" type="System.Int32" />
+    <property name="TipoEmpresa" column="TIPO_EMPRESA" type="PersistentEnumTipoEmpresa" />
+    <property name="TipoPessoa" column="TIPO_PESSOA" type="PersistentEnumTipoPesssoa" />
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="CpfCnpjSolicitante" column="CPF_CNPJ_SOLICITANTE" type="System.String" />
+    <property name="NomeEmpresa" column="NOME_EMPRESA" type="System.String" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="EhSn" column="EH_SN" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="EnquadramentoFiscal" column="ENQUADRAMENTO_FISCAL" type="PersistentEnumEnquadramentoFiscal" />
+    <property name="NaturezaJuridica" column="CODIGO_NATUREZA_JURIDICA" type="PersistentEnumNaturezaJuridica" />
+    <property name="TipoEstabelecimento" column="TIPO_ESTABELECIMENTO" type="PersistentEnumTipoEstabelecimento" />
+    <property name="AreaUtilizada" column="AREA_UTILIZADA" type="System.Decimal" />
+    <property name="ObjetoSocial" column="OBJETO_SOCIAL" type="AnsiString" />
+    <property name="Erro" column="ERRO" type="System.String" />
+  </class>
+</hibernate-mapping>

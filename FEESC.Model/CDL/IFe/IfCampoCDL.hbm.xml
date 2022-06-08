@@ -1,0 +1,18 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfCampoCDL" table="SIATUBLU.IF_CAMPO" lazy="false">
+    <id name="Id" column="ID_IF_CAMPO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_CAMPO</param>
+      </generator>
+    </id>
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="Campo" column="CAMPO" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Ocorrencia" column="OCORRENCIA" type="System.String" />
+    <property name="Obrigatorio" column="OBRIGATORIO" type="System.String" />
+    <property name="Tipo" column="TIPO" type="System.String" />
+    <property name="Tamanho" column="TAMANHO" type="System.Int32" />
+    <property name="RegraPreenchimento" column="REGRA_PREENCHIMENTO" type="System.String" />   
+    <many-to-one class="IfCampoTipoCDL" name="IfCampoTipo" column="ID_IF_CAMPO_TIPO" />
+  </class>
+</hibernate-mapping>

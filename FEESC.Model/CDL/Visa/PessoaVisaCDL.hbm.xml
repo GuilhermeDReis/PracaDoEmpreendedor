@@ -1,0 +1,22 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PessoaVisaCDL" table="VS_PESSOA_VISA" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSPEVI</param>
+      </generator>
+    </id>
+    <many-to-one class="ViPessoaPfPjSiatuCDL" name="PfSiatu" column="ID_PF_SIATU" fetch="select"/>
+    <many-to-one class="ViPessoaPfPjSiatuCDL" name="PjSiatu" column="ID_PJ_SIATU" fetch="select"/>
+    <property name="AtivCbo" column="ID_ATIV_CBO" />
+    <property name="Pais" column="ID_PAIS" />    
+    <property name="GrauInstrucao" column="GRAU_INSTRUCAO" type="System.Int32" />
+    <property name="Fone" column="FONE" type="System.String" />
+    <property name="Celular" column="CELULAR" type="System.String" />
+    <property name="PassuiCursoArea" column="PASSUI_CURSO_AREA" type="System.Int32" />
+    <property name="TotAnosRamoAli" column="TOT_ANOS_RAMO_ALI" type="System.Int32" />
+    <property name="ExerceuOutraAtiv" column="EXERCEU_OUTRA_ATIV" type="System.Int32" />
+    <property name="InforRadioRevista" column="INFOR_RADIO_REVISTA" type="System.Int32" />
+    <property name="IdMunicipio" column="ID_MUNICIPIO" type="System.Int32" />
+    <property name="IdEstado" column="ID_ESTADO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

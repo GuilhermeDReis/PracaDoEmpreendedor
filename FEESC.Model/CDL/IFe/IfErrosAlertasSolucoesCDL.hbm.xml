@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfErrosAlertasSolucoesCDL" table="SIATUBLU.IF_ERROS_ALERTAS_SOLUCOES" lazy="false">
+    <id name="Id" column="ID_IF_ERROS_ALERTAS_SOLUCOES" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_IF_ERROS_ALERTAS_SOLUCOES</param>
+      </generator>
+    </id>
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="Registro" column="REGISTRO" type="System.String" />
+    <property name="Mensagem" column="MENSAGEM" type="System.String" />
+    <property name="Motivo" column="MOTIVO" type="System.String" />
+    <many-to-one class="IfTipoMensagemCDL" name="IfTipoMensagem" column="ID_IF_TIPO_MENSAGEM" />
+  </class>
+</hibernate-mapping>

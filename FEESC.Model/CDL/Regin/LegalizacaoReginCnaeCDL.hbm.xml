@@ -1,0 +1,14 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Regin" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LegalizacaoReginCnaeCDL" table="FEESC.LEGALIZACAO_REGIN_CNAE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_legalizacao_regin_cnae</param>
+      </generator>
+    </id>
+    <many-to-one class="LegalizacaoReginCDL" name="LegalizacaoReginCDL" column="ID_LEGALIZACAO" />
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="AtividadePrimaria" column="ATIVIDADEPRIMARIA" type="System.String" />
+    
+  </class>
+</hibernate-mapping>

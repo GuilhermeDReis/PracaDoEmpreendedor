@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="AgendaMedicoCartSaudeCDL" table="VS_AGENDA_MEDICO_CART_SAUDE" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSAMCS</param>
+      </generator>
+    </id>
+    <many-to-one class="MedicoCarteiraSaudeCDL" name="MedicoCarteiraSaude" column="ID_MEDICO_CARTEIRA_SAUDE" />
+    <property name="DataAgenda" column="DATA_AGENDA" />
+    <property name="HoraInicio" column="HORA_INICIO" />
+    <property name="NumAtendimentos" column="NUM_ATENDIMENTOS" />
+    <bag name="ConsultaMedica" lazy="true" >
+      <key column="ID_AG_MED_CART_SAUDE" />
+      <one-to-many class="ConsultaMedColaboradorCDL"/>
+    </bag>
+  </class>
+</hibernate-mapping>

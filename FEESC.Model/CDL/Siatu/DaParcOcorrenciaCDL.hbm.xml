@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="DaParcOcorrenciaCDL" table="SIATUBLU.DA_PARC_OCORRENCIA" lazy="false">
+    <id name="Id" column="ID_DA_PARC_OCORRENCIA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_DA_PARC_OCORRENCIA</param>
+      </generator>
+    </id>
+    <property name="DataOcorrencParc" column="DATA_OCORRENC_PARC" type="System.DateTime" />
+    <property name="Observacoes" column="OBSERVACOES" type="System.String" />
+    <many-to-one class="DaParcSituacaoMotivoCDL" name="DaParcSituacaoMotivo" column="ID_DA_PARC_SITUACAO_MOTIVO" />
+    <many-to-one class="DaParcSituacaoCDL" name="DaParcSituacao" column="ID_DA_PARC_SITUACAO" />
+    <many-to-one class="DaParcelamentoCDL" name="DaParcelamento" column="ID_DA_PARCELAMENTO" />
+    <many-to-one class="UsuarioCDL" name="Usuario" column="ID_USUARIO" />
+  </class>
+</hibernate-mapping>

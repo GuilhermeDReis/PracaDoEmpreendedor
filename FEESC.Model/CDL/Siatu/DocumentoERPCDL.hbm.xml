@@ -1,0 +1,8 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="DocumentoERPCDL" table="ERP.DOC$_DOCUMENTO_UPLOAD_E" lazy="false">
+    <id name="Id" column="DOCUMENTID" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <property name="Arquivo" column="CONTENT" />
+  </class>
+</hibernate-mapping>

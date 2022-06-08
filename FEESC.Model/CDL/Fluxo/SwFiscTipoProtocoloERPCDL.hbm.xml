@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Fluxo"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscTipoProtocoloERPCDL" table="FEESC.sw_view_tipo_protocolo_erp" lazy="false" mutable="false" >
+    <id name="TipoProtocolo" column="TIPO_PROTOCOLO">
+      <generator class="assigned"/>
+    </id>    
+    <property name="Descricao" column="DESCRICAO"/>
+    <property name="GrupoProtocolo" column="GRUPO_PROTOCOLO"/>
+    <property name="Departamento" column="DEPARTAMENTO"/>
+    <property name="DepartamentoOrigem" column="DEPTO_ORIGEM" />
+    <property name="Prazo" column="PRAZO"/>
+  </class>
+</hibernate-mapping>

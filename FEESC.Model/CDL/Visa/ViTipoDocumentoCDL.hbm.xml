@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Visa"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViTipoDocumentoCDL" 
+         table="FEESC.VI_TIPO_DOCUMENTO" lazy="false" mutable="false">
+    <id name="Codigo" column="CODIGO">
+      <generator class="assigned"/>
+    </id>
+    <property name="TipoDocumento" column="TIPO_DOCUMENTO" type="System.String" />
+  </class>
+</hibernate-mapping>

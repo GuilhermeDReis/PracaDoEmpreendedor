@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema.Termo" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmTermoDispLegalCDL" table="FEESC.FM_TERMO_DISP_LEGAL" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_FM_TERMO_DISP_LEGAL</param>
+      </generator>
+    </id>
+    <many-to-one class="FmTermoCDL" name="FmTermo" column="ID_FM_TERMO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.FiscalizDispositivoLegalCDL" name="FiscalizDispositivoLegal" column="ID_FISCALIZ_DISPOSITIVO_LEGAL" />
+  </class>
+</hibernate-mapping>

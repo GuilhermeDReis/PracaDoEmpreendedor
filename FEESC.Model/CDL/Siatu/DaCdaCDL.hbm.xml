@@ -1,0 +1,35 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="DaCdaCDL" table="SIATUBLU.DA_CDA" lazy="false">
+    <id name="Id" column="ID_DA_CDA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_DACD</param>
+      </generator>
+    </id>
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="ObsCda" column="OBS_CDA" type="System.String" />
+    <property name="ObsCancCda" column="OBS_CANC_CDA" type="System.String" />
+    <property name="ValorDesconto" column="VALOR_DESCONTO" type="System.Int32" />
+    <property name="EhCdaEletronica" column="EH_CDA_ELETRONICA" type="System.String" />
+    <many-to-one name="DaCdaSituacaoMotivo" class="DaCdaSituacaoMotivoCDL" column="ID_DA_CDA_SITUACAO_MOTIVO"/>
+    <many-to-one name="DaCdaSituacao" class="DaCdaSituacaoCDL" column="ID_DA_CDA_SITUACAO"  />
+    <many-to-one class="ViPessoaTodasCDL" name="Pessoa" column="ID_PESSOA" />
+
+    <bag name="Arquivos" table="SIATUBLU.DA_CDA_ARQUIVO" lazy="true" generic="true" inverse="true" >
+      <key column="ID_DA_CDA"/>
+      <many-to-many class="FEESC.Model.CDL.Siatu.ArquivoCDL, FEESC.Model.CDL" column="ID_ARQUIVO" />
+    </bag>
+
+    <bag name="ExecucaoFiscal" table="SIATUBLU.EXECUCAO_CDA" lazy="true" fetch="select" >
+      <key column="ID_DA_CDA"/>
+      <many-to-many class="ExecucaoFiscalCDL" column="ID_EXECUCAO_FISCAL"/>
+    </bag>
+
+    <bag name="ExecucaoPeticao" table="SIATUBLU.EXECUCAO_CDA_EXC_SUBST" lazy="true" fetch="select" >
+      <key column="ID_DA_CDA"/>
+      <many-to-many class="ExecucaoPeticaoCDL" column="ID_EXECUCAO_PETICAO"/>
+    </bag>
+    
+  </class>
+</hibernate-mapping>

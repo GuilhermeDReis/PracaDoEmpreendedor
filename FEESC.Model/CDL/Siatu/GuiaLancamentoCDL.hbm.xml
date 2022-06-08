@@ -1,0 +1,22 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Siatu" 
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Siatu.GuiaLancamentoCDL" table="SIATUBLU.GUIA_LANCAMENTO" lazy="false">
+    <id name="Id" column="ID_GUIA_LANCAMENTO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_GUIA_LANCAMENTO</param>
+      </generator>
+    </id>
+    <property name="Percentual" column="PERCENTUAL" type="System.Double" />
+    <property name="JurosDa" column="JUROS_DA" type="System.Double" />
+    <many-to-one class="LancamentoCDL" name="Lancamento" column="ID_LANCAMENTO" />
+    <property name="MultaDa" column="MULTA_DA" type="System.Double" />
+    <property name="VlrPrincipal" column="VLR_PRINCIPAL" type="System.Double" />
+    <property name="Desconto" column="DESCONTO" type="System.Double" />
+    <many-to-one class="GuiaCDL" name="Guia" column="ID_GUIA" />
+    <property name="VlrTotal" column="VLR_TOTAL" type="System.Double" />
+    <property name="CorrecaoDa" column="CORRECAO_DA" type="System.Double" />
+    <property name="VlrAbatimento" column="VLR_ABATIMENTO" type="System.Double" />
+    <property name="VlrPagoFicha" column="VLR_PAGO_FICHA" type="System.Double" />
+  </class>
+</hibernate-mapping>

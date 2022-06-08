@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnCamposCDL" table="FEESC.GN_CAMPOS" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_CAMPOS</param>
+      </generator>
+    </id>
+    <property name="DescricaoPropriedade" column="DESCRICAO_PROPRIEDADE" type="System.String" />
+    <property name="TipoCampo" column="TIPO_CAMPO" type="System.Int32" />
+    <property name="ColunaBd" column="COLUNA_BD" type="System.String" />
+    <property name="Rotulo" column="ROTULO" type="System.String" />
+  </class>
+</hibernate-mapping>

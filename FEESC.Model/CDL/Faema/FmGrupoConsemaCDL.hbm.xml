@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmGrupoConsemaCDL" table="FEESC.FM_GRUPO_CONSEMA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_GRUPO_CONSEMA</param>
+      </generator>
+    </id>
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <many-to-one name="IdentificacaoGrupo" column="ID_IDENTIFICACAO_GRUPO_CONSEMA" class="FmIdentificacaoGrupoConsemaCDL"></many-to-one>
+
+    <bag name="Documentos" table="FM_DOC_GRUPO_CONSEMA" inverse="true" lazy="false">
+      <key column="ID_GRUPO_CONSEMA" />
+      <many-to-many column="ID_DOCUMENTO" class="FEESC.Model.CDL.Visa.DocumentoCDL"/>
+    </bag>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CadUnicoAtributoColunaCDL" table="SIATUBLU.CAD_UNICO_ATRIBUTO_COLUNA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_CAD_UNICO_ATRIBUTO_COLUNA</param>
+      </generator>
+    </id>
+    <property name="Tabela" column="TABELA" type="System.String" />
+    <property name="Coluna" column="COLUNA" type="System.String" />
+    <property name="Classe" column="CLASSE" type="System.String" />
+    <property name="Propriedade" column="PROPRIEDADE" type="System.String" />
+    <property name="TipoPessoa" column="ID_TIPO_PESSOA" type="System.Int32" />
+    <property name="IdAtributo" column="ID_ATRIBUTO" type="System.Int32" />
+    <property name="DescricaoAtributo" column="DESCRICAO_ATRIBUTO" type="System.String" /> 
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmProcessoAverbacaoCDL" table="FEESC.FM_PROCESSO_AVERBACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_PROCESSO_AVERBACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <many-to-one name="Imovel" column="ID_IMOVEL" class="FEESC.Model.CDL.Siatu.ViImovelCDL, FEESC.Model.CDL" />
+    <property name="AreaImovel" column="AREA_IMOVEL" type="System.Double" />
+    <property name="AreaSolicitada" column="AREA_SOLICITADA" type="System.Double" />
+    <property name="AreaAutorizada" column="AREA_AUTORIZADA" type="System.Double" />
+    <property name="NumeroIncra" column="NUMERO_INCRA" type="System.String" />
+    <property name="LogradouroRural" column="LOGRADOURO_RURAL" type="System.String" />
+    <property name="ComplementoRural" column="COMPLEMENTO_RURAL" type="System.String" />
+    <property name="DescricaoFinalidadeOutros" column="DESCRICAO_FINALIDADE_OUTROS" type="System.String" />
+    <property name="PequenoProdutor" column="PEQUENO_PRODUTOR" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.EdicaoWeb" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaEdicaoFuncaoUsuarioCDL" table="FEESC.CA_EDICAO_FUNCAO_USUARIO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_EDICAO_FUNCAO_USUARIO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="Usuario" column="ID_USUARIO" />
+    <many-to-one class="FEESC.Framework.CDL.SisGrupoUsuarioCDL, FEESC.Framework.CDL" name="GrupoUsuario" column="ID_GRUPO_USUARIO" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaFuncaoCDL" name="Funcao" column="ID_FUNCAO" />
+  </class>
+</hibernate-mapping>

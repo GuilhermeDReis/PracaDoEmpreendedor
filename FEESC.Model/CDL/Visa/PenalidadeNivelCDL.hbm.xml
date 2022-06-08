@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PenalidadeNivelCDL" table="VS_PENALIDADE_NIVEL" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VSPENI</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="ValorInicio" column="VALOR_INICIO" type="System.Double" />
+    <property name="ValorFim" column="VALOR_FIM" type="System.Double" />
+  </class>
+</hibernate-mapping>

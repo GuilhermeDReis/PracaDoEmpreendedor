@@ -1,0 +1,1087 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc12="http://www.w3.org/2003/05/soap-encoding" xmlns:soap12="http://www.w3.org/2003/05/soap-envelope" xmlns:tns="ServicoPJ" xmlns:soapenc11="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap11="http://schemas.xmlsoap.org/soap/envelope/" targetNamespace="ServicoPJ" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="ServicoPJ">
+      <xsd:element name="ajuizar">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="in1" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ajuizarResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="confirmaLogon">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="confirmaLogonResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getClasseTpParte">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="getClasseTpParteResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="peticionarIntermediariaDiversa">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="in1" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="peticionarIntermediariaDiversaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="peticionarIntermediaria">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="in1" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="peticionarIntermediariaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getAreasCompetenciasClassesEAssuntos">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:int" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getAreasCompetenciasClassesEAssuntosResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getAssuntos">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:int" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="in1" nillable="true" type="xsd:int" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getAssuntosResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoIntimacaoAto">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="in1" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoIntimacaoAtoResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="solicitacaoDocCienciaAto">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="solicitacaoDocCienciaAtoResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ConfirmaLogon">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ConfirmaLogonResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitaLogon">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitaLogonResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoCitacaoCiencia">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="in1" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoCitacaoCienciaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ConsultaNumeroProcesso">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ConsultaNumeroProcessoResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="logon">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="in1" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="logonResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" type="xsd:boolean" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoIntimacaoCiencia">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="in1" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoIntimacaoCienciaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getAreasCompetenciasEClasses">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:int" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getAreasCompetenciasEClassesResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="solicitaLogon">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="solicitaLogonResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getCategoriasEClasses">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="getCategoriasEClassesResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getTiposDocDigital">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="getTiposDocDigitalResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoIntimacaoAutoConfirmada">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoIntimacaoAutoConfirmadaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getTodosAssuntos">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="getTodosAssuntosResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getComarcas">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="getComarcasResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitaListaIntimacoesAguardandoCiencia">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitaListaIntimacoesAguardandoCienciaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitaListaCitacoesAguardandoCiencia">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitaListaCitacoesAguardandoCienciaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getForosEVaras">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="getForosEVarasResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getTiposDiversas">
+        <xsd:complexType />
+      </xsd:element>
+      <xsd:element name="getTiposDiversasResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoCitacaoAto">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="in1" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoCitacaoAtoResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoCitacaoAutoConfirmada">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoCitacaoAutoConfirmadaResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="obterNumeroUnificadoDoProcesso">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="obterNumeroUnificadoDoProcessoResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="obterNumeroSajDoProcesso">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="obterNumeroSajDoProcessoResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoQtdIntimacoes">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SolicitacaoQtdIntimacoesResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="obterDocumentoAnexoAoAto">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="obterDocumentoAnexoAoAtoResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ConsultaPeticao">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="in0" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ConsultaPeticaoResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="out" nillable="true" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="SolicitacaoIntimacaoAutoConfirmadaRequest">
+    <wsdl:part name="parameters" element="tns:SolicitacaoIntimacaoAutoConfirmada" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoIntimacaoAtoResponse">
+    <wsdl:part name="parameters" element="tns:SolicitacaoIntimacaoAtoResponse" />
+  </wsdl:message>
+  <wsdl:message name="getTodosAssuntosRequest">
+    <wsdl:part name="parameters" element="tns:getTodosAssuntos" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoIntimacaoAtoRequest">
+    <wsdl:part name="parameters" element="tns:SolicitacaoIntimacaoAto" />
+  </wsdl:message>
+  <wsdl:message name="getCategoriasEClassesResponse">
+    <wsdl:part name="parameters" element="tns:getCategoriasEClassesResponse" />
+  </wsdl:message>
+  <wsdl:message name="confirmaLogonResponse">
+    <wsdl:part name="parameters" element="tns:confirmaLogonResponse" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoCitacaoAtoResponse">
+    <wsdl:part name="parameters" element="tns:SolicitacaoCitacaoAtoResponse" />
+  </wsdl:message>
+  <wsdl:message name="SolicitaListaCitacoesAguardandoCienciaResponse">
+    <wsdl:part name="parameters" element="tns:SolicitaListaCitacoesAguardandoCienciaResponse" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoCitacaoCienciaResponse">
+    <wsdl:part name="parameters" element="tns:SolicitacaoCitacaoCienciaResponse" />
+  </wsdl:message>
+  <wsdl:message name="getTiposDocDigitalRequest">
+    <wsdl:part name="parameters" element="tns:getTiposDocDigital" />
+  </wsdl:message>
+  <wsdl:message name="obterDocumentoAnexoAoAtoResponse">
+    <wsdl:part name="parameters" element="tns:obterDocumentoAnexoAoAtoResponse" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoCitacaoAtoRequest">
+    <wsdl:part name="parameters" element="tns:SolicitacaoCitacaoAto" />
+  </wsdl:message>
+  <wsdl:message name="getForosEVarasRequest">
+    <wsdl:part name="parameters" element="tns:getForosEVaras" />
+  </wsdl:message>
+  <wsdl:message name="solicitacaoDocCienciaAtoResponse">
+    <wsdl:part name="parameters" element="tns:solicitacaoDocCienciaAtoResponse" />
+  </wsdl:message>
+  <wsdl:message name="confirmaLogonRequest">
+    <wsdl:part name="parameters" element="tns:confirmaLogon" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoCitacaoAutoConfirmadaResponse">
+    <wsdl:part name="parameters" element="tns:SolicitacaoCitacaoAutoConfirmadaResponse" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoIntimacaoCienciaResponse">
+    <wsdl:part name="parameters" element="tns:SolicitacaoIntimacaoCienciaResponse" />
+  </wsdl:message>
+  <wsdl:message name="getAreasCompetenciasEClassesRequest">
+    <wsdl:part name="parameters" element="tns:getAreasCompetenciasEClasses" />
+  </wsdl:message>
+  <wsdl:message name="peticionarIntermediariaDiversaResponse">
+    <wsdl:part name="parameters" element="tns:peticionarIntermediariaDiversaResponse" />
+  </wsdl:message>
+  <wsdl:message name="getAreasCompetenciasClassesEAssuntosResponse">
+    <wsdl:part name="parameters" element="tns:getAreasCompetenciasClassesEAssuntosResponse" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoCitacaoCienciaRequest">
+    <wsdl:part name="parameters" element="tns:SolicitacaoCitacaoCiencia" />
+  </wsdl:message>
+  <wsdl:message name="getAssuntosRequest">
+    <wsdl:part name="parameters" element="tns:getAssuntos" />
+  </wsdl:message>
+  <wsdl:message name="getTodosAssuntosResponse">
+    <wsdl:part name="parameters" element="tns:getTodosAssuntosResponse" />
+  </wsdl:message>
+  <wsdl:message name="getComarcasRequest">
+    <wsdl:part name="parameters" element="tns:getComarcas" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoQtdIntimacoesResponse">
+    <wsdl:part name="parameters" element="tns:SolicitacaoQtdIntimacoesResponse" />
+  </wsdl:message>
+  <wsdl:message name="SolicitaLogonRequest">
+    <wsdl:part name="parameters" element="tns:SolicitaLogon" />
+  </wsdl:message>
+  <wsdl:message name="peticionarIntermediariaRequest">
+    <wsdl:part name="parameters" element="tns:peticionarIntermediaria" />
+  </wsdl:message>
+  <wsdl:message name="getAreasCompetenciasEClassesResponse">
+    <wsdl:part name="parameters" element="tns:getAreasCompetenciasEClassesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ajuizarRequest">
+    <wsdl:part name="parameters" element="tns:ajuizar" />
+  </wsdl:message>
+  <wsdl:message name="ajuizarResponse">
+    <wsdl:part name="parameters" element="tns:ajuizarResponse" />
+  </wsdl:message>
+  <wsdl:message name="obterNumeroSajDoProcessoResponse">
+    <wsdl:part name="parameters" element="tns:obterNumeroSajDoProcessoResponse" />
+  </wsdl:message>
+  <wsdl:message name="solicitacaoDocCienciaAtoRequest">
+    <wsdl:part name="parameters" element="tns:solicitacaoDocCienciaAto" />
+  </wsdl:message>
+  <wsdl:message name="getClasseTpParteResponse">
+    <wsdl:part name="parameters" element="tns:getClasseTpParteResponse" />
+  </wsdl:message>
+  <wsdl:message name="getTiposDiversasResponse">
+    <wsdl:part name="parameters" element="tns:getTiposDiversasResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaPeticaoResponse">
+    <wsdl:part name="parameters" element="tns:ConsultaPeticaoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaNumeroProcessoRequest">
+    <wsdl:part name="parameters" element="tns:ConsultaNumeroProcesso" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaPeticaoRequest">
+    <wsdl:part name="parameters" element="tns:ConsultaPeticao" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoQtdIntimacoesRequest">
+    <wsdl:part name="parameters" element="tns:SolicitacaoQtdIntimacoes" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoIntimacaoCienciaRequest">
+    <wsdl:part name="parameters" element="tns:SolicitacaoIntimacaoCiencia" />
+  </wsdl:message>
+  <wsdl:message name="obterNumeroUnificadoDoProcessoResponse">
+    <wsdl:part name="parameters" element="tns:obterNumeroUnificadoDoProcessoResponse" />
+  </wsdl:message>
+  <wsdl:message name="logonRequest">
+    <wsdl:part name="parameters" element="tns:logon" />
+  </wsdl:message>
+  <wsdl:message name="getTiposDiversasRequest">
+    <wsdl:part name="parameters" element="tns:getTiposDiversas" />
+  </wsdl:message>
+  <wsdl:message name="getClasseTpParteRequest">
+    <wsdl:part name="parameters" element="tns:getClasseTpParte" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoCitacaoAutoConfirmadaRequest">
+    <wsdl:part name="parameters" element="tns:SolicitacaoCitacaoAutoConfirmada" />
+  </wsdl:message>
+  <wsdl:message name="ConfirmaLogonResponse">
+    <wsdl:part name="parameters" element="tns:ConfirmaLogonResponse" />
+  </wsdl:message>
+  <wsdl:message name="logonResponse">
+    <wsdl:part name="parameters" element="tns:logonResponse" />
+  </wsdl:message>
+  <wsdl:message name="obterDocumentoAnexoAoAtoRequest">
+    <wsdl:part name="parameters" element="tns:obterDocumentoAnexoAoAto" />
+  </wsdl:message>
+  <wsdl:message name="obterNumeroSajDoProcessoRequest">
+    <wsdl:part name="parameters" element="tns:obterNumeroSajDoProcesso" />
+  </wsdl:message>
+  <wsdl:message name="SolicitaLogonResponse">
+    <wsdl:part name="parameters" element="tns:SolicitaLogonResponse" />
+  </wsdl:message>
+  <wsdl:message name="SolicitaListaIntimacoesAguardandoCienciaResponse">
+    <wsdl:part name="parameters" element="tns:SolicitaListaIntimacoesAguardandoCienciaResponse" />
+  </wsdl:message>
+  <wsdl:message name="solicitaLogonRequest">
+    <wsdl:part name="parameters" element="tns:solicitaLogon" />
+  </wsdl:message>
+  <wsdl:message name="ConsultaNumeroProcessoResponse">
+    <wsdl:part name="parameters" element="tns:ConsultaNumeroProcessoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ConfirmaLogonRequest">
+    <wsdl:part name="parameters" element="tns:ConfirmaLogon" />
+  </wsdl:message>
+  <wsdl:message name="SolicitacaoIntimacaoAutoConfirmadaResponse">
+    <wsdl:part name="parameters" element="tns:SolicitacaoIntimacaoAutoConfirmadaResponse" />
+  </wsdl:message>
+  <wsdl:message name="getComarcasResponse">
+    <wsdl:part name="parameters" element="tns:getComarcasResponse" />
+  </wsdl:message>
+  <wsdl:message name="getCategoriasEClassesRequest">
+    <wsdl:part name="parameters" element="tns:getCategoriasEClasses" />
+  </wsdl:message>
+  <wsdl:message name="peticionarIntermediariaDiversaRequest">
+    <wsdl:part name="parameters" element="tns:peticionarIntermediariaDiversa" />
+  </wsdl:message>
+  <wsdl:message name="SolicitaListaCitacoesAguardandoCienciaRequest">
+    <wsdl:part name="parameters" element="tns:SolicitaListaCitacoesAguardandoCiencia" />
+  </wsdl:message>
+  <wsdl:message name="getAssuntosResponse">
+    <wsdl:part name="parameters" element="tns:getAssuntosResponse" />
+  </wsdl:message>
+  <wsdl:message name="getAreasCompetenciasClassesEAssuntosRequest">
+    <wsdl:part name="parameters" element="tns:getAreasCompetenciasClassesEAssuntos" />
+  </wsdl:message>
+  <wsdl:message name="getForosEVarasResponse">
+    <wsdl:part name="parameters" element="tns:getForosEVarasResponse" />
+  </wsdl:message>
+  <wsdl:message name="getTiposDocDigitalResponse">
+    <wsdl:part name="parameters" element="tns:getTiposDocDigitalResponse" />
+  </wsdl:message>
+  <wsdl:message name="SolicitaListaIntimacoesAguardandoCienciaRequest">
+    <wsdl:part name="parameters" element="tns:SolicitaListaIntimacoesAguardandoCiencia" />
+  </wsdl:message>
+  <wsdl:message name="peticionarIntermediariaResponse">
+    <wsdl:part name="parameters" element="tns:peticionarIntermediariaResponse" />
+  </wsdl:message>
+  <wsdl:message name="obterNumeroUnificadoDoProcessoRequest">
+    <wsdl:part name="parameters" element="tns:obterNumeroUnificadoDoProcesso" />
+  </wsdl:message>
+  <wsdl:message name="solicitaLogonResponse">
+    <wsdl:part name="parameters" element="tns:solicitaLogonResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ServicoPJPortType">
+    <wsdl:operation name="ajuizar">
+      <wsdl:input name="ajuizarRequest" message="tns:ajuizarRequest" />
+      <wsdl:output name="ajuizarResponse" message="tns:ajuizarResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="confirmaLogon">
+      <wsdl:input name="confirmaLogonRequest" message="tns:confirmaLogonRequest" />
+      <wsdl:output name="confirmaLogonResponse" message="tns:confirmaLogonResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getClasseTpParte">
+      <wsdl:input name="getClasseTpParteRequest" message="tns:getClasseTpParteRequest" />
+      <wsdl:output name="getClasseTpParteResponse" message="tns:getClasseTpParteResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="peticionarIntermediariaDiversa">
+      <wsdl:input name="peticionarIntermediariaDiversaRequest" message="tns:peticionarIntermediariaDiversaRequest" />
+      <wsdl:output name="peticionarIntermediariaDiversaResponse" message="tns:peticionarIntermediariaDiversaResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="peticionarIntermediaria">
+      <wsdl:input name="peticionarIntermediariaRequest" message="tns:peticionarIntermediariaRequest" />
+      <wsdl:output name="peticionarIntermediariaResponse" message="tns:peticionarIntermediariaResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getAreasCompetenciasClassesEAssuntos">
+      <wsdl:input name="getAreasCompetenciasClassesEAssuntosRequest" message="tns:getAreasCompetenciasClassesEAssuntosRequest" />
+      <wsdl:output name="getAreasCompetenciasClassesEAssuntosResponse" message="tns:getAreasCompetenciasClassesEAssuntosResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getAssuntos">
+      <wsdl:input name="getAssuntosRequest" message="tns:getAssuntosRequest" />
+      <wsdl:output name="getAssuntosResponse" message="tns:getAssuntosResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoIntimacaoAto">
+      <wsdl:input name="SolicitacaoIntimacaoAtoRequest" message="tns:SolicitacaoIntimacaoAtoRequest" />
+      <wsdl:output name="SolicitacaoIntimacaoAtoResponse" message="tns:SolicitacaoIntimacaoAtoResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="solicitacaoDocCienciaAto">
+      <wsdl:input name="solicitacaoDocCienciaAtoRequest" message="tns:solicitacaoDocCienciaAtoRequest" />
+      <wsdl:output name="solicitacaoDocCienciaAtoResponse" message="tns:solicitacaoDocCienciaAtoResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmaLogon">
+      <wsdl:input name="ConfirmaLogonRequest" message="tns:ConfirmaLogonRequest" />
+      <wsdl:output name="ConfirmaLogonResponse" message="tns:ConfirmaLogonResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="SolicitaLogon">
+      <wsdl:input name="SolicitaLogonRequest" message="tns:SolicitaLogonRequest" />
+      <wsdl:output name="SolicitaLogonResponse" message="tns:SolicitaLogonResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoCitacaoCiencia">
+      <wsdl:input name="SolicitacaoCitacaoCienciaRequest" message="tns:SolicitacaoCitacaoCienciaRequest" />
+      <wsdl:output name="SolicitacaoCitacaoCienciaResponse" message="tns:SolicitacaoCitacaoCienciaResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaNumeroProcesso">
+      <wsdl:input name="ConsultaNumeroProcessoRequest" message="tns:ConsultaNumeroProcessoRequest" />
+      <wsdl:output name="ConsultaNumeroProcessoResponse" message="tns:ConsultaNumeroProcessoResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="logon">
+      <wsdl:input name="logonRequest" message="tns:logonRequest" />
+      <wsdl:output name="logonResponse" message="tns:logonResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoIntimacaoCiencia">
+      <wsdl:input name="SolicitacaoIntimacaoCienciaRequest" message="tns:SolicitacaoIntimacaoCienciaRequest" />
+      <wsdl:output name="SolicitacaoIntimacaoCienciaResponse" message="tns:SolicitacaoIntimacaoCienciaResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getAreasCompetenciasEClasses">
+      <wsdl:input name="getAreasCompetenciasEClassesRequest" message="tns:getAreasCompetenciasEClassesRequest" />
+      <wsdl:output name="getAreasCompetenciasEClassesResponse" message="tns:getAreasCompetenciasEClassesResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="solicitaLogon">
+      <wsdl:input name="solicitaLogonRequest" message="tns:solicitaLogonRequest" />
+      <wsdl:output name="solicitaLogonResponse" message="tns:solicitaLogonResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getCategoriasEClasses">
+      <wsdl:input name="getCategoriasEClassesRequest" message="tns:getCategoriasEClassesRequest" />
+      <wsdl:output name="getCategoriasEClassesResponse" message="tns:getCategoriasEClassesResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getTiposDocDigital">
+      <wsdl:input name="getTiposDocDigitalRequest" message="tns:getTiposDocDigitalRequest" />
+      <wsdl:output name="getTiposDocDigitalResponse" message="tns:getTiposDocDigitalResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoIntimacaoAutoConfirmada">
+      <wsdl:input name="SolicitacaoIntimacaoAutoConfirmadaRequest" message="tns:SolicitacaoIntimacaoAutoConfirmadaRequest" />
+      <wsdl:output name="SolicitacaoIntimacaoAutoConfirmadaResponse" message="tns:SolicitacaoIntimacaoAutoConfirmadaResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getTodosAssuntos">
+      <wsdl:input name="getTodosAssuntosRequest" message="tns:getTodosAssuntosRequest" />
+      <wsdl:output name="getTodosAssuntosResponse" message="tns:getTodosAssuntosResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getComarcas">
+      <wsdl:input name="getComarcasRequest" message="tns:getComarcasRequest" />
+      <wsdl:output name="getComarcasResponse" message="tns:getComarcasResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="SolicitaListaIntimacoesAguardandoCiencia">
+      <wsdl:input name="SolicitaListaIntimacoesAguardandoCienciaRequest" message="tns:SolicitaListaIntimacoesAguardandoCienciaRequest" />
+      <wsdl:output name="SolicitaListaIntimacoesAguardandoCienciaResponse" message="tns:SolicitaListaIntimacoesAguardandoCienciaResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="SolicitaListaCitacoesAguardandoCiencia">
+      <wsdl:input name="SolicitaListaCitacoesAguardandoCienciaRequest" message="tns:SolicitaListaCitacoesAguardandoCienciaRequest" />
+      <wsdl:output name="SolicitaListaCitacoesAguardandoCienciaResponse" message="tns:SolicitaListaCitacoesAguardandoCienciaResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getForosEVaras">
+      <wsdl:input name="getForosEVarasRequest" message="tns:getForosEVarasRequest" />
+      <wsdl:output name="getForosEVarasResponse" message="tns:getForosEVarasResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getTiposDiversas">
+      <wsdl:input name="getTiposDiversasRequest" message="tns:getTiposDiversasRequest" />
+      <wsdl:output name="getTiposDiversasResponse" message="tns:getTiposDiversasResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoCitacaoAto">
+      <wsdl:input name="SolicitacaoCitacaoAtoRequest" message="tns:SolicitacaoCitacaoAtoRequest" />
+      <wsdl:output name="SolicitacaoCitacaoAtoResponse" message="tns:SolicitacaoCitacaoAtoResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoCitacaoAutoConfirmada">
+      <wsdl:input name="SolicitacaoCitacaoAutoConfirmadaRequest" message="tns:SolicitacaoCitacaoAutoConfirmadaRequest" />
+      <wsdl:output name="SolicitacaoCitacaoAutoConfirmadaResponse" message="tns:SolicitacaoCitacaoAutoConfirmadaResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="obterNumeroUnificadoDoProcesso">
+      <wsdl:input name="obterNumeroUnificadoDoProcessoRequest" message="tns:obterNumeroUnificadoDoProcessoRequest" />
+      <wsdl:output name="obterNumeroUnificadoDoProcessoResponse" message="tns:obterNumeroUnificadoDoProcessoResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="obterNumeroSajDoProcesso">
+      <wsdl:input name="obterNumeroSajDoProcessoRequest" message="tns:obterNumeroSajDoProcessoRequest" />
+      <wsdl:output name="obterNumeroSajDoProcessoResponse" message="tns:obterNumeroSajDoProcessoResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoQtdIntimacoes">
+      <wsdl:input name="SolicitacaoQtdIntimacoesRequest" message="tns:SolicitacaoQtdIntimacoesRequest" />
+      <wsdl:output name="SolicitacaoQtdIntimacoesResponse" message="tns:SolicitacaoQtdIntimacoesResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="obterDocumentoAnexoAoAto">
+      <wsdl:input name="obterDocumentoAnexoAoAtoRequest" message="tns:obterDocumentoAnexoAoAtoRequest" />
+      <wsdl:output name="obterDocumentoAnexoAoAtoResponse" message="tns:obterDocumentoAnexoAoAtoResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaPeticao">
+      <wsdl:input name="ConsultaPeticaoRequest" message="tns:ConsultaPeticaoRequest" />
+      <wsdl:output name="ConsultaPeticaoResponse" message="tns:ConsultaPeticaoResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServicoPJHttpBinding" type="tns:ServicoPJPortType">
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ajuizar">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="ajuizarRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ajuizarResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="confirmaLogon">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="confirmaLogonRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="confirmaLogonResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getClasseTpParte">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getClasseTpParteRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getClasseTpParteResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="peticionarIntermediariaDiversa">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="peticionarIntermediariaDiversaRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="peticionarIntermediariaDiversaResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="peticionarIntermediaria">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="peticionarIntermediariaRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="peticionarIntermediariaResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAreasCompetenciasClassesEAssuntos">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getAreasCompetenciasClassesEAssuntosRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getAreasCompetenciasClassesEAssuntosResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAssuntos">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getAssuntosRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getAssuntosResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoIntimacaoAto">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="SolicitacaoIntimacaoAtoRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SolicitacaoIntimacaoAtoResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="solicitacaoDocCienciaAto">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="solicitacaoDocCienciaAtoRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="solicitacaoDocCienciaAtoResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmaLogon">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="ConfirmaLogonRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ConfirmaLogonResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SolicitaLogon">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="SolicitaLogonRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SolicitaLogonResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoCitacaoCiencia">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="SolicitacaoCitacaoCienciaRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SolicitacaoCitacaoCienciaResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaNumeroProcesso">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="ConsultaNumeroProcessoRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ConsultaNumeroProcessoResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="logon">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="logonRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="logonResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoIntimacaoCiencia">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="SolicitacaoIntimacaoCienciaRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SolicitacaoIntimacaoCienciaResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAreasCompetenciasEClasses">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getAreasCompetenciasEClassesRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getAreasCompetenciasEClassesResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="solicitaLogon">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="solicitaLogonRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="solicitaLogonResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getCategoriasEClasses">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getCategoriasEClassesRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getCategoriasEClassesResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getTiposDocDigital">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getTiposDocDigitalRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getTiposDocDigitalResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoIntimacaoAutoConfirmada">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="SolicitacaoIntimacaoAutoConfirmadaRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SolicitacaoIntimacaoAutoConfirmadaResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getTodosAssuntos">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getTodosAssuntosRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getTodosAssuntosResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getComarcas">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getComarcasRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getComarcasResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SolicitaListaIntimacoesAguardandoCiencia">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="SolicitaListaIntimacoesAguardandoCienciaRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SolicitaListaIntimacoesAguardandoCienciaResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SolicitaListaCitacoesAguardandoCiencia">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="SolicitaListaCitacoesAguardandoCienciaRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SolicitaListaCitacoesAguardandoCienciaResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getForosEVaras">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getForosEVarasRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getForosEVarasResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getTiposDiversas">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getTiposDiversasRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getTiposDiversasResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoCitacaoAto">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="SolicitacaoCitacaoAtoRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SolicitacaoCitacaoAtoResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoCitacaoAutoConfirmada">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="SolicitacaoCitacaoAutoConfirmadaRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SolicitacaoCitacaoAutoConfirmadaResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="obterNumeroUnificadoDoProcesso">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="obterNumeroUnificadoDoProcessoRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="obterNumeroUnificadoDoProcessoResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="obterNumeroSajDoProcesso">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="obterNumeroSajDoProcessoRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="obterNumeroSajDoProcessoResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SolicitacaoQtdIntimacoes">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="SolicitacaoQtdIntimacoesRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="SolicitacaoQtdIntimacoesResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="obterDocumentoAnexoAoAto">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="obterDocumentoAnexoAoAtoRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="obterDocumentoAnexoAoAtoResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConsultaPeticao">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="ConsultaPeticaoRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="ConsultaPeticaoResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ServicoPJ">
+    <wsdl:port name="ServicoPJHttpPort" binding="tns:ServicoPJHttpBinding">
+      <wsdlsoap:address location="http://esaj-hml.tjsc.jus.br/tjws/services/ServicoPJ" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

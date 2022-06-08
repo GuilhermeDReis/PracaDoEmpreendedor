@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Fluxo" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscGrupoAssuntoERPCDL" table="FEESC.sw_view_grupo_assunto_erp" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="assigned"/>
+    </id>
+    <property name="CodigoGrupo" column="CODIGO_GRUPO"  />
+    <property name="DescricaoGrupo" column="DESCRICAO_GRUPO"/>
+    <property name="CodigoAssunto" column="CODIGO_ASSUNTO" />
+    <property name="NomeAssunto" column="NOME_ASSUNTO" />
+    <property name="Mapeado" column="MAPEADO"/>
+    <property name="Prazo" column="PRAZO"/>
+  </class>
+</hibernate-mapping>

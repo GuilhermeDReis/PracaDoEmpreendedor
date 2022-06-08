@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa.Timoneiro" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProdutoEmpresaCDL" table="TIMONEIRO.PRODUTO_EMPRESA" lazy="false">
+    <id name="Id" column="ID_PRODUTO_EMPRESA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_PRODUTO_EMPRESA</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Pontuacao" column="PONTUACAO" type="System.Double" />
+    <property name="Peso" column="PESO" type="System.Double" />
+  </class>
+</hibernate-mapping>

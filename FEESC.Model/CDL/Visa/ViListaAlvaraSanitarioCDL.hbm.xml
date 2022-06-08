@@ -1,0 +1,21 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Visa"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Visa.ViListaAlvaraSanitarioCDL" table="feesc.vi_lista_alvara_sanitario" lazy="false">
+    <id name="IdAlvara" column="ID_ALVARA_SANITARIO">
+      <generator class="assigned"/>
+    </id>
+    <property name="Exercicio" column="EXERCICIO"	/>
+    <property name="CPF_CNPJ" column="CPF_CNPJ"	/>
+    <property name="NomeTipoProcesso" column="NOME_TIPO_PROCESSO" />
+    <property name="DataPeticao" column="DATA_PETICAO" />
+    <property name="DataValidade" column="DATA_VALIDADE" />
+    <property name="DataEmissao" column="DATA_EMISSAO" />
+    <property name="NumProcesso" column="NUM_PROCESSO" />
+    <property name="NumAlvara" column="NUM_ALVARA" />
+    <property name="RazaoSocial" column="RAZAO_SOCIAL" />
+    <property name="Ativo" column="ATIVO" />
+    <property name="Cmc" column="CMC" />
+    <property name="SituacaoAlvara" column="SITUACAO_ALVARA" />
+  </class>
+</hibernate-mapping>

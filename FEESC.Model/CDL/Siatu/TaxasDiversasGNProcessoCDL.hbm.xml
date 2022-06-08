@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="TaxasDiversasGNProcessoCDL" table="FEESC.VI_GN_TAXAS_PROCESSO" lazy="false">
+    <id name="Id" column="CONTADOR" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Faema.GnProcessoCDL, FEESC.Model.CDL" name="GnProcesso" column="ID_GN_PROCESSO" fetch="select" />
+    <many-to-one class="TributoTaxaDiversaCDL" name="TributoTaxaDiversa" column="ID_TRIBUTO_TAXA_DIVERSA" fetch="select" />    
+    <property name="Valor" column="VLR_TOTAL" type="System.Double" />
+    <property name="ValorCampo" column="VLR_CAMPO_PROC" type="System.Double" />
+    <property name="ValorFinal" column="VLR_FINAL" type="System.Double" />
+    <property name="ColunaBD" column="COLUNA_BD" />     
+    
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,23 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmAnaliseProcessoCDL" table="FEESC.FM_ANALISE_PROCESSO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_ANALISE_PROCESSO</param>
+      </generator>
+    </id>
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="Usuario" column="ID_USUARIO" />
+    <many-to-one class="GnProcessoSetorCDL" name="ProcessoSetor" column="ID_PROCESSO_SETOR" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Parecer" column="PARECER" type="AnsiString" />
+    <property name="DataConclusao" column="DATA_CONCLUSAO" type="System.DateTime" />
+    <property name="Concluido" column="CONCLUIDO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="UltimaAnalise" column="ultima_analise" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL"></property>
+    <many-to-one class="FEESC.Model.CDL.Siatu.ArquivoCDL" name="RelatorioParecerAnalise" column="id_arquivo_parecer_analise" />
+    <bag name="ItemAnalise" table="FM_ITEM_ANALISE" inverse="true" lazy="false">
+      <key column="ID_ANALISE_PROCESSO" />
+      <one-to-many class="FmItemAnaliseCDL"/>
+    </bag>
+
+  </class>
+</hibernate-mapping>

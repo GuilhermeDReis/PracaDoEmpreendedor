@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Visa"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViDocumentoProcessoCDL"
+         table="FEESC.VI_DOCUMENTO_PROCESSO" lazy="false" mutable="false">
+    <id name="IdDocProcesso" column="ID_DOC_PROCESSO">
+      <generator class="assigned"/>
+    </id>
+    <property name="IdDocumento" column="ID_DOCUMENTO" type="System.Int32" />
+    <property name="IdProcesso" column="ID_PROCESSO" type="System.Int32" />
+    <property name="Documento" column="DOCUMENTO" type="System.String" />
+    <property name="Situacao" column="SITUACAO" type="System.String" />
+    <property name="DescricaoDeferido" column="DESCRICAO_DEFERIDO" type="System.String" />
+  </class>
+</hibernate-mapping>

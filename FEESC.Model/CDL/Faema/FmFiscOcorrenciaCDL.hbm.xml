@@ -1,0 +1,24 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmFiscOcorrenciaCDL" table="FEESC.FM_FISC_OCORRENCIA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_FISC_OCORRENCIA</param>
+      </generator>
+    </id>
+    <many-to-one class="FmFiscalizacaoCDL" name="FmFiscalizacao" column="ID_FM_FISCALIZACAO" outer-join="true"/>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="DataCriacao" column="DATA_CRIACAO" type="System.DateTime" />
+    <property name="DataFiscalizacao" column="DATA_FISCALIZACAO" type="System.DateTime" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.UsuarioCDL, FEESC.Model.CDL" name="Usuario" column="ID_USUARIO" fetch="select" lazy="false"/>      
+
+    <bag name="Acao" table="FM_ACAO_FISCALIZACAO" inverse="true" lazy="false">
+      <key column="ID_FM_FISC_OCORRENCIA" />
+      <one-to-many class="FmAcaoFiscalizacaoCDL"/>
+    </bag>
+
+    <bag name="Respostas" table="FM_FISCALIZACAO_RESPOSTA" inverse="true" lazy="false">
+      <key column="ID_FM_FISC_OCORRENCIA" />
+      <one-to-many class="FmFiscalizacaoRespostaCDL"/>
+    </bag>
+  </class>
+</hibernate-mapping>

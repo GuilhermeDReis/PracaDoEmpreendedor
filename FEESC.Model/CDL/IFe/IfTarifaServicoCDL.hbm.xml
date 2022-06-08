@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfTarifaServicoCDL" table="SIATUBLU.IF_TARIFA_SERVICO" lazy="false">
+    <id name="Id" column="ID_IF_TARIFA_SERVICO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_TARIFA_SERVICO</param>
+      </generator>
+    </id>
+    <property name="IdtoTari" column="IDTO_TARI" type="System.String" />
+    <property name="DescTari" column="DESC_TARI" type="System.String" />
+    <property name="SubTitu" column="SUB_TITU" type="System.String" />
+    <property name="DataIniVigencia" column="DATA_INI_VIGENCIA" type="System.Int32" />
+    <property name="DataHoraInclusao" column="DATA_HORA_INCLUSAO" type="System.DateTime" />
+    <property name="Cnpj" column="CNPJ" type="System.String" />
+  </class>
+</hibernate-mapping>

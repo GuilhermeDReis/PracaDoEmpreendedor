@@ -1,0 +1,104 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Secretaria" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaSefazCDL" table="FEESC.CA_SEFAZ" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_SEFAZ</param>
+      </generator>
+    </id>
+
+    <!-- ESTES REGISTROS SÃO SOMENTE HISTÓRICOS PARA CONSULTA, POIS NÃO SÃO FK DA TABELA PESSOA DO SIATU
+    <property name="IdRequerente" column="ID_PESSOA_REQUERENTE" type="System.Int32" />
+    <property name="IdSolicitante" column="id_solicitante" type="System.Int32" />
+    ***********************************************************************************************-->
+
+    <property name="IdRequerente" column="id_requerente" type="System.Int32" />
+    <property name="IdSolicitante" column="id_solicitante" type="System.Int32" />
+    <property name="Adequacao" column="ADEQUACAO" />
+    <property name="QtdMaquina" column="QTD_MAQUINA" type="System.Int32" />
+    <property name="QtdVeiculo" column="QTD_VEICULO" type="System.Int32" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="NumeroConsulta" column="NUMERO_CONSULTA" type="System.String" />
+    <property name="DataConsulta" column="DATA_CONSULTA" type="System.DateTime" />
+    <property name="Parecer" column="PARECER" type="System.String" />
+    <property name="TipoVeiculo" column="TIPO_VEICULO" type="AnsiString" />
+    <!--<property name="TipoVeiculo2" column="TIPO_VEICULO_2" type="AnsiString" />-->
+
+    <property name="TipoMaquina" column="TIPO_MAQUINA" type="AnsiString" />
+    <!--<property name="TipoMaquina2" column="TIPO_MAQUINA_2" type="AnsiString" />-->
+
+    <property name="DescricaoAtividade" column="DESCRICAO_ATIVIDADE" type="AnsiString" />
+    <!--<property name="DescricaoAtividade2" column="DESCRICAO_ATIVIDADE_2" type="AnsiString" />-->
+    <property name="ObjetoSocial" column="OBJETO_SOCIAL" type="AnsiString" />
+    <!--<property name="ObjetoSocial2" column="OBJETO_SOCIAL_2" type="AnsiString" />-->
+
+    <property name="Matriz" column="MATRIZ" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="ConsultaAvaliada" column="CONSULTA_AVALIADA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Municipio" column="MUNICIPIO" type="System.String" />
+    <property name="EhContador" column="EH_CONTADOR" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="EhMei" column="eh_mei" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaReginTipoEmpresaCDL" name="TipoEmpresa" column="ID_TIPO_EMPRESA" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaReginTipoInscricaoCDL" name="TipoInscricao" column="ID_TIPO_INSCRICAO" />
+    <property name="AreaUtilizada" column="AREA_UTILIZADA" type="System.Double" />
+    <property name="NumeroIptu" column="NUMERO_IPTU" type="System.String" />
+    <property name="Cep" column="CEP" type="System.String" />
+    <property name="Uf" column="UF" type="System.String" />
+    <property name="TipoLogradouro" column="TIPO_LOGRADOURO" type="System.String" />
+    <property name="Empresa1" column="EMPRESA_1" type="System.String" />
+    <property name="Empresa2" column="EMPRESA_2" type="System.String" />
+    <property name="Empresa3" column="EMPRESA_3" type="System.String" />
+    <many-to-one class="CaSefazCDL" name="ConsultaAnterior" column="ID_CONSULTA_ANTERIOR" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaSituacaoCDL" name="Situacao" column="ID_SITUACAO" />
+    <property name="Bairro" column="BAIRRO" type="System.String" />
+    <property name="Logradouro" column="LOGRADOURO" type="System.String" />
+    <property name="Complemento" column="COMPLEMENTO" type="System.String" />
+    <property name="PontoReferencia" column="PONTO_REFERENCIA" type="System.String" />
+    <property name="Numero" column="NUMERO" type="System.String" />
+    <property name="Hash" column="HASH" type="System.String" />
+    <property name="SaltNumber" column="SALT_NUMBER" type="System.String" />
+    <property name="IdBairro" column="ID_BAIRRO" type="System.Int32" />
+    <property name="IdLogradouro" column="ID_LOGRADOURO" type="System.Int32" />
+    <property name="NumeroFuncionarios" column="NUMERO_FUNCIONARIOS" type="System.Int32" />
+    <property name="NumeroSocios" column="NUMERO_SOCIOS" />
+    <property name="NumeroEmpregados" column="NUMERO_EMPREGADOS" />
+    <property name="DiasTrabalhadosNoMes" column="DIAS_TRABALHADOS_MES" type="System.Int32" />
+    <property name="CpfCnpjRequerente" column="CPFCNPJ_REQUERENTE" type="System.String" />
+    <property name="NomeRequerente" column="NOME_REQUERENTE" type="System.String" />
+
+    <property name="CpfCnpjContador" column="CPFCNPJ_CONTADOR" type="System.String" />
+    <property name="NomeContador" column="NOME_CONTADOR" type="System.String" />
+    <property name="IdEndereco" column="ID_ENDERECO" type="System.Int32" />
+
+    <many-to-one class="FEESC.Model.CDL.Siatu.LancamentoCDL" column="ID_LANCAMENTO" name="Lancamento" fetch="select"/>
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL" column="id_usuario_avaliacao" name="UsuarioAvaliacao" fetch="select"/>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Sefaz.CaNaturezaJuridicaCDL" column="ID_NATUREZA_JURIDICA" name="NaturezaJuridica" fetch="select"/>
+
+    <property name="Matriz_Eh_Constituida" column="MATRIZ_EH_CONSTITUIDA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Matriz_Em_SC" column="MATRIZ_EM_SC" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Atividade_Altera_Objeto_Social" column="ATIVIDADE_ALTERA_OBJETO_SOCIAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Matriz_CNPJ" column="MATRIZ_CNPJ" type="System.String" />
+    <property name="Matriz_NIRE" column="MATRIZ_NIRE" type="System.String" />
+    <property name="NumeroProtocoloREGIN" column="NUMERO_PROTOCOLO_REGIN" type="System.String" />
+    <property name="NIRE" column="NIRE" type="System.String" />
+    <property name="CNPJ" column="CNPJ" type="System.String" />
+    <property name="InscricaoMunicipal" column="INSCRICAO_MUNICIPAL" type="System.String" />
+    <property name="InscricaoEstadual" column="INSCRICAO_ESTADUAL" type="System.String" />
+    <property name="Usuario_Parecer" column="USUARIO_PARECER" type="System.String" />
+    <property name="TonelagemVeiculo" column="TONELAGEM_VEICULO"/>
+
+    <property name="AdequacaoCnaeLayer" column="ADEQUACAO_CNAE_LAYER" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+
+    <bag name="CnaeSelecionados" table="CA_SEFAZ_CNAE" inverse="true" lazy="true">
+      <key column="ID_SEFAZ"/>
+      <one-to-many class="FEESC.Model.CDL.Cartografia.Secretaria.CaSefazCnaeSelecionadoCDL"/>
+    </bag>
+
+    <bag name="Consulta" table="CA_CONSULTA" inverse="true" lazy="true">
+      <key column="ID_SEFAZ"></key>
+      <one-to-many class="FEESC.Model.CDL.Cartografia.Consultas.CaConsultaCDL"/>
+    </bag>
+
+
+
+
+  </class>
+</hibernate-mapping>

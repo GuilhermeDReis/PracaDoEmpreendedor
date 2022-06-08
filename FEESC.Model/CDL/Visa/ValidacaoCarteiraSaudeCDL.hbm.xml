@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ValidacaoCarteiraSaudeCDL" table="VS_VALIDACAO_CARTEIRA_SAUDE" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSVCSA</param>
+      </generator>
+    </id>
+    <many-to-one class="CarteiraSaudePessoaCDL" name="CateiraSaudePessoa" column="ID_CATEIRA_SAUDE_PESSOA" />
+    <many-to-one class="ConsultaMedColaboradorCDL" name="ConsMedColaborador" column="ID_CONS_MED_COLABORADOR" />
+    <property name="DataEmissao" column="DATA_EMISSAO" />
+    <property name="AnoReferencia" column="ANO_REFERENCIA" />
+    <property name="DataValidade" column="DATA_VALIDADE" />
+  </class>
+</hibernate-mapping>

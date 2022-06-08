@@ -1,0 +1,22 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ConPub" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ConcursoPublicoCDL" table="SIATUBLU.CONCURSO_PUBLICO" lazy="false">
+    <id name="Id" column="ID_CONCURSO_PUBLICO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_CONCURSO_PUBLICO</param>
+      </generator>
+    </id>
+    <property name="Protocolo" column="PROTOCOLO" type="System.String" />
+    <property name="Ano" column="ANO" type="System.Int32" />
+    <property name="Concurso" column="CONCURSO" type="System.Int32" />
+    <property name="Valor" column="VALOR" type="System.Decimal" />
+    <property name="DataVencimento" column="DATA_VENCIMENTO" type="System.DateTime" />
+    <property name="DataHoraInclusao" column="DATA_HORA_INCLUSAO" type="System.DateTime" />    
+    <property name="ValorPago" column="VALOR_PAGO" type="System.Decimal" />
+    <property name="Enviado" column="ENVIADO" type="System.String" />
+    <property name="Status" column="STATUS" type="System.Int32" />
+    <property name="Link" column="LINK" type="System.String" />
+    <property name="IdPessoa" column="ID_PESSOA" type="System.Int32" />
+    <property name="CodigoAdministracao" column="CODIGO_ADMINISTRACAO" type="System.Int32" />
+    <property name="DataPagamento" column="DATA_PAGAMENTO" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

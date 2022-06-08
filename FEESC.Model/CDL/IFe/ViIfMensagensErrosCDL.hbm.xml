@@ -1,0 +1,18 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="ViIfMensagensErrosCDL" table="siatublu.VI_IF_MENSAGENS_ERROS" 
+         lazy="false" mutable="false">
+    <id name="Id" column="id_if_campo_erro_alerta_solu" >
+      <generator class="assigned"/>
+    </id>
+    <property column="ID_IF_ERROS_ALERTAS_SOLUCOES" name="IdIfErrosAlertasSolucoes" />
+    <property column="ID_IF_TIPO_MENSAGEM" name="IdIfTipoMensagem" />
+    <property column="ID_IF_CAMPO" name="IdIfCampo" />
+    <property column="NUMERO" name="Numero" />
+    <property column="ID_IF_CAMPO_TIPO" name="IdIfCampotipo" />
+    <property column="CODIGO" name="Codigo" />
+    <property column="REGISTRO" name="Registro" />    
+    <property column="MENSAGEM" name="Mensagem" />
+    <property column="MOTIVO" name="Motivo" />
+    <property column="CAMPO" name="Campo" />
+  </class>	
+</hibernate-mapping>

@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmParametrosCDL" table="FEESC.FM_PARAMETROS" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_PARAMETROS</param>
+      </generator>
+    </id>
+    <property name="NomeOrgao" column="NOME_ORGAO" type="System.String" />
+    <property name="Endereco" column="ENDERECO" type="System.String" />
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="Bairro" column="BAIRRO" type="System.String" />
+    <property name="Cidade" column="CIDADE" type="System.String" />
+    <property name="Uf" column="UF" type="System.String" />
+    <property name="Cep" column="CEP" type="System.String" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+  </class>
+</hibernate-mapping>

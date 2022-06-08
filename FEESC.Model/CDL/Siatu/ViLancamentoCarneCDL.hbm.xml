@@ -1,0 +1,15 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViLancamentoCarneCDL" table="siatublu.VI_LANCAMENTO_CARNE" lazy="false" mutable="false">
+    <id name="Id" column="ID_CARNE">
+      <generator class="assigned"/>
+    </id>
+    <property column="ID_LANCAMENTO" name="IdLancamento" />   
+    <property column="NUMERO_CADASTRO" name="NumeroCadastro" />
+    <property column="TOTAL_ABERTO" name="TotalAberto" />
+    <property column="EXERCICIO" name="Exercicio" />
+    <property column="ID_TRIBUTO" name="IdTributo" />
+    <property column="ID_ITBI" name="IdItbi" />
+    <property column="ORIGEM" name="Origem" />
+    <property column="ID_ORIGEM_LANCAMENTO" name="IdOrigem" />
+  </class>
+</hibernate-mapping>

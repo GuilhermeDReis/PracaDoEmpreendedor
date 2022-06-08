@@ -1,0 +1,18 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaCampoCDL" table="FEESC.CA_CAMPO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CACA</param>
+      </generator>
+    </id>
+    <many-to-one class="CaUnidadeObjetoCDL" name="UnidadeObjeto" column="ID_UNIDADE_OBJETO" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Detalhamento" column="DETALHAMENTO" type="System.String" />    
+    <many-to-one name="Secretaria" column="ID_SECRETARIA" class="FEESC.Model.CDL.Integracao.GnSecretariaCDL"/>
+    <property name="Ajuda" column="AJUDA" type="System.String" />
+    <property name="Imagem" column="IMAGEM"/>
+    <property name="EhObrigatorio" column="EH_OBRIGATORIO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL"  />
+    <many-to-one name="IdentificaCampo" column="ID_IDENTIFICA_CAMPO" class="FEESC.Model.CDL.Cartografia.Consultas.CaIdentificaCampoCDL"/>
+    <many-to-one name="Mascara" column="ID_MASCARA" class="FEESC.Model.CDL.Cartografia.Consultas.CaMascarasCDL"/>
+  </class>
+</hibernate-mapping>

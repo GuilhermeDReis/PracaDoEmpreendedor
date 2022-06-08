@@ -1,0 +1,24 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="MultaCDL" table="SIATUBLU.MULTA" lazy="false">
+    <id name="Id" column="ID_MULTA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_MULTA</param>
+      </generator>
+    </id>
+    <many-to-one class="MultaMotivoCDL" name="MultaMotivo" column="ID_MULTA_MOTIVO" />
+    <many-to-one class="ViEnderecoCDL" name="Endereco" column="ID_ENDERECO" />
+    <many-to-one class="ViPessoaTodasCDL" name="Pessoa" column="ID_PESSOA" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <property name="NumeroMulta" column="NUMERO_MULTA" type="System.Int32" />
+    <property name="NumeroNotificacao" column="NUMERO_NOTIFICACAO" type="System.Int32" />
+    <property name="DataAceite" column="DATA_ACEITE" type="System.DateTime" />
+    <property name="Valor" column="VALOR" type="System.Double" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <many-to-one class="MultaNivelCDL" name="MultaNivel" column="ID_MULTA_NIVEL" />
+    <many-to-one class="FiscaisCDL" name="Fiscais" column="ID_FISCAIS" />
+    <many-to-one class="ViImovelCDL" name="Imovel" column="ID_IMOVEL"/>    
+    <property name="DataNotificacao" column="DATA_NOTIFICACAO" type="System.DateTime" />
+    <property name="IdLancamentoSituacaoMotivo" column="ID_LANCAMENTO_SITUACAO_MOTIVO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

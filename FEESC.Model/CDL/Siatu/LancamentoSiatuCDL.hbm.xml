@@ -1,0 +1,33 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LancamentoSiatuCDL" table="SIATUBLU.LANCAMENTO" lazy="false">
+    <id name="Id" column="ID_LANCAMENTO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_LANCAMENTO</param>
+      </generator>
+    </id>
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="ValorLancamento" column="VALOR_LANCAMENTO"  />
+    <property name="ValorCobrado" column="VALOR_COBRADO" />    
+    <many-to-one class="TributoCDL" name="Tributo" column="ID_TRIBUTO" />
+    <property name="DataAceite" column="DATA_ACEITE" type="System.DateTime" />
+    <property name="DataQuitacao" column="DATA_QUITACAO" type="System.DateTime" />
+    <property name="IdImovel" column="ID_IMOVEL" />
+    <property name="IdPessoa" column="ID_PESSOA" />
+    <many-to-one class="LancamentoSituacaoMotivoCDL" name="LancamentoSituacaoMotivo" column="ID_LANCAMENTO_SITUACAO_MOTIVO" />
+    <property name="IdPerpetuidade" column="ID_PERPETUIDADE" />
+    <property name="IdPerpetSolicitacao" column="ID_PERPET_SOLICITACAO" />
+    <property name="IdItbi" column="ID_ITBI" type="System.Int32" />
+    <many-to-one class="LancamentoSituacaoCDL" name="LancamentoSituacao" column="ID_LANCAMENTO_SITUACAO" />
+    <property name="IdFichaHomologado" column="ID_FICHA_HOMOLOGADO" />
+    <property name="IdLancContribuicaoMelhoria" column="ID_LANC_CONTRIBUICAO_MELHORIA" />            
+    <property name="DescontoBomPagador" column="DESCONTO_BOM_PAGADOR"/>
+    <property name="IdTaxa" column="ID_TAXA" type="System.Int32" />
+    <property name="IdFiscalizAutoInfracao" column="ID_FISCALIZ_AUTO_INFRACAO" />    
+    <many-to-one class="OrigemLancamentoCDL" name="OrigemLancamento" column="ID_ORIGEM_LANCAMENTO" />
+    <property name="IdProcesso" column="ID_PROCESSO" />
+    <property name="IdMulta" column="ID_MULTA" />
+    <property name="IdFaemaTaxa" column="ID_FAEMA_TAXA" />
+    <property name="IdIfIssDoc" column="ID_IF_ISS_DOC" />    
+  </class>
+</hibernate-mapping>

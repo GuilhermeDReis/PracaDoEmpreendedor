@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Fluxo" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscDocAssuntoErpCDL" table="FEESC.SW_FISC_DOC_ASSUNTO_ERP" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_FISC_DOC_ASSUNTO_ERP</param>
+      </generator>
+    </id>
+    <many-to-one class=" FEESC.Model.CDL.Visa.DocumentoCDL, FEESC.Model.CDL" name="Documento" column="ID_DOCUMENTO" />
+    <property name="CodigoAssunto" column="CODIGO_ASSUNTO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

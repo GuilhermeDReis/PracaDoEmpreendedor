@@ -1,0 +1,35 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfIssDocCDL" table="SIATUBLU.IF_ISS_DOC" lazy="false">
+    <id name="Id" column="ID_IF_ISS_DOC" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_ISS_DOC</param>
+      </generator>
+    </id> 
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <property name="AnoReferencia" column="ANO_REFERENCIA" type="System.Int32" />
+    <property name="MesReferencia" column="MES_REFERENCIA" type="System.Int32" />
+    <property name="DataVencimento" column="DATA_VENCIMENTO" type="System.DateTime" />
+    <property name="ValorDocumento" column="VALOR_DOCUMENTO" type="System.Double" />
+    <property name="ValorPago" column="VALOR_PAGO" type="System.Double" />
+    <property name="DataPagamento" column="DATA_PAGAMENTO" type="System.DateTime" />
+    <property name="NumeroControle" column="NUMERO_CONTROLE" type="System.String" />
+    <property name="CodigoBarras" column="CODIGO_BARRAS" type="System.String" />
+    <property name="DataHoraInclusao" column="DATA_HORA_INCLUSAO" type="System.DateTime" />
+    <property name="Status" column="STATUS" type="System.Int32" />
+    <property name="ValorIss" column="VALOR_ISS" type="System.Double" />
+    <property name="ValorRetido" column="VALOR_RETIDO" type="System.Double" />
+    <property name="Enviado" column="ENVIADO" type="System.String" />
+    <property name="IdPessoa" column="ID_PESSOA" type="System.Int32" />
+    <property name="ValorServico" column="VALOR_SERVICO" type="System.Double" />
+    <property name="ValorMulta" column="VALOR_MULTA" type="System.Double" />
+    <property name="ValorJuros" column="VALOR_JUROS" type="System.Double" />
+    <property name="ValorCorrecao" column="VALOR_CORRECAO" type="System.Double" />
+    <property name="DataVencTributo" column="DATA_VENC_TRIBUTO" type="System.DateTime" />
+    <property name="DataCancelamento" column="DATA_CANCELAMENTO" type="System.DateTime" />
+    <property name="TipoBoleto" column="TIPO_BOLETO" type="System.String" />
+    <property name="LinhaDigitavel" column="LINHA_DIGITAVEL" type="System.String" />
+    <property name="Origem" column="ORIGEM" type="System.Int32" />
+    <many-to-one class="FEESC.Model.CDL.IFe.IfDesDifCDL" name="IfDesDif" column="ID_IF_DES_DIF"/>    
+    <property name="IdIfTabRetornoErro" column="ID_IF_TAB_RETORNO_ERRO" type="System.Int32" />    
+  </class>
+</hibernate-mapping>

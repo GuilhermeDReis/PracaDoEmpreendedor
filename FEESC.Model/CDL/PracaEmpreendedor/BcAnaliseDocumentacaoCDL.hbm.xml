@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.PracaEmpreendedor" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="BcAnaliseDocumentacaoCDL" table="FEESC.BC_ANALISE_DOCUMENTACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_BC_ANALISE_DOCUMENTACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="BcBoletimInformacaoCDL" name="BoletimInformacao" column="ID_BOLETIM_INFORMACAO" />
+    <property name="DataSolicitacao" column="DATA_SOLICITACAO" type="System.DateTime" />
+    <property name="DataConclusao" column="DATA_CONCLUSAO" type="System.DateTime" />
+    <property name="Deferido" column="DEFERIDO" type="PersistentBcAnaliseDocumentacaoDeferido" />
+    <property name="Parecer" column="PARECER" type="System.String" />
+  </class>
+</hibernate-mapping>

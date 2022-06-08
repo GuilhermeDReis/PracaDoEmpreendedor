@@ -1,0 +1,10 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="TributoTaxaDiversaCDL" table="SIATUBLU.TRIBUTO_TAXA_DIVERSA" lazy="false">
+    <id name="Id" column="ID_TRIBUTO_TAXA_DIVERSA" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <many-to-one class="TributoCDL" name="Tributo" column="ID_TRIBUTO" />
+    <property name="Valor" column="VALOR" type="System.Double" />    
+  </class>
+</hibernate-mapping>

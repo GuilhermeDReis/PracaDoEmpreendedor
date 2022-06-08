@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema.Termo" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmTermoMotivoCDL" table="FEESC.FM_TERMO_MOTIVO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_FM_TERMO_MOTIVO</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

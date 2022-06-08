@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfDesDifPessoaCDL" table="SIATUBLU.IF_DES_DIF_PESSOA" lazy="false">
+    <id name="Id" column="ID_IF_DES_DIF_PESSOA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_DES_DIF_PESSOA</param>
+      </generator>
+    </id>
+    <many-to-one name="ObjIfDesDif"  class="IfDesDifCDL" column="ID_IF_DES_DIF"></many-to-one>    
+    <property name="Aliquota" column="ALIQUOTA" type="System.Decimal" />
+    <property name="ValorFaturado" column="VALOR_FATURADO" type="System.Decimal" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.FiscalizServicoCDL" name="FiscalizServico" column="ID_FISCALIZ_SERVICO"/>
+    <many-to-one class="FEESC.Model.CDL.Siatu.PessoaCDL" name="Pessoa" column="ID_PESSOA"/>
+    <!--  <many-to-one class="FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL" name="AtividadeEconomicaCNAE" column="ID_ATIVIDADE_ECONOMICA_CNAE"/> -->
+    <property name="NumeroNotaFiscal" column="NUMERO_NOTA_FISCAL" type="System.Int32" />
+    <!--  <property name="SerieNotaFiscal" column="SERIE_NOTA_FISCAL" type="System.String" /> -->
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+   <!--  <property name="TipoNotaFiscal" column="TIPO_NOTA_FISCAL" type="System.String" /> -->
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfIdentifDependenciaCDL" table="SIATUBLU.IF_IDENTIF_DEPENDENCIA" lazy="false">
+    <id name="Id" column="ID_IF_IDENTIF_DEPENDENCIA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_IF_IDENTIFICACAO_DECLARACAO</param>
+      </generator>
+    </id>
+    <property name="CodDepe" column="COD_DEPE" type="System.String" />   
+    <property name="CnpjProprio" column="CNPJ_PROPRIO" type="System.String" />    
+    <many-to-one class="FEESC.Model.CDL.Siatu.MunicipioCDL" name="Municipio" column="ID_MUNICIPIO" />
+    <property name="CtblPropria" column="CTBL_PROPRIA" type="System.String" />
+    <property name="DatInicPara" column="DAT_INIC_PARA" type="System.DateTime" />
+    <property name="DatFimPara" column="DAT_FIM_PARA" type="System.DateTime" />
+    <property name="CnpjUnif" column="CNPJ_UNIF" type="System.String" />   
+    <many-to-one class="FEESC.Model.CDL.Siatu.PessoaPjContribuinteCDL" name="PessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" />
+  </class>
+</hibernate-mapping>

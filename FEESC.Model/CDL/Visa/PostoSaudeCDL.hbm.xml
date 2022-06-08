@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PostoSaudeCDL" table="VS_POSTOS_SAUDE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VSPOSA</param>
+      </generator>
+    </id>
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="Endereco" column="ENDERECO" type="System.String" />
+    <property name="Complemento" column="COMPLEMENTO" type="System.String" />
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="Cep" column="CEP" type="System.Int32" />
+    <property name="Fone" column="FONE" type="System.String" />
+  </class>
+</hibernate-mapping>

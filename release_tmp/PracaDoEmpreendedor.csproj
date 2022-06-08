@@ -1,0 +1,805 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{2EDAF745-11D3-49E8-ACDE-A4DD5117DEA8}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PracaDoEmpreendedor</RootNamespace>
+    <AssemblyName>PracaDoEmpreendedor</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <TargetFrameworkProfile />
+    <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AjaxControlToolkit, Version=3.0.30930.28736, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\AjaxControlToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="Aquarium, Version=1.0.6176.21254, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\Aquarium.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.DynamicProxy, Version=1.1.5.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\Castle.DynamicProxy.dll</HintPath>
+    </Reference>
+    <Reference Include="CodigoDeBarras, Version=1.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\CodigoDeBarras.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Charts.Designer.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\DevExpress 15.2\Components\Bin\Framework\DevExpress.Charts.Designer.v15.2.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Charts.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\DevExpress 15.2\Components\Bin\Framework\DevExpress.Charts.v15.2.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Data.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.DataAccess.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\DevExpress 15.2\Components\Bin\Framework\DevExpress.DataAccess.v15.2.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.RichEdit.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Utils.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\DevExpress 15.2\Components\Bin\Framework\DevExpress.Utils.v15.2.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxThemes.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Charts.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\DevExpress 15.2\Components\Bin\Framework\DevExpress.Xpf.Charts.v15.2.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\DevExpress 15.2\Components\Bin\Framework\DevExpress.XtraCharts.v15.2.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v15.2.Web, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\DevExpress 15.2\Components\Bin\Framework\DevExpress.XtraCharts.v15.2.Web.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraEditors.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraPrinting.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\Program Files (x86)\DevExpress 15.2\Components\Bin\Framework\DevExpress.XtraReports.v15.2.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="FEESC.Componentes, Version=1.8.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.Componentes.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework, Version=1.8.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.BLL, Version=1.8.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.Framework.BLL.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.BLL.XmlSerializers, Version=1.6.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.Framework.BLL.XmlSerializers.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.Cartografia, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.Framework.Cartografia.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.CDL, Version=1.8.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.Framework.CDL.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.CooliteTool, Version=1.6.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.Framework.CooliteTool.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.DAL, Version=1.6.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.Framework.DAL.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.DynamicFactory, Version=1.6.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.Framework.DynamicFactory.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.Web, Version=1.6.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.Framework.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Model.XmlSerializers, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.Model.XmlSerializers.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.PadroesProjeto, Version=1.6.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\FEESC.PadroesProjeto.dll</HintPath>
+    </Reference>
+    <Reference Include="GoogleMap">
+      <HintPath>..\framework\GoogleMap.dll</HintPath>
+    </Reference>
+    <Reference Include="Iesi.Collections, Version=1.0.1.0, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\Iesi.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="Ionic.Zip, Version=1.9.1.5, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\Ionic.Zip.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.0.2.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\Microsoft.ReportViewer.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>lib\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate, Version=3.0.0.4000, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.ByteCode.LinFu, Version=3.0.0.4000, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\NHibernate.ByteCode.LinFu.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Caching">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ServiceModel">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.DynamicData">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Entity">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.ApplicationServices">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Configuration">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Services">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.EnterpriseServices">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="UCrypt.vb, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\framework\UCrypt.vb.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Default.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="Imagens\bandeira_blumenau.png" />
+    <Content Include="Imagens\icone.png" />
+    <Content Include="Imagens\logo_praca.png" />
+    <Content Include="Imagens\rodape.png" />
+    <Content Include="Page.Master" />
+    <Content Include="packages.config" />
+    <None Include="Properties\PublishProfiles\FTP.pubxml" />
+    <None Include="Properties\PublishProfiles\publishPracaEmpreendedor.pubxml" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\AnaliseDocumentosVisa\AnaliseDocumentos.wsdl" />
+    <Content Include="Pages\DownloadXlsxEmailsContribuintes.aspx" />
+    <Content Include="Pages\EnvioEmailContribuinte.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\Estatisticas\ControleAdministrativo.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\DownloadCertidaoBaixa.aspx" />
+    <EmbeddedResource Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorConsultaBaixaEF.aspx" />
+    <EmbeddedResource Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorConsultaBaixaDA.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCUploadDocs.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\UserControl\UCBoletimHistoricoDocumentos.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\UserControl\UCVisualizarIndeferimentosAnteriores.ascx" />
+    <Content Include="Pages\Regin\Protocolos\RespostaManual.aspx" />
+    <Content Include="Pages\Visa\AnaliseDetalhes.aspx" />
+    <Content Include="Pages\Visa\DownloadArquivoVisa.aspx" />
+    <Content Include="Pages\Visa\DownloadTodosDocProcVisa.aspx" />
+    <Content Include="Service References\AnaliseDocumentosVisa\PracaDoEmpreendedor.AnaliseDocumentosVisa.AnaliseDocumentacao.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\AnaliseDocumentosVisa\PracaDoEmpreendedor.AnaliseDocumentosVisa.ArquivoDocumentoProcesso.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\AnaliseDocumentosVisa\PracaDoEmpreendedor.AnaliseDocumentosVisa.AtoGenerico.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\AnaliseDocumentosVisa\PracaDoEmpreendedor.AnaliseDocumentosVisa.AtosUniversal.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\AnaliseDocumentosVisa\PracaDoEmpreendedor.AnaliseDocumentosVisa.ContatoPessoa.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\AnaliseDocumentosVisa\PracaDoEmpreendedor.AnaliseDocumentosVisa.DadosProcesso.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\AnaliseDocumentosVisa\PracaDoEmpreendedor.AnaliseDocumentosVisa.DocumentoProcesso.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\AnaliseDocumentosVisa\PracaDoEmpreendedor.AnaliseDocumentosVisa.ResponsavelTec.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\AnaliseDocumentosVisa\PracaDoEmpreendedor.AnaliseDocumentosVisa.RetornaArquivoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\AnaliseDocumentosVisa\PracaDoEmpreendedor.AnaliseDocumentosVisa.RetornaProcessosComAnalisesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\AnaliseDocumentosVisa\PracaDoEmpreendedor.AnaliseDocumentosVisa.VsDocProcessoCDL.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Pages\Visa\PesquisaAnalises.aspx" />
+    <None Include="Service References\AnaliseDocumentosVisa\AnaliseDocumentos.disco" />
+    <None Include="Service References\AnaliseDocumentosVisa\configuration91.svcinfo" />
+    <None Include="Service References\AnaliseDocumentosVisa\configuration.svcinfo" />
+    <None Include="Service References\AnaliseDocumentosVisa\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Services\Alvara.asmx" />
+    <None Include="Web References\WSEmissaoAlvara\Alvara.disco" />
+    <None Include="Web References\WSServicoRelatorioConsulta\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\WSEmissaoAlvara\Alvara.wsdl" />
+    <Content Include="Testes\PaginaParaTestes.aspx" />
+    <Content Include="Web References\WSEmissaoAlvara\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </Content>
+    <None Include="Web References\WSServicoRelatorioConsulta\ServicoRelatorioConsulta.wsdl" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Imagens\background_login.jpg" />
+    <Content Include="Login.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\ConsultaMapaAberturaEmpresas.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\DownloadArquivoEmail.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\DownloadRelatorioConsulta.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\EmailsContribuintes.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\Estatisticas\ControleAlvaras.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorAnaliseDocumento.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorAnaliseDocumentoDownload.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorAnaliseBaixa.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorConsultaBaixa.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCAtividadesEconomicas.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCContador.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCDocumentos.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCEncerrarAnalise.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCEndereco.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCInformacoes.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorConsulta.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorDocumentosRequeridos.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorPreVisualizarAlvara.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\PracaEmpreendedorVisualizarAlvara.aspx" />
+    <Content Include="Pages\PracaEmpreendedor\UserControl\UCAtividadesEconomicas.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\UserControl\UCBoletimDocumentos.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\UserControl\UCBoletimSocios.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\UserControl\UCContador.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\UserControl\UCEncerrarAnaliseBoletim.ascx" />
+    <Content Include="Pages\PracaEmpreendedor\UserControl\UCInfoBoletim.ascx" />
+    <None Include="Web References\WSServicoRelatorioConsulta\ServicoRelatorioConsulta.disco" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App\UserManager.cs" />
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EnvioDeEmailContribuinteEmpresarial\EnvioEmailRetorno.cs" />
+    <Compile Include="EnvioDeEmailContribuinteEmpresarial\TimerEnviaEmailContribEmpresarial.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Page.Master.cs">
+      <DependentUpon>Page.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Page.Master.designer.cs">
+      <DependentUpon>Page.Master</DependentUpon>
+    </Compile>
+    <Compile Include="NHibernateModule.cs" />
+    <Compile Include="Pages\DownloadXlsxEmailsContribuintes.aspx.cs">
+      <DependentUpon>DownloadXlsxEmailsContribuintes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\DownloadXlsxEmailsContribuintes.aspx.designer.cs">
+      <DependentUpon>DownloadXlsxEmailsContribuintes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EnvioEmailContribuinte.aspx.cs">
+      <DependentUpon>EnvioEmailContribuinte.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\EnvioEmailContribuinte.aspx.designer.cs">
+      <DependentUpon>EnvioEmailContribuinte.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\ConsultaMapaAberturaEmpresas.aspx.cs">
+      <DependentUpon>ConsultaMapaAberturaEmpresas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\ConsultaMapaAberturaEmpresas.aspx.designer.cs">
+      <DependentUpon>ConsultaMapaAberturaEmpresas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\DownloadArquivoEmail.aspx.cs">
+      <DependentUpon>DownloadArquivoEmail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\DownloadArquivoEmail.aspx.designer.cs">
+      <DependentUpon>DownloadArquivoEmail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\DownloadRelatorioConsulta.aspx.cs">
+      <DependentUpon>DownloadRelatorioConsulta.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\DownloadRelatorioConsulta.aspx.designer.cs">
+      <DependentUpon>DownloadRelatorioConsulta.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\EmailsContribuintes.aspx.cs">
+      <DependentUpon>EmailsContribuintes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\EmailsContribuintes.aspx.designer.cs">
+      <DependentUpon>EmailsContribuintes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\Estatisticas\ControleAdministrativo.aspx.cs">
+      <DependentUpon>ControleAdministrativo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\Estatisticas\ControleAdministrativo.aspx.designer.cs">
+      <DependentUpon>ControleAdministrativo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\Estatisticas\ControleAlvaras.aspx.cs">
+      <DependentUpon>ControleAlvaras.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\Estatisticas\ControleAlvaras.aspx.designer.cs">
+      <DependentUpon>ControleAlvaras.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorAnaliseDocumento.aspx.cs">
+      <DependentUpon>PracaEmpreendedorAnaliseDocumento.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorAnaliseDocumento.aspx.designer.cs">
+      <DependentUpon>PracaEmpreendedorAnaliseDocumento.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorAnaliseDocumentoDownload.aspx.cs">
+      <DependentUpon>PracaEmpreendedorAnaliseDocumentoDownload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorAnaliseDocumentoDownload.aspx.designer.cs">
+      <DependentUpon>PracaEmpreendedorAnaliseDocumentoDownload.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\DownloadCertidaoBaixa.aspx.cs">
+      <DependentUpon>DownloadCertidaoBaixa.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\DownloadCertidaoBaixa.aspx.designer.cs">
+      <DependentUpon>DownloadCertidaoBaixa.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorAnaliseBaixa.aspx.cs">
+      <DependentUpon>PracaEmpreendedorAnaliseBaixa.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorAnaliseBaixa.aspx.designer.cs">
+      <DependentUpon>PracaEmpreendedorAnaliseBaixa.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorConsultaBaixaEF.aspx.cs">
+      <DependentUpon>PracaEmpreendedorConsultaBaixaEF.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorConsultaBaixaEF.aspx.designer.cs">
+      <DependentUpon>PracaEmpreendedorConsultaBaixaEF.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorConsultaBaixaDA.aspx.cs">
+      <DependentUpon>PracaEmpreendedorConsultaBaixaDA.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorConsultaBaixaDA.aspx.designer.cs">
+      <DependentUpon>PracaEmpreendedorConsultaBaixaDA.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorConsultaBaixa.aspx.cs">
+      <DependentUpon>PracaEmpreendedorConsultaBaixa.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\PracaEmpreendedorConsultaBaixa.aspx.designer.cs">
+      <DependentUpon>PracaEmpreendedorConsultaBaixa.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCAtividadesEconomicas.ascx.cs">
+      <DependentUpon>UCAtividadesEconomicas.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCAtividadesEconomicas.ascx.designer.cs">
+      <DependentUpon>UCAtividadesEconomicas.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCContador.ascx.cs">
+      <DependentUpon>UCContador.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCContador.ascx.designer.cs">
+      <DependentUpon>UCContador.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCUploadDocs.ascx.cs">
+      <DependentUpon>UCUploadDocs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCUploadDocs.ascx.designer.cs">
+      <DependentUpon>UCUploadDocs.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCDocumentos.ascx.cs">
+      <DependentUpon>UCDocumentos.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCDocumentos.ascx.designer.cs">
+      <DependentUpon>UCDocumentos.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCEncerrarAnalise.ascx.cs">
+      <DependentUpon>UCEncerrarAnalise.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCEncerrarAnalise.ascx.designer.cs">
+      <DependentUpon>UCEncerrarAnalise.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCEndereco.ascx.cs">
+      <DependentUpon>UCEndereco.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCEndereco.ascx.designer.cs">
+      <DependentUpon>UCEndereco.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCInformacoes.ascx.cs">
+      <DependentUpon>UCInformacoes.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorBaixa\UserControlsAnalisarBaixa\UCInformacoes.ascx.designer.cs">
+      <DependentUpon>UCInformacoes.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorConsulta.aspx.cs">
+      <DependentUpon>PracaEmpreendedorConsulta.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorConsulta.aspx.designer.cs">
+      <DependentUpon>PracaEmpreendedorConsulta.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorDocumentosRequeridos.aspx.cs">
+      <DependentUpon>PracaEmpreendedorDocumentosRequeridos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorDocumentosRequeridos.aspx.designer.cs">
+      <DependentUpon>PracaEmpreendedorDocumentosRequeridos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorPreVisualizarAlvara.aspx.cs">
+      <DependentUpon>PracaEmpreendedorPreVisualizarAlvara.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorPreVisualizarAlvara.aspx.designer.cs">
+      <DependentUpon>PracaEmpreendedorPreVisualizarAlvara.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorVisualizarAlvara.aspx.cs">
+      <DependentUpon>PracaEmpreendedorVisualizarAlvara.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\PracaEmpreendedorVisualizarAlvara.aspx.designer.cs">
+      <DependentUpon>PracaEmpreendedorVisualizarAlvara.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCAtividadesEconomicas.ascx.cs">
+      <DependentUpon>UCAtividadesEconomicas.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCAtividadesEconomicas.ascx.designer.cs">
+      <DependentUpon>UCAtividadesEconomicas.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCBoletimDocumentos.ascx.cs">
+      <DependentUpon>UCBoletimDocumentos.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCBoletimDocumentos.ascx.designer.cs">
+      <DependentUpon>UCBoletimDocumentos.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCBoletimHistoricoDocumentos.ascx.cs">
+      <DependentUpon>UCBoletimHistoricoDocumentos.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCBoletimHistoricoDocumentos.ascx.designer.cs">
+      <DependentUpon>UCBoletimHistoricoDocumentos.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCBoletimSocios.ascx.cs">
+      <DependentUpon>UCBoletimSocios.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCBoletimSocios.ascx.designer.cs">
+      <DependentUpon>UCBoletimSocios.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCContador.ascx.cs">
+      <DependentUpon>UCContador.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCContador.ascx.designer.cs">
+      <DependentUpon>UCContador.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCEncerrarAnaliseBoletim.ascx.cs">
+      <DependentUpon>UCEncerrarAnaliseBoletim.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCEncerrarAnaliseBoletim.ascx.designer.cs">
+      <DependentUpon>UCEncerrarAnaliseBoletim.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCInfoBoletim.ascx.cs">
+      <DependentUpon>UCInfoBoletim.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCInfoBoletim.ascx.designer.cs">
+      <DependentUpon>UCInfoBoletim.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCVisualizarIndeferimentosAnteriores.ascx.cs">
+      <DependentUpon>UCVisualizarIndeferimentosAnteriores.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\PracaEmpreendedor\UserControl\UCVisualizarIndeferimentosAnteriores.ascx.designer.cs">
+      <DependentUpon>UCVisualizarIndeferimentosAnteriores.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Regin\Protocolos\RespostaManual.aspx.cs">
+      <DependentUpon>RespostaManual.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Regin\Protocolos\RespostaManual.aspx.designer.cs">
+      <DependentUpon>RespostaManual.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Siatu\ApiSiatuDocumentos.cs" />
+    <Compile Include="Pages\Siatu\ParametrosGuiaPadraoMaxicredito.cs" />
+    <Compile Include="Pages\Visa\AnaliseDetalhes.aspx.cs">
+      <DependentUpon>AnaliseDetalhes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Visa\AnaliseDetalhes.aspx.designer.cs">
+      <DependentUpon>AnaliseDetalhes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Visa\DownloadArquivoVisa.aspx.cs">
+      <DependentUpon>DownloadArquivoVisa.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Visa\DownloadArquivoVisa.aspx.designer.cs">
+      <DependentUpon>DownloadArquivoVisa.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Visa\DownloadTodosDocProcVisa.aspx.cs">
+      <DependentUpon>DownloadTodosDocProcVisa.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Visa\DownloadTodosDocProcVisa.aspx.designer.cs">
+      <DependentUpon>DownloadTodosDocProcVisa.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Visa\ImpressoesVisa.cs" />
+    <Compile Include="Pages\Visa\PesquisaAnalises.aspx.cs">
+      <DependentUpon>PesquisaAnalises.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Visa\PesquisaAnalises.aspx.designer.cs">
+      <DependentUpon>PesquisaAnalises.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\AnaliseDocumentosVisa\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Services\Alvara.asmx.cs">
+      <DependentUpon>Alvara.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Testes\PaginaParaTestes.aspx.cs">
+      <DependentUpon>PaginaParaTestes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Testes\PaginaParaTestes.aspx.designer.cs">
+      <DependentUpon>PaginaParaTestes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\WSEmissaoAlvara\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\WSServicoRelatorioConsulta\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://localhost:50515/ServicoRelatorioConsulta.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\WSServicoRelatorioConsulta\</RelPath>
+      <UpdateFromURL>http://localhost:50515/ServicoRelatorioConsulta.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>PracaDoEmpreendedor_WSServicoRelatorioConsulta_ServicoRelatorioConsulta</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://localhost:52994/Services/Alvara.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\WSEmissaoAlvara\</RelPath>
+      <UpdateFromURL>http://localhost:52994/Services/Alvara.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>PracaDoEmpreendedor_WSEmissaoAlvara_Alvara</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\AnaliseDocumentosVisa\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FEESC.Model\FEESC.Model.csproj">
+      <Project>{1c1eba6b-cdcf-463a-8059-3761f35906c0}</Project>
+      <Name>FEESC.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\FEESC.Report\FEESC.Report.csproj">
+      <Project>{90320716-bb32-4d7a-98e5-881e235a712f}</Project>
+      <Name>FEESC.Report</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Scripts\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>53010</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:52994/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <PropertyGroup>
+    <PostBuildEvent>IF NOT $(ConfigurationName) == Release GOTO :END
+  "C:\WINDOWS\Microsoft.NET\Framework\v4.0.30319\aspnet_compiler.exe" -f -fixednames -p  $(ProjectDir) -v / $(SolutionDir)release_tmp"
+:END</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

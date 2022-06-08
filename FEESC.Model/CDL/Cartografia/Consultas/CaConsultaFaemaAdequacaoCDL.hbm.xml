@@ -1,0 +1,12 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaConsultaFaemaAdequacaoCDL" table="FEESC.ca_consulta_faema_adequacao" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_ca_consulta_faema_adequacao</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaAdequacaoAtivZonaCDL" name="Adequacao" column="id_adequacao" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.ClasseBase.BaseConsultaAtivFaemaCDL" name="ConsultaAtivFaema" column="id_consulta_ativ_faema" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaPortePotSonoroCDL" name="AdequacaoPotSonoro" column="id_porte_pot_sonoro" />
+  </class>
+</hibernate-mapping>

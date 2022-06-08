@@ -1,0 +1,26 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ItbiImovelUnidadeCDL" table="SIATUBLU.ITBI_IMOVEL_UNIDADE" lazy="false">
+    <id name="Id" column="ID_ITBI_IMOVEL_UNIDADE" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_ITBI_IMOV_UNID</param>
+      </generator>
+    </id>
+    <property name="IdItbi" column="ID_ITBI" type="System.Int32" />
+    <property name="IdImovelUnidade" column="ID_IMOVEL_UNIDADE" type="System.Int32" />
+    <property name="AreaConstruida" column="AREA_CONSTRUIDA" type="System.Double" />
+    <property name="AreaTributavel" column="AREA_TRIBUTAVEL" type="System.Double" />
+    <property name="AreaReal" column="AREA_REAL" type="System.Double" />
+    <property name="FracaoIdeal" column="FRACAO_IDEAL" type="System.Double" />
+    <property name="FracaoIdealTotal" column="FRACAO_IDEAL_TOTAL" type="System.Double" />
+    <property name="AnoConstrucao" column="ANO_CONSTRUCAO" type="System.Int32" />
+    <property name="AnoCadastro" column="ANO_CADASTRO" type="System.Int32" />
+    <property name="IdTipologia" column="ID_TIPOLOGIA" type="System.Int32" />
+    <property name="IdTipoUso" column="ID_TIPO_USO" type="System.Int32" />
+    <property name="IdEstrutura" column="ID_ESTRUTURA" />
+    <property name="IdMaterialPredominante" column="ID_MATERIAL_PREDOMINANTE" />
+    <property name="IdRevestimentoExterno" column="ID_REVESTIMENTO_EXTERNO" />
+    <property name="IdPinturaExterna" column="ID_PINTURA_EXTERNA" />
+    <property name="IdCobertura" column="ID_COBERTURA" />
+    <property name="IdEsquadria" column="ID_ESQUADRIA" />
+  </class>
+</hibernate-mapping>

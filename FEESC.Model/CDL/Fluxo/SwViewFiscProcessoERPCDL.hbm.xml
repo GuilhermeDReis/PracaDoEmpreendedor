@@ -1,0 +1,42 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Fluxo"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwViewFiscProcessoERPCDL"
+         table="FEESC.SW_VIEW_FISCALIZACOES" lazy="false" mutable="false" >
+    <id name="IdProcesso" column="ID_PROCESSO">
+      <generator class="assigned" />
+    </id>
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="Responsavel" column="ID_RESPONSAVEL" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL, FEESC.Model.CDL" name="ProcessoSiatu" column="ID_PROCESSO" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Visa.ViPessoaPfPjSiatuCDL, FEESC.Model.CDL" name="Pessoa" column="ID_PESSOA" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.BairroCDL, FEESC.Model.CDL" name="Bairro" column="ID_BAIRRO" fetch="select" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.LogradouroCDL, FEESC.Model.CDL" name="Logradouro" column="ID_LOGRADOURO" fetch="select" />
+    <property name="ChefeSetor" column="CHEFE"/>
+    <property name="Setor" column="SETOR"/>
+    <property name="IdSetor" column="ID_SETOR"/>
+    <many-to-one class="SwFiscSetorCDL" name="SetorObj" column="ID_SETOR" fetch="select" />
+    <property name="NumProcesso" column="NUMERO" />
+    <property name="Exercicio" column="EXERCICIO" />
+    <property name="DataAbertura" column="DATA_ABERTURA" />
+    <property name="ChaveErpProtocolo" column="CHAVE_ERP_PROTOCOLO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProtocoloERPCDL" name="TipoProtocolo" column="TIPO_PROTOCOLO" fetch="select" />
+    <property name="TipoProtocoloSTR" column="TIPO_PROTOCOLO" />
+    <property name="DescricaoTipoProtERP" column="DESCRICAO" />
+    <!--<many-to-one class="FEESC.Model.CDL.Erp.GrupoProtocoloERPCDL" name="GrupoProtocolo" column="CODIGO_GRUPO" fetch="select" />-->
+    <property name="CodGrupo" column="CODIGO_GRUPO" />
+    <property name="BairroStr" column="BAIRRO" />
+    <property name="LogradouroSTR" column="LOGRADOURO" />
+    <property name="Sintese" column="SINTESE" />
+    <property name="ComplementoImovel" column="COMPLEMENTOIMOVEL" />
+    <property name="CodigoAssunto" column="CODIGO_ASSUNTO" />
+    <property name="NomeAssunto" column="NOME_ASSUNTO" />
+    <property name="Sequencia" column="SEQUENCIA" />
+    <property name="CodDeptoOrigem" column="DEPARTAMENTO_ORIGEM" />
+    <property name="DeptoOrigem" column="NOME_DEPARTAMENTO" />
+    <property name="CodDeptoDestino" column="DEPARTAMENTO_DESTINO" />
+    <property name="DeptoDestino" column="DESTINO" />
+    <property name="ChavePrimaria" column="CHAVE_PRIMARIA" />
+    <property name="ChaveUnica" column="CHAVE_UNICA" />
+    <property name="InscCadastral" column="INSC_CADASTRAL" />   
+  </class>
+</hibernate-mapping>

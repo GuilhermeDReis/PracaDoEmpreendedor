@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas.Estabelecer" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaDireitoAdquiridoCDL" table="FEESC.CA_DIREITO_ADQUIRIDO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_DIREITO_ADQUIRIDO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaAtividadeSeplanCDL" name="AtividadeSeplan" column="ID_ATIVIDADE_SEPLAN" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaPorteCDL" name="Porte" column="ID_PORTE" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaTipoConsultaImobCDL" name="TipoConsultaImob" column="ID_TIPO_CONSULTA_IMOB" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="UsuarioCadastro" column="ID_USUARIO_CADASTRO" />
+    <property name="InscricaoCadastral" column="INSCRICAO_CADASTRAL" type="System.String" />
+    <property name="DataDireito" column="DATA_DIREITO" type="System.DateTime" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="DataCadastro" column="DATA_CADASTRO" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

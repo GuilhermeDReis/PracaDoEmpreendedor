@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ItbiLoteCDL" table="SIATUBLU.ITBI_LOTE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_ITBI_LOTE</param>
+      </generator>
+    </id>
+    <many-to-one class="ItbiCDL" name="Itbi" column="ID_ITBI" />
+    <property name="Data" column="DATA" type="System.DateTime" />
+    <property name="NumLote" column="NUM_LOTE"/>
+  </class>
+</hibernate-mapping>

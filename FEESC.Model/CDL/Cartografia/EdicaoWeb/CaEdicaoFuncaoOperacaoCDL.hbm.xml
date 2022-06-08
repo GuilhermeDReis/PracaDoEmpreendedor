@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.EdicaoWeb" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaEdicaoFuncaoOperacaoCDL" table="FEESC.CA_EDICAO_FUNCAO_OPERACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_EDICAO_FUNCAO_OPERACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaFuncaoCDL" name="Funcao" column="ID_FUNCAO" />
+    <many-to-one class="CaEdicaoTipoOperacaoCDL" name="TipoOperacao" column="ID_TIPO_OPERACAO" />
+    <property name="Permite" column="PERMITE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

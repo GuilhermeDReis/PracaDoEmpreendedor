@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ItbiRenovarParametrosCDL" table="SIATUBLU.ITBI_RENOVAR_PARAMETROS" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_ITBI_RENOVAR_PARAMETROS</param>
+      </generator>
+    </id>
+    <property name="DataInicio" column="DATA_INICIO" type="System.DateTime" />
+    <property name="DataFim" column="DATA_FIM" type="System.DateTime" />
+    <property name="QntParcelas" column="QNT_PARCELAS" type="System.Int32" />
+  </class>
+</hibernate-mapping>

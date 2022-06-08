@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa.Timoneiro" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ManutencaoEmpregadosCDL" table="TIMONEIRO.MANUTENCAO_EMPREGADOS" lazy="false">
+    <id name="Id" column="ID_MANUTENCAO_EMPREGADOS" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_MANUTENCAO_EMPREGADOS</param>
+      </generator>
+    </id>
+    <property name="EmpregosGerados" column="EMPREGOS_GERADOS" type="System.Double" />
+    <property name="EmpregosAtuais" column="EMPREGOS_ATUAIS" type="System.Double" />
+    <property name="Peso" column="PESO" type="System.Double" />
+  </class>
+</hibernate-mapping>

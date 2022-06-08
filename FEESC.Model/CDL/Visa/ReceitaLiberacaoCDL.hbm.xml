@@ -1,0 +1,22 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ReceitaLiberacaoCDL" table="VS_RECEITA_LIBERACAO" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSRELI</param>
+      </generator>
+    </id>
+    <many-to-one class="MedicoDentistaCDL" name="MedicoDentista" column="ID_MEDICO_DENTISTA" />    
+    <many-to-one class="ViPessoaPfPjSiatuCDL" name="PfPjSiatu" column="ID_PESSOA" fetch="select" />    
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="Usuario" column="ID_USUARIO" fetch="select"/> 
+    <property name="DataHoraLiberacao" column="DATA_HORA_LIBERACAO" type="System.DateTime" />
+    <many-to-one class="ViPessoaPfPjSiatuCDL" name="PessoaPostoSaude" column="ID_PESSOA_POSTO_SAUDE" fetch="select"/>
+    <many-to-one class="LoteReceituarioCDL" name="Lote" column="ID_LOTE_RECEITUARIO" fetch="select"/>
+    <property name="Numero" column="NUMERO" />
+    <property name="NomeMedicoDentista" column="NOME_MEDICO_DENTISTA" type="System.String" />
+    <bag name="LiberacaoTipo" table="VS_RECEITA_LIBERACAO_TIPO" inverse="true" fetch="select" >
+      <key column="ID_RECEITA_LIBERACAO" />
+      <many-to-many column="ID" class="ReceitaLiberacaoTipoCDL"/>
+    </bag>
+  </class> 
+</hibernate-mapping>

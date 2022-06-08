@@ -1,0 +1,10 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa.Timoneiro" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="TipoConsumoCDL" table="TIMONEIRO.TIPO_CONSUMO" lazy="false">
+    <id name="Id" column="ID_TIPO_CONSUMO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_TIPO_CONSUMO</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+  </class>
+</hibernate-mapping>

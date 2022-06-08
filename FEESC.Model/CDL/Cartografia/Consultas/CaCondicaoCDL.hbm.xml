@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaCondicaoCDL" table="FEESC.CA_CONDICAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_CONDICAO</param>
+      </generator>
+    </id>
+    <many-to-one class="CaCampoCDL" name="Campo" column="ID_CAMPO" />
+    <property name="Ativo" column="Ativo" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Operador" column="OPERADOR" type="System.String" />
+    <property name="Valor" column="VALOR" type="System.String" />
+    
+  </class>
+</hibernate-mapping>

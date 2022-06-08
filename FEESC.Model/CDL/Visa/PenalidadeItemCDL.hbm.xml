@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PenalidadeItemCDL" table="VS_PENALIDADE_ITEM" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VSPEIT</param>
+      </generator>
+    </id>
+    <many-to-one class="PenalidadeTipoCDL" name="PenalidadeTipo" column="ID_PENALIDADE_TIPO" />
+    <property name="Valor" column="VALOR" type="System.Double" />   
+    <many-to-one class="AutoPenalidadeCDL" name="AutoPenalidade" column="ID_AUTO_PENALIDADE" />    
+  </class>
+</hibernate-mapping>

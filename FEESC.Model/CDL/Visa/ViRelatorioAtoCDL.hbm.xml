@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViRelatorioAtoCDL" table="FEESC.VI_RELATORIO_ATO" lazy="false">
+    <id name="IdAto" column="ID">
+      <generator class="assigned"/>
+    </id>
+    <property name="Quantidade" column="QUANTIDADE" type="System.Int32" />
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Mes" column="MES" type="System.Int32" />
+    <property name="Ano" column="ANO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

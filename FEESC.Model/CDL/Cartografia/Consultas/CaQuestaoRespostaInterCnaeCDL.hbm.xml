@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaQuestaoRespostaInterCnaeCDL" table="FEESC.CA_QUESTAO_RESPOSTA_INTER_CNAE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_QUEST_RESP_INTER_CNAE</param>
+      </generator>
+    </id>
+    <many-to-one class="CaAtividadeLayerCDL" name="AtividadeLayer" column="ID_ATIVIDADE_LAYER" />
+    <many-to-one class="CaQuestionarioCDL" name="Questao" column="ID_QUESTAO" />
+    <many-to-one class="CaRespostaCDL" name="Resposta" column="ID_RESPOSTA" />
+  </class>
+</hibernate-mapping>

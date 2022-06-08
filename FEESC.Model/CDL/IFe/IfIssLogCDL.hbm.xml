@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfIssLogCDL" table="SIATUBLU.IF_ISS_LOG" lazy="false">
+    <id name="Id" column="ID_IF_ISS_LOG" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_ISS_LOG</param>
+      </generator>
+    </id>
+    <property name="DescricaoErro" column="DESCRICAO_ERRO" type="System.String" />
+    <property name="DataRegistroLog" column="DATA_REGISTRO_LOG" type="System.DateTime" />
+    <property name="XmlRetorno" column="XML_RETORNO" type="System.String" />    
+    <property name="Cmc" column="CMC" type="System.String" />
+    <property name="NumeroControle" column="NUMERO_CONTROLE" type="System.String" />
+    <property name="TipoOperacao" column="TIPO_OPERACAO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

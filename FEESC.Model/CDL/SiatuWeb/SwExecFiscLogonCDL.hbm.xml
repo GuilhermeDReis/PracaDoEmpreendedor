@@ -1,0 +1,9 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.SiatuWeb" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwExecFiscLogonCDL" table="SW_EXEC_FISC_LOGON" lazy="false">
+    <id name="Id" column="ID_EXEC_FISC_LOGON" type="System.Int32">
+		<generator class="assigned"/>
+	</id>
+	<property name="ArquivoXml" column="ARQUIVO_XML" type="System.String" />
+    <property name="DataLogon" column="DATA_LOGON" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.40629.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PracaDoEmpreendedor", "PracaDoEmpreendedor\PracaDoEmpreendedor.csproj", "{2EDAF745-11D3-49E8-ACDE-A4DD5117DEA8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FEESC.Model", "FEESC.Model\FEESC.Model.csproj", "{1C1EBA6B-CDCF-463A-8059-3761F35906C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FEESC.Report", "FEESC.Report\FEESC.Report.csproj", "{90320716-BB32-4D7A-98E5-881E235A712F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2EDAF745-11D3-49E8-ACDE-A4DD5117DEA8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2EDAF745-11D3-49E8-ACDE-A4DD5117DEA8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2EDAF745-11D3-49E8-ACDE-A4DD5117DEA8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2EDAF745-11D3-49E8-ACDE-A4DD5117DEA8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C1EBA6B-CDCF-463A-8059-3761F35906C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C1EBA6B-CDCF-463A-8059-3761F35906C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C1EBA6B-CDCF-463A-8059-3761F35906C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C1EBA6B-CDCF-463A-8059-3761F35906C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{90320716-BB32-4D7A-98E5-881E235A712F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90320716-BB32-4D7A-98E5-881E235A712F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90320716-BB32-4D7A-98E5-881E235A712F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90320716-BB32-4D7A-98E5-881E235A712F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Fluxo" 
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscDispLegalNotificacaoCDL" table="FEESC.SW_FISC_DISP_LEGAL_NOTIFICACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_FISC_DISP_LEGAL_NOTIF</param>
+      </generator>
+    </id>
+    <many-to-one class="SwFiscNotificacaoCDL" name="FiscNotificacao" column="ID_FISC_NOTIFICACAO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.FiscalizDispositivoLegalCDL, FEESC.Model.CDL" name="DispLegal" column="ID_DISP_LEGAL" />
+  </class>
+</hibernate-mapping>

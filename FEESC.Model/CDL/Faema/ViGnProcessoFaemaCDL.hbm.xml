@@ -1,0 +1,17 @@
+﻿<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Faema"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViGnProcessoFaemaCDL"
+         table="VI_GN_PROCESSO_FAEMA" lazy="false" mutable="false" >
+    <id name="Id" column="ID_GN_PROCESSO">
+      <generator class="assigned" />
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Faema.GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <property name="Requerente" column="REQUERENTE" type="System.String"/>
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="Processo" column="ID_PROCESSO" />
+    <property name="NomeAssunto" column="nome_assunto" type="System.String"/>
+    <property name="DataConclusao" column="DATA_CONCLUSAO" type="System.DateTime" />
+    <property name="EquivaleLP" column="EQUIVALE_LP" type="System.String"/>
+    <property name="EquivaleLI" column="EQUIVALE_LI" type="System.String"/>
+  </class>
+</hibernate-mapping>

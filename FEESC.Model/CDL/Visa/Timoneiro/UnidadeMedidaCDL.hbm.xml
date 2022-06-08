@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa.Timoneiro" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="UnidadeMedidaCDL" table="TIMONEIRO.UNIDADE_MEDIDA" lazy="false">
+    <id name="Id" column="ID_UNIDADE_MEDIDA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_UNIDADE_MEDIDA</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Sigla" column="SIGLA" type="System.String" />
+  </class>
+</hibernate-mapping>

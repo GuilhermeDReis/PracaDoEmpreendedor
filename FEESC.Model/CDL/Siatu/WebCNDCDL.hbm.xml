@@ -1,0 +1,47 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="WebCNDCDL" table="siatublu.WEB_CND" lazy="false" mutable="false">
+    <id name="Id" column="ID_WEB_CND">
+      <generator class="assigned"/>
+    </id>
+    <property name="IdPessoa" column="ID_PESSOA" />
+    <property name="IdImovel" column="ID_IMOVEL" />
+    <property name="IdRequerente" column="ID_REQUERENTE" />
+    <property name="DataEmissao" column="DATA_EMISSAO" />
+    <property name="DataValidade" column="DATA_VALIDADE" />
+    <property name="NumeroCND" column="NUMERO_CND" />
+    <property name="AssinaturaDigital" column="ASSINATURA_DIGITAL" />
+    <property name="TextoCND" column="TEXTO_CND" />
+    <property name="Especial" column="ESPECIAL" />
+    <many-to-one name="TipoWebCND" class="TipoWebCNDCDL" column="ID_TIPO_WEB_CND"/>
+    <many-to-one name="WebCNDFinalidade" class="WebCNDFinalidadeCDL" column="ID_WEB_CND_FINALIDADE"/>
+  </class>
+  
+  <sql-query name="SQWebCNDNextval">
+    <return-scalar column="id_web_cnd" type="Int64"/>
+    select siatublu.sq_web_cnd.nextval as id_web_cnd from dual
+  </sql-query>
+  <sql-query name="SqlQueryLancamentos">
+    <return-scalar column="ORIGEM" type="String"/>
+    <return-scalar column="ID_TRIBUTO" type="Int64"/>
+    <return-scalar column="ID_PESSOA" type="Int64"/>
+    <return-scalar column="ID_IMOVEL" type="Int64"/>
+    <return-scalar column="SIGLA" type="String"/>
+    <return-scalar column="ID_LANCAMENTO" type="Int64"/>
+    <return-scalar column="EXERCICIO" type="Int64"/>
+    <return-scalar column="ID_LANCAMENTO_SITUACAO_MOTIVO" type="Int64"/>
+    <return-scalar column="ID_PARCELA" type="Int64"/>
+    <return-scalar column="NRO_PARCELA" type="Int64"/>
+    <return-scalar column="DATA_VENCIMENTO" type="DateTime"/>
+    <return-scalar column="DATA_PAGAMENTO" type="DateTime"/>
+    <return-scalar column="VALOR_PARCELA" type="Double"/>
+    <return-scalar column="EH_DIVIDA_ATIVA" type="String"/>
+    <return-scalar column="NOTIFICACAO" type="String"/>
+    <return-scalar column="TERMO" type="String"/>
+    <return-scalar column="NUMERO_CADASTRO" type="String"/>
+    <return-scalar column="NRO_PROCESSO_JUDICIAL" type="String"/>
+    SELECT * FROM siatublu.VI_CERTIDAO
+    WHERE (ID_PESSOA = :id_pessoa OR ID_IMOVEL = :id_imovel)
+    ORDER BY EXERCICIO, SIGLA, ID_LANCAMENTO, NRO_PARCELA
+  </sql-query>
+
+</hibernate-mapping>

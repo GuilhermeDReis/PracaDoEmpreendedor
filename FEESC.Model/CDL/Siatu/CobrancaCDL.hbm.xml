@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CobrancaCDL" table="SIATUBLU.COBRANCA" lazy="false">
+    <id name="Id" column="ID_COBRANCA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_COBRANCA</param>
+      </generator>
+    </id>
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="DataTransferencia" column="DATA_TRANSFERENCIA" type="System.DateTime" />
+    <many-to-one class="ViImovelCDL" name="Imovel" column="ID_IMOVEL" />
+    <many-to-one class="PessoaCDL" name="Pessoa" column="ID_PESSOA" />
+    <many-to-one class="CobrancaSituacaoMotivoCDL" name="CobrancaSituacaoMotivo" column="ID_COBRANCA_SITUACAO_MOTIVO" />
+    <many-to-one class="CobrancaSituacaoCDL" name="CobrancaSituacao" column="ID_COBRANCA_SITUACAO" />
+    <many-to-one class="CobrancaNegociadorCDL" name="CobrancaNegociador" column="ID_COBRANCA_NEGOCIADOR" />
+  </class>
+</hibernate-mapping>

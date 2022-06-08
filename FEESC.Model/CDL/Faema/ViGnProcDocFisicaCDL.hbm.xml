@@ -1,0 +1,22 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViGnProcDocFisicaCDL" table="FEESC.VI_GN_PROC_DOC_FISICA" lazy="false" mutable="false" >
+    <id name="Id" column="ID_GN_PROCESSO">
+      <generator class="assigned" />
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Faema.GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.PessoaCDL" name="Pessoa" column="ID_PESSOA" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL" name="TipoProcesso" column="ID_TIPO_PROCESSO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="Processo" column="ID_PROCESSO" />
+    <property name="DataInclusao" column="DATA_INCLUSAO" type="System.DateTime" />
+    <property name="DataConclusao" column="DATA_CONCLUSAO" type="System.DateTime" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.ClasseBase.ConsultaCDL" name="Consulta" column="ID_CONSULTA" />
+    <property name="NomePessoa" column="NOME_PESSOA" type="System.String" />
+    <property name="NumProcesso" column="NUM_PROCESSO" type="System.Int32" />    
+    <property name="NomeAssunto" column="NOME_ASSUNTO" type="System.String" />
+    <property name="StatusStr" column="STATUS" type="System.String" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscStatusFiscalizacaoCDL" name="Status" column="ID_STATUS" />
+    <property name="DataRecebimento" column="DATA_RECEBIMENTO" type="System.DateTime" />
+    <property name="Setor" column="SETOR" type="System.String" />
+    <!--<property name="NumExercProcesso" column="NUM_EXERC_PROCESSO" type="System.String" />-->
+  </class>
+</hibernate-mapping>

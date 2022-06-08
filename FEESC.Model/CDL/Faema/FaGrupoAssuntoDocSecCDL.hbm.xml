@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FaGrupoAssuntoDocSecCDL" table="FEESC.FA_GRUPO_ASSUNTO_DOC_SEC" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FA_GRUPO_ASSUNTO_DOC_SEC</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Visa.DocumentoCDL, FEESC.Model.CDL" name="Documento" column="ID_DOCUMENTO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSecretariaCDL, FEESC.Model.CDL" name="Secretaria" column="ID_SECRETARIA" />
+    <property name="IdGrupoErp" column="ID_GRUPO_ERP" type="System.Int32" />
+    <property name="IdAssuntoErp" column="ID_ASSUNTO_ERP" type="System.Int32" />
+  </class>
+</hibernate-mapping>

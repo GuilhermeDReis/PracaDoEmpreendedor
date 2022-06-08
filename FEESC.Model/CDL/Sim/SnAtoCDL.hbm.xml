@@ -1,0 +1,20 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Sim" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SnAtoCDL" table="FEESC.SN_ATO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SN_ATO</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Valor" column="VALOR" type="System.Int32" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />    
+    <property name="RequerTecnico" column="REQUER_TECNICO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="RequerAnalise" column="REQUER_ANALISE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="AtoPessoaFisica" column="ATO_PESSOA_FISICA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="AtoTransporte" column="ATO_TRANSPORTE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />    
+    
+    <many-to-one name="AtividadeEconomicaCnae" class="FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL" column="ID_ATIVIDADE_ECONOMICA_CNAE"></many-to-one>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,30 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="AutoPenalidadeCDL" table="VS_AUTO_PENALIDADE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VSAUPE</param>
+      </generator>
+    </id>
+    <property name="IdProcesso" column="ID_PROCESSO" type="System.Int32" />
+    <property name="IdMulta" column="ID_MULTA" type="System.Int32" />
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />    
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <many-to-one name="AutoInfracao" class="AutoInfracaoCDL" column="ID_AUTO_INFRACAO"/>
+
+    <bag name="Itens" table="VS_PENALIDADE_ITEM" lazy="true" inverse="true">
+      <key column="ID_AUTO_PENALIDADE"/>
+      <one-to-many class="PenalidadeItemCDL" not-found="ignore"/>
+    </bag>
+
+    <bag name="Ciencias" table="VS_PENALIDADE_CIENCIA" lazy="true" inverse="true" >
+      <key column="ID_AUTO_PENALIDADE" />
+      <one-to-many class="VsPenalidadeCienciaCDL"/>      
+    </bag>
+
+    <bag name="DispositivosLegais" table="VS_DISP_LEGAL_PENALIDADE" lazy="true" inverse="true">
+      <key column="ID_PENALIDADE"/>
+      <one-to-many class="VsDispLegalPenalidadeCDL"/>
+    </bag>    
+    
+  </class>
+</hibernate-mapping>

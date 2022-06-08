@@ -1,0 +1,18 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Visa"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViProcessoArquitetonicoCDL" 
+         table="FEESC.VI_PROCESSO_ARQUITETONICOS" lazy="false" mutable="false">
+    <id name="Id" column="ID">
+      <generator class="assigned"/>
+    </id>
+    <property name="Numero_alvara" column="NUMERO_ALVARA" />
+    <property name="Numero_processo" column="NUMPROCESSO" />
+    <property name="Cpf_cnpj" column="CPF_CNPJ" />
+    <property name="Nome" column="NOME" />
+    <property name="Cmc" column="CMC" />
+    <property name="Situacao_alvara" column="SITUACAO_ALVARA" />
+    <property name="Id_pessoa" column="ID_PESSOA" />
+    <property name="Id_processo" column="ID_PROCESSO" />
+  </class>
+</hibernate-mapping>

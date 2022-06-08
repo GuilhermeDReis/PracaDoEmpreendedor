@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaLayerAtributoValorCDL" table="FEESC.CA_LAYER_ATRIBUTO_VALOR" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_LAYER_ATRIBUTO_VALOR</param>
+      </generator>
+    </id>
+    <many-to-one class="CaLayerAtributoCDL" name="LayerAtributo" column="ID_LAYER_ATRIBUTO" />
+    <property name="Valor" column="VALOR" type="System.String" />
+    <property name="Alias" column="ALIAS" type="System.String" />
+  </class>
+</hibernate-mapping>

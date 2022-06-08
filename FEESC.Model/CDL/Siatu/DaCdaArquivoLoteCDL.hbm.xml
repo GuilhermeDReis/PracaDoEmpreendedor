@@ -1,0 +1,24 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="DaCdaArquivoLoteCDL" table="SIATUBLU.DA_CDA_ARQUIVO_LOTE" lazy="false">
+    <id name="Id" column="ID_DA_CDA_ARQUIVO_LOTE" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_DA_CDA_ARQUIVO_LOTE</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="DataCriacao" column="DATA_CRIACAO" type="System.DateTime" />
+    <property name="DataEnvio" column="DATA_ENVIO" type="System.DateTime" />
+    <property name="CaminhoArquivo" column="CAMINHO_ARQUIVO" type="System.String" />
+    <many-to-one class="UsuarioCDL" name="UsuarioEnvio" column="ID_USUARIO_ENVIO" />
+    <property name="Enviado" column="ENVIADO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one name="SituacaoLote" column="ID_DA_CDA_ARQUIVO_LOTE_SIT" class="DaCdaArquivoLoteSitCDL" />
+    <many-to-one name="ExecucaoFiscal" column="ID_EXECUCAO_FISCAL" class="FEESC.Model.CDL.Siatu.ExecucaoFiscalCDL, FEESC.Model.CDL" />
+    <many-to-one name="ExecucaoPeticao" column="ID_EXECUCAO_PETICAO" class="FEESC.Model.CDL.Siatu.ExecucaoPeticaoCDL, FEESC.Model.CDL" />    
+    <bag table="DA_CDA_ARQUIVO" lazy="true" generic="true" inverse="true" name="CdaArquivo">
+      <key column="ID_DA_CDA_ARQUIVO_LOTE" />
+      <one-to-many class="DaCdaArquivoCDL"/>      
+    </bag>
+    <property name="NumeroTentativaEnvio" column="NUMERO_TENTATIVA_ENVIO" type="System.Int32" />    
+  </class>
+</hibernate-mapping>

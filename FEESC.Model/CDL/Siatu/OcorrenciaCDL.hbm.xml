@@ -1,0 +1,31 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="OcorrenciaCDL" table="SIATUBLU.OCORRENCIA" lazy="false">
+    <id name="Id" column="ID_OCORRENCIA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_OCORRENCIA</param>
+      </generator>
+    </id>
+    <property name="DataOcorrencia" column="DATA_OCORRENCIA" type="System.DateTime" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <many-to-one class="OcorrenciaSituacaoCDL" name="OcorrenciaSituacao" column="ID_OCORRENCIA_SITUACAO" />
+    <many-to-one class="OcorrenciaTipoCDL" name="OcorrenciaTipo" column="ID_OCORRENCIA_TIPO" />
+    <property name="DataInclusao" column="DATA_INCLUSAO" type="System.DateTime" />
+    <many-to-one class="UsuarioCDL" name="Usuario" column="ID_USUARIO" />
+    <property name="DataUltimaAlteracao" column="DATA_ULTIMA_ALTERACAO" type="System.DateTime" />
+    <many-to-one class="PrioriedadeCDL" name="Prioriedade" column="ID_PRIORIEDADE" />
+    <many-to-one class="OcorrenciaModulosCDL" name="OcorrenciaModulos" column="ID_OCORRENCIA_MODULOS" />
+    <property name="DescricaoTecnica" column="DESCRICAO_TECNICA" type="System.String" />
+    <property name="PrevisaoEntrega" column="PREVISAO_ENTREGA" type="System.DateTime" />
+    <property name="EmailRetorno" column="EMAIL_RETORNO" type="System.String" />
+    <property name="DataConclusao" column="DATA_CONCLUSAO" type="System.DateTime" />
+    <property name="DescricaoDica" column="DESCRICAO_DICA" type="System.String" />
+    <property name="Versao" column="VERSAO" type="System.String" />
+    <property name="DataExpiraDica" column="DATA_EXPIRA_DICA" type="System.DateTime" />
+    <many-to-one class="UsuarioCDL" name="UsuarioResponsavelTecnico" column="ID_USUARIO_RESPONSAVEL_TECNICO" />
+    <many-to-one class="OcorrenciaProjetoCDL" name="OcorrProjeto" column="ID_OCORR_PROJETO" />
+    <property name="Rank" column="RANK" type="System.Int32" />
+    <property name="DuracaoPrevista" column="DURACAO_PREVISTA" type="System.Int32" />
+    <property name="TemVersao" column="TEM_VERSAO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="UsuarioCDL" name="UsuarioResponsavelTeste" column="ID_USUARIO_RESPONSAVEL_TESTE" />
+  </class>
+</hibernate-mapping>

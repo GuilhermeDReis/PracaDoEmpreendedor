@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmFiscGrupoQuestionarioCDL" table="FEESC.FM_FISC_GRUPO_QUESTIONARIO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_FISC_GRUPO_QUESTIONARIO</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+
+    <bag name="GrupoQuestionario" table="Fm_Fisc_Grupo_Quest_Quest" inverse="true" lazy="false">
+      <key column="ID_FISC_GRUPO_QUESTIONARIO" />
+      <one-to-many class="FmFiscGrupoQuestQuestCDL"/>
+    </bag>
+    
+  </class>
+</hibernate-mapping>

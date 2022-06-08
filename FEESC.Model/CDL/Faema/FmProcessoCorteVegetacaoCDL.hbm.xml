@@ -1,0 +1,28 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmProcessoCorteVegetacaoCDL" table="FEESC.FM_PROCESSO_CORTE_VEGETACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_PROCESSO_CORTE_VEGETACAO</param>
+      </generator>
+    </id>
+    <property name="Latitude" column="LATITUDE" type="System.String" />
+    <property name="Longitute" column="LONGITUTE" type="System.String" />
+    <property name="MatriculaCri" column="MATRICULA_CRI" type="System.String" />
+    <property name="App" column="APP" type="System.Double" />
+    <property name="AreaRemanescente" column="AREA_REMANESCENTE" type="System.Double" />
+    <property name="ReservaFlorestalLegal" column="RESERVA_FLORESTAL_LEGAL" type="System.Double" />
+    <property name="NumeroCadastroTecnicoIbama" column="NUMERO_CADASTRO_TECNICO_IBAMA" type="System.String" />
+    <property name="DetalhesClassificacaoOutros" column="DETALHES_CLASSIFICACAO_OUTROS" type="System.String" />
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <property name="LogradouroRural" column="LOGRADOURO_RURAL" type="System.String" />
+    <property name="ComplementoRural" column="COMPLEMENTO_RURAL" type="System.String" />
+    <property name="NumeroINCRA" column="NUMERO_INCRA" type="System.String" />
+    <property name="DescTipoExploracaoAuxiliar" column="DESC_TIPO_EXPLORACAO_AUXILIAR" type="System.String" />
+    <property name="AreaCorteSolicitada" column="AREA_CORTE_SOLICITADA" type="System.Double" />
+    <property name="AreaCorteAutorizada" column="AREA_CORTE_AUTORIZADA" type="System.Double" />
+    <property name="PossuiTransporteMadeira" column="POSSUI_TRANSPORTE_MADEIRA" type="System.Char" />
+    <property name="QuantidadeArvoreSolicitada" column="QUANTIDADE_ARVORE_SOLICITADA" type="System.Int32" />
+    <property name="QuantidadeArvoreAutorizada" column="QUANTIDADE_ARVORE_AUTORIZADA" type="System.Int32" />
+    <property name="AreaLote" column="AREA_LOTE" type="System.Double" />
+  </class>
+</hibernate-mapping>

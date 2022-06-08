@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsDocProcessoCDL" table="FEESC.VS_DOC_PROCESSO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_VS_DOC_PROCESSO</param>
+      </generator>
+    </id>
+    <property name="IdDocumento" column="ID_DOCUMENTO" type="System.Int32" />
+    <property name="IdProcesso" column="ID_PROCESSO" type="System.Int32" />
+    <property name="DataGeracao" column="DATA_GERACAO" type="System.DateTime" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Aprovado" column="APROVADO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Status" type="PersistentEnumStatusDocumentoProcesso"  column="STATUS"/>
+  </class>
+</hibernate-mapping>

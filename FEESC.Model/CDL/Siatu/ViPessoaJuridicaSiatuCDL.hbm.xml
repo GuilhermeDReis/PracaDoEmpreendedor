@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Siatu.ViPessoaJuridicaSiatuCDL" table="siatublu.VI_PESSOA_JURIDICA_SIATU" lazy="false" mutable="false">
+    <id name="Id" column="ID_PESSOA">
+      <generator class="assigned"/>
+    </id>
+    <property name="Cmc" column="CMC" />
+    <property name="RazaoSocial" column="RAZAO_SOCIAL" />
+    <property name="CpfCnpjPesquisa" column="CPF_CNPJ_PESQUISA" />
+    <property name="DescAtivEconomica" column="DESC_ATIV_ECONOMICA" />
+    <property name="CpfCnpj" column="CPF_CNPJ" />
+    <property name="InscricaoEstadual" column="INSCRICAO_ESTADUAL" />
+    <property name="Situacao" column="SITUACAO" />
+    <property name="NomeFantasia" column="NOME_FANTASIA" />
+    <property name="DataInicioAtividades" column="DATA_INICIO_ATIVIDADES" />
+    <property name="Endereco" column="LOGRADOURO" />
+  </class>
+</hibernate-mapping>

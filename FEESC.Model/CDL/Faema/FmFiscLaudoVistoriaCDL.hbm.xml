@@ -1,0 +1,24 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmFiscLaudoVistoriaCDL" table="FEESC.FM_FISC_LAUDO_VISTORIA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_LAUDO_VISTORIA</param>
+      </generator>
+    </id>
+    <property name="Numero" column="NUMERO" />
+    <property name="Exercicio" column="EXERCICIO" />
+    <property name="DataCriacao" column="DATA_CRIACAO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.BairroCDL, FEESC.Model.CDL" name="Bairro" column="ID_BAIRRO" fetch="select" lazy="false"/>
+    <many-to-one class="FEESC.Model.CDL.Siatu.LogradouroCDL, FEESC.Model.CDL"  name="Logradouro" column="ID_LOGRADOURO" fetch="select" lazy="false"/>    
+    <property name="NumEndereco" column="NUM_ENDERECO"/>
+    <property name="Cep" column="CEP"/>
+    <property name="Complemento" column="COMPLEMENTO"/>    
+    <property name="IdPessoa" column="ID_PESSOA" />
+    <property name="Nome" column="NOME" />
+    <property name="Laudo" column="LAUDO" />
+    <property name="Usuario" column="ID_USUARIO"/>
+    <property name="Telefone" column="TELEFONE"/>
+    <property name="StatusVistoria" column="ID_STATUS_VISTORIA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ArquivoCDL, FEESC.Model.CDL" name="Arquivo" column="ID_ARQUIVO_LAUDO"/>
+  </class>
+</hibernate-mapping>

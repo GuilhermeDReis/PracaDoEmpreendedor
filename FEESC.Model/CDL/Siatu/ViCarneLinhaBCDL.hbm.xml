@@ -1,0 +1,18 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViCarneLinhaBCDL" table="siatublu.vi_carne_linha_b" lazy="false" mutable="false">
+    <id name="Id" column="id_imovel">
+      <generator class="assigned"/>
+    </id>
+      <property name="linhaB" column="linha_b" />
+      <property name="exercicio" column="exercicio" />
+      <property name="tipologia" column="tipologia" />
+      <property name="tipouso" column="tipo_uso" />
+      <property name="areaconstruida" column="area_construida" />
+      <property name="estrutura" column="estrutura" />
+      <property name="materialpredominante" column="material_predominante" />
+      <property name="valorvenalpredialunidade" column="valor_venal_predial_unidade" />
+      <property name="aliquota" column="aliquota" />
+      <property name="unidadeavaliacao" column="unidade_avaliacao" />
+  </class>
+</hibernate-mapping>
+

@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.PracaEmpreendedor" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="BcBoletimInformacaoCnaeCDL" table="FEESC.BC_BOLETIM_INFORMACAO_CNAE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_BC_BOLETIM_INFORMACAO_CNAE</param>
+      </generator>
+    </id>
+    <many-to-one class="BcBoletimInformacaoCDL" name="BoletimInformacao" column="ID_BOLETIM_INFORMACAO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL" name="Cnae" column="ID_CNAE" />
+    <property name="CnaePrincipal" column="CNAE_PRINCIPAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="ExecutaAtividadeLocal" column="EXECUTA_ATIVIDADE_LOCAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="IdCnaeAuxiliar" column="ID_CNAE_AUXILIAR" type="System.Int32" />
+  </class>
+</hibernate-mapping>

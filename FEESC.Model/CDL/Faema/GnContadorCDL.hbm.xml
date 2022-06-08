@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnContadorCDL" table="FEESC.GN_CONTADOR" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_CONTADOR</param>
+      </generator>
+    </id>
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="Chave" column="CHAVE" type="System.String" />
+    <property name="ProximoNumero" column="PROXIMO_NUMERO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

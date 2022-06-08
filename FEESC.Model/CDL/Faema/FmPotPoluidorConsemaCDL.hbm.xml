@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmPotPoluidorConsemaCDL" table="FEESC.FM_POT_POLUIDOR_CONSEMA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_POT_POLUIDOR_CONSEMA</param>
+      </generator>
+    </id>
+    <many-to-one class="FmPotencialPoluidorCDL" name="PotencialPoluidor" column="ID_POTENCIAL_POLUIDOR" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaPorteCDL" name="Porte" column="ID_PORTE" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaPorteCDL" not-null="false" name="PorteAtividade" column="ID_PORTE_ATIVIDADE" />
+    <property name="Consema" column="ID_CONSEMA" type="System.Int32" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.SiatuWeb" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FeescEnvioEmailEmpreFiltroCDL" table="FEESC.FEESC_ENVIO_EMAIL_EMPRE_FILTRO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_FEESC_ENVIO_EMAIL_EMP_FILTR</param>
+      </generator>
+    </id>
+    <property name="Assunto" column="ASSUNTO" type="System.String" />
+    <property name="Texto" column="TEXTO" type="AnsiString" />
+    <property name="TipoDaEmpresa" column="TIPO_DA_EMPRESA" type="PersistentEnumTipoEmpresaEmailEmpresarial" />
+    <property name="DataInicio" column="DATA_INICIO" type="System.DateTime" />
+    <property name="DataFim" column="DATA_FIM" type="System.DateTime" />
+    <property name="AnexarAlvara" column="ANEXAR_ALVARA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="DataDeEnvio" column="DATA_DE_ENVIO" type="System.DateTime" />
+    <property name="IdUsuarioEnvio" column="ID_USUARIO_ENVIO" type="System.Int32" />
+    <property name="TipoPessoa" column="TIPO_PESSOA" type="PersistentEnumTipoPessoaEmailEmpresarial" />
+    <property name="TiposDeServico" column="TIPOS_DE_SERVICO" type="System.String" />
+  </class>
+</hibernate-mapping>

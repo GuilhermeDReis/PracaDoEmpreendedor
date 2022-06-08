@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfPgccCDL" table="SIATUBLU.IF_PGCC" lazy="false">
+    <id name="Id" column="ID_IF_PGCC" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_IF_PGCC</param>
+      </generator>
+    </id>
+    <property name="Conta" column="CONTA" type="System.String" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="DescConta" column="DESC_CONTA" type="System.String" />
+    <property name="ContaSupe" column="CONTA_SUPE" type="System.String" />
+    <property name="ContaCosif" column="CONTA_COSIF" type="System.String" />
+    <many-to-one class="IfTributacaoDesDifCDL" name="IfTributacaoDesDif" column="ID_IF_TRIBUTACAO_DES_DIF" />
+    <many-to-one class="IfCosifCDL" name="IfCosif" column="ID_IF_COSIF" />
+    <property name="Cnpj" column="CNPJ" type="System.String" />
+  </class>
+</hibernate-mapping>

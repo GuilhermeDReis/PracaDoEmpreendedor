@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://managed.bussiness.siarco.pscs.com.br/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http" name="RecebeDadosService" targetNamespace="http://managed.bussiness.siarco.pscs.com.br/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types />
+  <wsdl:message name="recebeRUC">
+    <wsdl:part name="servico" type="xsd:string" />
+    <wsdl:part name="funcao" type="xsd:string" />
+    <wsdl:part name="protocolo" type="xsd:string" />
+    <wsdl:part name="xml" type="xsd:string" />
+    <wsdl:part name="par5" type="xsd:string" />
+    <wsdl:part name="par6" type="xsd:string" />
+    <wsdl:part name="par7" type="xsd:string" />
+    <wsdl:part name="par8" type="xsd:string" />
+    <wsdl:part name="par9" type="xsd:string" />
+    <wsdl:part name="par10" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="recebeRUCResponse">
+    <wsdl:part name="return" type="xsd:int" />
+  </wsdl:message>
+  <wsdl:portType name="RecebeDados">
+    <wsdl:operation name="recebeRUC">
+      <wsdl:input name="recebeRUC" message="tns:recebeRUC" />
+      <wsdl:output name="recebeRUCResponse" message="tns:recebeRUCResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="RecebeDadosServiceSoapBinding" type="tns:RecebeDados">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="rpc" />
+    <wsdl:operation name="recebeRUC">
+      <soap:operation soapAction="" style="rpc" />
+      <wsdl:input name="recebeRUC">
+        <soap:body use="literal" namespace="http://managed.bussiness.siarco.pscs.com.br/" />
+      </wsdl:input>
+      <wsdl:output name="recebeRUCResponse">
+        <soap:body use="literal" namespace="http://managed.bussiness.siarco.pscs.com.br/" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="RecebeDadosService">
+    <wsdl:port name="RecebeDadosPort" binding="tns:RecebeDadosServiceSoapBinding">
+      <soap:address location="http://lnjucesc-reginapp:8080/SiarcoWeb/RecebeDadosService" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

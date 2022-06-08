@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaPorteCDL" table="FEESC.CA_PORTE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CAPORT</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Peso" column="PESO"/>
+    <property name="PesoEquivalenciaPorte" column="peso_equivalencia_porte"/>
+    <property name="Sigla" column="SIGLA" />    
+    <many-to-one class="FEESC.Model.CDL.Integracao.GnSecretariaCDL, FEESC.Model.CDL" name="Secretaria" column="ID_SECRETARIA" />
+  </class>
+</hibernate-mapping>

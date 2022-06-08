@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmRespostaDeterminacaoCDL" table="FEESC.FM_RESPOSTA_DETERMINACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_RESPOSTA_DETERMINACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="FmConfigRespTipoNotifCDL" name="TipoNotifResp" column="ID_FM_TIPO_NOTIF_RESP" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <property name="NumDias" column="NUM_DIAS" type="System.Int32" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Faema.FmDeterminacaoCDL" name="Determinacao" column="ID_FM_DETERMINACAO" />
+  </class>
+</hibernate-mapping>

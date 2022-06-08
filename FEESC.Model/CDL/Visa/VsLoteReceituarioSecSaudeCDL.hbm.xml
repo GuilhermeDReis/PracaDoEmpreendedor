@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsLoteReceituarioSecSaudeCDL" table="FEESC.VS_LOTE_RECEITUARIO_SEC_SAUDE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_LOTE_RECEIT_SEC_SAUDE</param>
+      </generator>
+    </id>
+    <many-to-one class="ReceitaTipoCDL" name="ReceitaTipo" column="ID_RECEITA_TIPO" />
+    <property name="NumeracaoInicial" column="NUMERACAO_INICIAL" type="System.Int32" />
+    <property name="NumeracaoFinal" column="NUMERACAO_FINAL" type="System.Int32" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

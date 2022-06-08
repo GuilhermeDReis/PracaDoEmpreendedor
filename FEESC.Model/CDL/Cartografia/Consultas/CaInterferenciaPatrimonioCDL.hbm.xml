@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaInterferenciaPatrimonioCDL" table="FEESC.CA_INTERFERENCIA_PATRIMONIO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_INTERFERENCIA_PATRIMONIO</param>
+      </generator>
+    </id>
+    <many-to-one class="CaPatrimonioHistoricoCDL" name="Patrimonio" column="ID_PATRIMONIO" />
+    <many-to-one class="CaConsultaInterferenciasCDL" name="ConsultaInterferencia" column="ID_CONSULTA_INTERFERENCIA" />
+  </class>
+</hibernate-mapping>

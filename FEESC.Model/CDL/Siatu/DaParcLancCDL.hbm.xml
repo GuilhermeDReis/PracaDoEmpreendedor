@@ -1,0 +1,20 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="DaParcLancCDL" table="SIATUBLU.DA_PARC_LANC" lazy="false">
+    <id name="Id" column="ID_DA_PARC_LANC" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_DA_PARC_LANC</param>
+      </generator>
+    </id>
+    <many-to-one class="DaParcelamentoCDL" name="DaParcelamento" column="ID_DA_PARCELAMENTO" />
+    <property name="JurosDa" column="JUROS_DA" />
+    <many-to-one class="LancamentoSiatuCDL" name="Lancamento" column="ID_LANCAMENTO" />
+    <property name="CorrecaoDa" column="CORRECAO_DA" />
+    <property name="VlrSimples" column="VLR_SIMPLES"/>
+    <property name="MultaDa" column="MULTA_DA"/>
+    <property name="VlrTotal" column="VLR_TOTAL" />
+    <property name="Percentual" column="PERCENTUAL" />
+    <property name="ValorSimplesAntigo" column="VALOR_SIMPLES_ANTIGO"/>
+    <property name="ValorTotalAntigo" column="VALOR_TOTAL_ANTIGO"/>
+    <property name="PercentualAntigo" column="PERCENTUAL_ANTIGO"/>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,76 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="ViImovelCDL" table="siatublu.VI_IMOVEL" lazy="false" mutable="false">
+		<id name="Id" column="ID_IMOVEL">
+			<generator class="assigned"/>
+		</id>
+    <many-to-one class="ViLoteCDL" column="ID_LOTE" name="InstanciaLote"></many-to-one>    
+    <property column="ID_LOTE" name="IdLote" />
+    <property column="ID_IMOVEL" name="IdImovel" />
+    <property column="ID_IMOVEL_LOTE" name="IdImovelLote" />
+    <property column="ID_ENDERECO_FISICO" name="IdEnderecoFisico" />
+    <property column="UNIDADE" name="Unidade" />
+    <property column="NUMERO_UNIDADES_AVALIACAO" name="NumeroUnidadesAvaliacao" />
+    <property column="ID_IMOVEL_PATRIMONIO"  name="IdImovelPatrimonio" />
+    <property column="PATRIMONIO"  name="Patrimonio" />
+    <property column="OBSERVACOES"  name="Observacoes" />
+    <property column="DATA_CADASTRO"  name="DataCadastro" />
+    <property column="DATA_ULTIMA_ALTERACAO"  name="DataUltimaAlteracao" />
+    <property column="OCUP_IRREGULAR_AREA_TERRENO"  name="OcupIrregularAreaTerreno" />
+    <property column="OCUP_IRREGULAR_TESTADA"  name="OcupIrregularTestada" />
+    <property column="NUMERO_CADASTRO" name="NumeroCadastro" />
+		<property column="INSCRICAO_CADASTRAL" name="InscricaoCadastral" />
+    <property column="INSC_CADASTRAL_PESQUISA" name="InscCadastralPesquisa" />
+		<property column="LOGRADOURO_IMOVEL"  name="LogradouroImovel" />
+		<property column="NUMERO_IMOVEL"  name="NumeroImovel" />
+		<property column="COMPLEMENTO_IMOVEL"  name="ComplementoImovel" />
+		<property column="CAIXA_POSTAL_IMOVEL"  name="CaixaPostalImovel" />
+		<property column="BAIRRO_IMOVEL"  name="BairroImovel" />
+		<property column="CEP_IMOVEL"  name="CepImovel" />
+		<property column="CIDADE_IMOVEL"  name="CidadeImovel" />
+		<property column="UF_IMOVEL"  name="UfImovel" />
+		<property column="LOGRADOURO_ENTREGA"  name="LogradouroEntrega" />
+		<property column="NUMERO_ENTREGA"  name="NumeroEntrega" />
+		<property column="COMPLEMENTO_ENTREGA"  name="ComplementoEntrega" />
+		<property column="CAIXA_POSTAL_ENTREGA"  name="CaixaPostalEntrega" />
+		<property column="BAIRRO_ENTREGA"  name="BairroEntrega" />
+		<property column="CEP_ENTREGA"  name="CepEntrega" />
+		<property column="CIDADE_ENTREGA"  name="CidadeEntrega" />
+		<property column="UF_ENTREGA"  name="UfEntrega" />
+    <property column="ID_PESSOA_CARTORIO"  name="IdPessoaCartorio" />
+    <property column="CARTORIO"  name="Cartorio" />    
+    <property column="MATRICULA_CARTORIO"  name="MatriculaCartorio" />
+    <property column="CPF_CNPJ_CARTORIO"  name="CpfCnpjCartorio" />
+    <property column="ID_PESSOA_PROPRIET_DIREITO"  name="IdPessoaProprietDireito" />
+    <property column="PROPRIETARIO_DIREITO"  name="ProprietarioDireito" />
+    <property column="CPF_CNPJ_PROPRIETARIO_DIREITO"  name="CpfCnpjProprietarioDireito" />
+    <property column="ID_PESSOA_PROPRIET_FATO"  name="IdPessoaProprietFato" />    
+    <property column="PROPRIETARIO_FATO"  name="ProprietarioFato" />
+    <property column="CPF_CNPJ_PROPRIETARIO_FATO"  name="CpfCnpjProprietarioFato" />
+    <property column="NOME_CONDOMINIO"  name="NomeCondominio" />
+    <property column="NUMERO_BLOCOS"  name="NumeroBlocos" />
+    <property column="CPF_CNPJ_IMOBILIARIA"  name="CpfCnpjImobiliaria" />
+    <property column="IMOBILIARIA"  name="Imobiliaria" />
+    <property column="TRDSIQ" name="Trdsiq"/>
+    <property column="ATIVO" name="Ativo"/>
+    <property column="ID_LOGRADOURO_IMOVEL" name="IdLogradouro"/>
+    <property column="ID_BAIRRO_IMOVEL" name="IdBairro"/>
+    <property column="SIGLA_LOGRADOURO_TIPO" name="SiglaLogradouroTipo" />
+    <property column="DESCRICAO_LOGRADOURO_TIPO" name="DescricaoLogradouroTipo" />
+    <bag name="ImovelUnidade"  inverse="true" lazy="true" generic="true" >
+      <key column="ID_IMOVEL"/>
+      <one-to-many class="ViImovelUnidadeCDL" not-found="ignore" />
+    </bag>
+  </class>
+	<sql-query name="SqlQueryLancamentoImovel">
+		<return-scalar column="id_lancamento" type="Int64"/>
+		<return-scalar column="tributo" type="String"/>
+		<return-scalar column="motivo" type="String" />
+		select l.id_lancamento, t.sigla tributo, m.descricao motivo
+		from siatublu.lancamento l, siatublu.tributo t, siatublu.lancamento_situacao_motivo m
+		where (l.id_imovel = :id_imovel)
+		and (t.id_tributo = l.id_tributo)
+		and (l.id_lancamento_situacao = 1)
+		and (l.id_lancamento_situacao_motivo = m.id_lancamento_situacao_motivo(+))
+		order by l.exercicio desc
+	</sql-query>
+</hibernate-mapping>

@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnParecerDocumentoCDL" table="FEESC.GN_PARECER_DOCUMENTO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_PARECER_DOCUMENTO</param>
+      </generator>
+    </id>
+    
+    <many-to-one class="GnDocProcessoCDL" name="DocProcesso" column="ID_DOC_PROCESSO" />    
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="Usuario" column="ID_USUARIO" />
+    <property name="Parecer" column="PARECER" type="AnsiString" />
+    <property name="DataHora" column="DATA_HORA" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,21 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="QuestaoCDL" table="VS_QUESTAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VSQUET</param>
+      </generator>
+    </id>
+    <property name="Texto" column="TEXTO" type="System.String" />
+    <property name="Tipo" column="TIPO" type="System.Int32" />
+    <many-to-one class="DispositivoLegalCDL" name="DispositivoLegal" column="ID_DISPOSITIVO_LEGAL" />
+    <many-to-one class="QuestaoClassificacaoCDL" name="QuestaoClassificacao" column="ID_QUESTAO_CLASSIFICACAO" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="IdAplicacao" column="ID_APLICACAO" type="System.Int32" />
+    
+    <bag name="Opcao" table="vs_questao_opcao" inverse="true" lazy="false">
+      <key column="ID_QUESTAO" />
+      <one-to-many class="QuestaoOpcaoCDL"/>
+    </bag>
+
+  </class>
+</hibernate-mapping>

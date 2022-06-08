@@ -1,0 +1,31 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Erp" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PercursoErpCDL" table="erp.pro$_percurso" lazy="false" mutable="false">
+    <id name="Id" column="PERCURSO" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <property name="ChaveUnica" column="CHAVE_UNICA" type="System.Int32" />
+    <property name="NumeroProtocolo" column="NUMERO_PROTOCOLO" type="System.Int32" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="Sequencia" column="SEQUENCIA" type="System.Int32" />
+    <property name="DepartamentoOrigem" column="DEPARTAMENTO_ORIGEM" type="System.Int32" />
+    <property name="DepartamentoDestino" column="DEPARTAMENTO_DESTINO" type="System.Int32" />
+    <property name="CodigoSituacao" column="CODIGO_SITUACAO" type="System.String" />
+    <property name="Prazo" column="PRAZO" type="System.Int32" />
+    <property name="TerminoPrazo" column="TERMINO_PRAZO" type="System.DateTime" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="CodigoUsuario" column="CODIGO_USUARIO" type="System.Int32" />
+    <property name="DataPercurso" column="DATA_PERCURSO" type="System.DateTime" />
+    <property name="Horario" column="HORARIO" type="System.String" />
+    <property name="DataEncerramento" column="DATA_ENCERRAMENTO" type="System.DateTime" />    
+    <property name="NumeroFluxo" column="NUMERO_FLUXO" type="System.Int32" />
+    <property name="DepartamentoFuturo" column="DEPARTAMENTO_FUTURO" type="System.Int32" />
+    <property name="PrazoFuturo" column="PRAZO_FUTURO" type="System.Int32" />
+    <property name="Tramitacao" column="TRAMITACAO" type="System.String" />
+    <property name="GrupoProtocolo" column="GRUPO_PROTOCOLO" type="System.Int32" />
+    <property name="DataRecebimento" column="DATA_RECEBIMENTO" type="System.DateTime" />
+    <property name="TipoProtocolo" column="TIPO_PROTOCOLO" type="System.Int32" />
+    <property name="Percurso" column="PERCURSO" type="System.Int32" />
+    <property name="Visibilidade" column="VISIBILIDADE" type="System.String" />
+    <property name="Recebido" column="RECEBIDO" type="System.String" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Importacoes" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="TmpCnaeRiscoCDL" table="FEESC.TMP_CNAE_RISCO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_TMP_CNAE_RISCO</param>
+      </generator>
+    </id>
+    <property name="Cnae" column="CNAE" type="System.String" />
+    <property name="RegraFaema" column="REGRA_FAEMA" type="System.String" />
+    <property name="Faema" column="FAEMA" type="System.String" />
+    <property name="Visa" column="VISA" type="System.String" />
+    <property name="Sedec" column="SEDEC" type="System.String" />
+    <property name="Bombeiro" column="BOMBEIRO" type="System.String" />
+  </class>
+</hibernate-mapping>

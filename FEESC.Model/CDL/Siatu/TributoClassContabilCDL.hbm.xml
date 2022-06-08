@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="TributoClassContabilCDL" table="SIATUBLU.TRIBUTO_CLASS_CONTABIL" lazy="false">
+    <id name="Id" column="ID_TRIBUTO_CLASS_CONTABIL" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <many-to-one class="TributoCDL" name="Tributo" column="ID_TRIBUTO" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <many-to-one class="ReceitaContaCDL" name="ContaReceitaPrincipal" column="ID_CONTA_RECEITA_PRINCIPAL" />
+    <many-to-one class="ReceitaContaCDL" name="ContaReceitaJuros" column="ID_CONTA_RECEITA_JUROS" />
+    <many-to-one class="ReceitaContaCDL" name="ContaReceitaMulta" column="ID_CONTA_RECEITA_MULTA" />
+    <many-to-one class="ReceitaContaCDL" name="ContaReceitaCorrecao" column="ID_CONTA_RECEITA_CORRECAO" />
+  </class>
+</hibernate-mapping>

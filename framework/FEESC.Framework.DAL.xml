@@ -1,0 +1,408 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>FEESC.Framework.DAL</name>
+    </assembly>
+    <members>
+        <member name="T:FEESC.Framework.DAL.ConnectionFactory">
+            <summary>
+            Start do Nhibernate.
+            Classe responsável por criar conexões no banco.
+            Henrique Machado 2008
+            </summary>
+        </member>
+        <member name="M:FEESC.Framework.DAL.ConnectionFactory.#ctor">
+            <summary>
+            Gera uma instância da classe ISessionFactory do NHibernate.
+            Com configurações do XML Padrão da aplicação
+            Web Aplication = Web.xml ConsoleAplication = App.xml
+            </summary>
+        </member>
+        <member name="P:FEESC.Framework.DAL.ConnectionFactory.Config">
+            <summary>
+            Allows the application to specify properties and mapping documents to be used when creating
+            a <see cref="T:NHibernate.ISessionFactory"/>.
+            </summary>
+        </member>
+        <member name="P:FEESC.Framework.DAL.ConnectionFactory.Session">
+            <summary>
+            Creates <c>ISession</c>s.
+            Classe que cria conexão para o banco de dados
+            </summary>
+        </member>
+        <member name="T:FEESC.Framework.DAL.ConnectionWeb">
+            <summary>
+            Classe que cria conexão do banco (ISession) do nhibernate.
+            Pode ser criado conexão atrelada a sessão web do usuario ou uma sessão atrelada a requisição do usuario na pagina.
+            Somente implementado para conexão de aplicação web.
+            </summary>
+        </member>
+        <member name="M:FEESC.Framework.DAL.ConnectionWeb.#ctor(NHibernate.Engine.ISessionFactoryImplementor)">
+            <summary>
+            Construtor para a Classe que implementa ICurrentSessionContext.
+            Necessário para funcionamento com NHibernate.
+            </summary>
+            <param name="SessionFacImpl"></param>
+        </member>
+        <member name="M:FEESC.Framework.DAL.ConnectionWeb.CreateNhibernateSession(System.Web.SessionState.HttpSessionState)">
+            <summary>
+            Cria uma nova Session no HttpSessionState,
+            uma nova Session na sessão web do usuario
+            </summary>
+            <param name="PageSession"></param>
+        </member>
+        <member name="M:FEESC.Framework.DAL.ConnectionWeb.RemoveNhibernateSession(System.Web.SessionState.HttpSessionState)">
+            <summary>
+            Remove uma Session no HttpSessionState,
+            remove na sessão web do usuario
+            </summary>
+            <param name="PageSession"></param>
+        </member>
+        <member name="M:FEESC.Framework.DAL.ConnectionWeb.CreateNhibernateSession(System.Web.HttpContext)">
+            <summary>
+            Cria uma nova session na requisição do usuario na pagina
+            </summary>
+            <param name="PHttpContext"></param>
+        </member>
+        <member name="M:FEESC.Framework.DAL.ConnectionWeb.RemoveNhibernateSession(System.Web.HttpContext)">
+            <summary>
+            Remove uma session na requisição do usuario na pagina
+            </summary>
+            <param name="PHttpContext"></param>
+        </member>
+        <member name="M:FEESC.Framework.DAL.ConnectionWeb.SetCurrentSession(NHibernate.ISession)">
+            <summary>
+            Altera a current sessão do hibernate, se não existir gera uma Exception.
+            </summary>
+            <param name="session"></param>
+        </member>
+        <member name="M:FEESC.Framework.DAL.ConnectionWeb.CurrentSession">
+            <summary>
+            Retorna a currente session do usuario.
+            Prioridade é a sesssão que esta na requisão web.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.DALHelper.ExecutarSQLQuery``2(System.String,FEESC.Framework.DAL.SqlParametro[])">
+            <summary>
+            Executa uma query pelo nhibernate em forma de SQL. Podem ser passados os parâmetros do SQL também. 
+            No SQL as bind variable devem ser passadas com dois pontos na frente. select * from tabela where id = :id
+            </summary>
+            <typeparam name="Persister">O tipo da classe que será utilizado para persistir os dados, ou seja, a CDL.</typeparam>
+            <typeparam name="ReturnClass">A classe utilizada para o retorno de acordo com o controller, ou seja, a classe abstrata.</typeparam>
+            <param name="sql">sql para executar</param>
+            <returns>uma lista de ReturnClass</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.DALHelper.ExecutarSQLQueryAsHashtable(System.String,FEESC.Framework.DAL.SqlParametro[])">
+            <summary>
+            Executa uma query no nhibernate em forma de sql e retorna como uma hashtable. Podem ser passados os parâmetros do SQL também. 
+            No SQL as bind variable devem ser passadas com dois pontos na frente. select cd, ds from tabela where id = :id
+            </summary>
+            <param name="sql"></param>
+            <param name="sqlParametros"></param>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.DALHelper.ExecutarSqlQueryUnicoResultado``2(System.String,FEESC.Framework.DAL.SqlParametro[])">
+            <summary>
+            Executa um sql no nhibernate retornando somente um registro. O sql deve garantir este único registro, caso contrário, o nhibernate irá lançar
+            uma exceção. Podem ser passados os parâmetros do SQL também. 
+            No SQL as bind variable devem ser passadas com dois pontos na frente. select cd, ds from tabela where id = :id
+            </summary>
+            <typeparam name="Persister"></typeparam>
+            <typeparam name="ReturnClass"></typeparam>
+            <param name="sql"></param>
+            <param name="sqlParametros"></param>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.DALHelper.ExecutarSqlQueryUnicoResultado(System.String,FEESC.Framework.DAL.SqlParametro[])">
+            <summary>
+            Executa um sql no nhibernate retornando somente um registro. O sql deve garantir este único registro, caso contrário, o nhibernate irá lançar
+            uma exceção. Podem ser passados os parâmetros do SQL também. 
+            No SQL as bind variable devem ser passadas com dois pontos na frente. select cd, ds from tabela where id = :id
+            </summary>
+            <param name="sql"></param>
+            <param name="sqlParametros"></param>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.DALHelper.ExecutarSequence(System.String)">
+            <summary>
+            Retornar o próximo valor de uma sequence. Deve-se passar o nome da sequence com o schema na frente. Este método
+            garante funcionamento nos seguintes bancos: Oracle, PostgreSQL e SqlServer.
+            </summary>
+            <param name="nomeSequence"></param>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.DALHelper.ExecutarSQLQueryMaxRegistros``2(System.String,System.Int32,FEESC.Framework.DAL.SqlParametro[])">
+            <summary>
+            Executa uma query trazendo um número máximo de registros. Podem ser passados os parâmetros do SQL também. 
+            No SQL as bind variable devem ser passadas com dois pontos na frente. select * from tabela where id = :id
+            </summary>
+            <typeparam name="Persister"></typeparam>
+            <typeparam name="ReturnClass"></typeparam>
+            <param name="sql"></param>
+            <param name="maxRegistros"></param>
+            <param name="sqlParametros"></param>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.DALHelper.ExecutarSQLQueryAsHashtableMaxRegistros(System.String,System.Int32,FEESC.Framework.DAL.SqlParametro[])">
+            <summary>
+            Executa uma query trazendo um número máximo de registros. Podem ser passados os parâmetros do SQL também. 
+            No SQL as bind variable devem ser passadas com dois pontos na frente. select * from tabela where id = :id
+            </summary>
+            <param name="sql"></param>
+            <param name="maxRegistros"></param>
+            <param name="sqlParametros"></param>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.DALHelper.BeginTransaction">
+            <summary>
+            Abre e retorna uma transação
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.DALHelper.RetornarFrameworkDatabase">
+            <summary>
+            Caso o banco utilizado seja PostgreSQL, deve-se adicionar no AppSettings do projeto a key framework_database com o valor postgresql
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.DALHelper.RetornarMaxId``1">
+            <summary>
+            Retorna o valor máximo da PK da tabela.
+            </summary>
+            <typeparam name="Persister"></typeparam>
+            <returns></returns>
+        </member>
+        <member name="T:FEESC.Framework.DAL.GenericDAL`1">
+            <summary>
+            Classe responvel por todas as classes geradas na camada DAL
+            </summary>
+            <historico>
+            Criação [Dez-2007] Henrique Machado Muller 
+            Alteração para utilizar Framework NHibernate [Mar-2008] Henrique Machado Muller
+            </historico>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.#ctor">
+            <summary>
+            Construtor da Classe Generica
+            </summary>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.GetByCriteria(System.Collections.Generic.List{NHibernate.Criterion.ICriterion})">
+            <summary>
+            Retorna uma lista de objetos de acordo com os criterions
+            </summary>
+            <param name="criterions">Criterions</param>
+            <returns>IList</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.Select(System.String)">
+            <summary>
+            Método que implementa um Select com os dados
+            </summary>
+            <param name="pColumnSort">Nome do Campo de Ordenação. Exemplo: "Nome_Campo ASC", para ascendente e "Nome_Campo DESC" para descendente.</param>
+            <returns>ILista com Objects CDL</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.OpenStatelessSession">
+            <summary>
+            Abre uma sessão stateless. Isto é muito últi para quando for fazer muitos inserts ou updates em batch.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.GeraCriterion(NHibernate.ICriteria,FEESC.Framework.CDL.GenericCDL)">
+            <summary>
+            Método de geração do SQL para select em um objecto CDL com consulta do seu type
+            </summary>
+            <param name="criteria"></param>
+            <param name="AFilter"></param>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.SelectByFilter(`0)">
+            <summary>
+            Método que implementa o select com filtro nos dados
+            Filtros apenas de igualdade 
+            </summary>
+            <param name="AFilter">
+            Objeto cuja os valores das propriedades são os filtro
+            Valores nulo's e 0 não são considerados.
+            </param>
+            <returns>ILista com os objetos que pertence ao filtro Vazia caso não existir</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.SelectByFilter(`0,NHibernate.Criterion.Order)">
+            <summary>
+            Método que implementa o select com filtro nos dados
+            Filtros apenas de igualdade 
+            </summary>
+            <param name="AFilter">
+            Objeto cuja os valores das propriedades são os filtro
+            Valores nulo's e 0 não são considerados.
+            </param>
+            <param name="Order">Ordem de retorno</param>
+            <returns>ILista com os objetos que pertence ao filtro Vazia caso não existir</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.SelectByFilter(`0,NHibernate.Criterion.Order[])">
+            <summary>
+            Método que implementa o select com filtro nos dados
+            Filtros apenas de igualdade 
+            </summary>
+            <param name="AFilter">
+            Objeto cuja os valores das propriedades são os filtro
+            Valores nulo's e 0 não são considerados.
+            </param>
+            <param name="PropertyOrder">Ordem de retorno</param>
+            <returns>ILista com os objetos que pertence ao filtro Vazia caso não existir</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.SelectByKey(System.Object)">
+            <summary>
+            Método que implementa um Select com os dados
+            </summary>
+            <param name="AKey">Valor que representa a chave primária de tabela a ser filtrada</param>
+            <returns>ILista com Objects CDL</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.SelectByKey(`0)">
+            <summary>
+            Método que implementa um Select com os dados
+            </summary>
+            <param name="AKey">Valor que representa a chave primária de tabela a ser filtrada</param>
+            <returns>ILista com Objects CDL</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.Update(`0)">
+            <summary>
+            Método responsável por gravar atualizações na base de dados
+            O Objeto deve conter os Atributos infoDBTable e infoDBColumn para o funcionamento do método
+            </summary>
+            <param name="objectCDL">Objeto que implementa a interface ObjectCDL</param>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.Insert(`0)">
+            <summary>
+            Método responsável por incluir registros na base de dados
+            O Objeto deve conter os Atributos infoDBTable e infoDBColumn para o funcionamento do método
+            </summary>
+            <param name="objectCDL">Objeto que implementa a interface ObjectCDL</param>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.InsertOrUpdate(`0)">
+            <summary>
+            Método responsável por incluir registros na base de dados
+            O Objeto deve conter os Atributos infoDBTable e infoDBColumn para o funcionamento do método
+            </summary>
+            <param name="objectCDL">Objeto que implementa a interface ObjectCDL</param>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.Delete(`0)">
+            <summary>
+            Método para remoção de registros na base de dados
+            O Objeto deve conter os Atributos infoDBTable e infoDBColumn para o funcionamento do método
+            </summary>
+            <param name="objectCDL">Objeto que implementa a interface ObjectCDL</param>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.Delete(System.Int32)">
+            <summary>
+            Método para remoção de registros na base de dados
+            O Objeto deve conter os Atributos infoDBTable e infoDBColumn para o funcionamento do método
+            </summary>
+            <param name="objectCDL">Objeto que implementa a interface ObjectCDL</param>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.RetornarFrameworkDatabase">
+            <summary>
+            Caso o banco utilizado seja PostgreSQL, deve-se adicionar no AppSettings do projeto a key framework_database com o valor postgresql
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.GenericDAL`1.ExecutarSequence(System.String)">
+            <summary>
+            Executa um comando para retornar o próximo valor da sequence de acordo com o banco que está configurado na propriedade framework_database do projeto
+            </summary>
+            <param name="nomeSequence">nome da sequence com o schema junto, exemplo: corp.sq_sis_tabela</param>
+            <returns></returns>
+        </member>
+        <member name="T:FEESC.Framework.DAL.NHibernateType.BlobStringType">
+            <summary>
+            Mapea de Blob (Banco) para String (Classe) e vice-versa.
+            </summary>
+        </member>
+        <member name="T:FEESC.Framework.DAL.NHibernateType.PersistentUserCollection`1">
+            <summary>
+            Implementação da Classe de Persistencia para a classe mapeada 
+            </summary>
+        </member>
+        <member name="T:FEESC.Framework.DAL.NHibernateType.UserCollectionType`1">
+            <summary>
+            Classe responsável por mapear a Classe customisável (UserList) para o NHibernate.
+            Implementa NHibernate.UserTypes.IUserCollectionType. 
+            Mapea para o nhibernate utilizar a classe PersistnetList nas listas de objetos. (objeto composto)
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="M:FEESC.Framework.DAL.NHibernateType.UserCollectionType`1.Instantiate">
+            <summary>
+            Instantia a classe mapeada
+            </summary>
+            <returns>Novo Objeto da Classe mapeada </returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.NHibernateType.UserCollectionType`1.Contains(System.Object,System.Object)">
+            <summary>
+            Verifica se existe a entity na coleção
+            </summary>
+            <param name="collection">Collection</param>
+            <param name="entity">Entity</param>
+            <returns>True/False</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.NHibernateType.UserCollectionType`1.GetElements(System.Object)">
+            <summary>
+            Retorna um Enumerable
+            </summary>
+            <param name="collection">Collection</param>
+            <returns>IEnumerable</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.NHibernateType.UserCollectionType`1.IndexOf(System.Object,System.Object)">
+            <summary>
+            Retona o index da Entity na Collection
+            </summary>
+            <param name="collection">Collection</param>
+            <param name="entity">Entity</param>
+            <returns>Index</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.NHibernateType.UserCollectionType`1.Instantiate(NHibernate.Engine.ISessionImplementor,NHibernate.Persister.Collection.ICollectionPersister)">
+            <summary>
+            Instância uma classe de Persistensia interna para o NHibernate
+            </summary>
+            <param name="session">ISessionImplementor</param>
+            <param name="persister">ICollectionPersister</param>
+            <returns>IPersistentCollection</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.NHibernateType.UserCollectionType`1.ReplaceElements(System.Object,System.Object,NHibernate.Persister.Collection.ICollectionPersister,System.Object,System.Collections.IDictionary,NHibernate.Engine.ISessionImplementor)">
+            <summary>
+            Subistitue todos os elementos da Coleção
+            </summary>
+            <param name="original">Coleção Original</param>
+            <param name="target">Coleção Nova</param>
+            <param name="persister">ICollectionPersister</param>
+            <param name="owner">object</param>
+            <param name="copyCache">IDictionary</param>
+            <param name="session">ISessionImplementor</param>
+            <returns>Coleção Nova</returns>
+        </member>
+        <member name="M:FEESC.Framework.DAL.NHibernateType.UserCollectionType`1.Wrap(NHibernate.Engine.ISessionImplementor,System.Object)">
+            <summary>
+            <see cref="!:NHibernate.Collection.IPersistentCollection.Wrap(ISessionImplementor, object)"/>
+            </summary>
+            <param name="session">ISessionImplementor</param>
+            <param name="collection">object</param>
+            <returns>IPersistentCollection</returns>
+        </member>
+        <member name="T:FEESC.Framework.DAL.NHibernateType.OneOrZeroType">
+            <summary>
+            Mapeia char (Banco) para boolean (Classe) e vice-versa.
+            '1' - True ; '0' - False
+            </summary>
+            <remarks>
+            Maps a <see cref="T:System.Boolean"/> to a 1 char <see cref="F:System.Data.DbType.AnsiStringFixedLength"/> column 
+            that stores a <code>'1'/'0'</code> to indicate <code>true/false</code>.
+            
+            If you are using schema-export to generate your tables then you need
+            to set the column attributes: <c>length=1</c> or <c>sql-type="char(1)"</c>.
+            
+            This needs to be done because in Java's JDBC there is a type for CHAR and 
+            in ADO.NET there is not one specifically for char, so you need to tell schema
+            export to create a char(1) column.
+            </remarks>
+        </member>
+    </members>
+</doc>

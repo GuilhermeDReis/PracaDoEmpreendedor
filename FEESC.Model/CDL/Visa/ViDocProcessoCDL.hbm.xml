@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViDocProcessoCDL" table="FEESC.VI_DOC_PROCESSO" lazy="false">
+    <id name="IdProcesso" column="ID_PROCESSO">
+      <generator class="assigned"/>
+    </id>
+    <property name="ArquivoTotal" column="ARQUIVO_TOTAL" type="System.Int32" />
+    <property name="ArquivoUpload" column="ARQUIVO_UPLOAD" type="System.Int32" />
+    <property name="ArquivoSemUpload" column="ARQUIVO_SEM_UPLOAD" type="System.Int32" />
+    <property name="ArquivoDeferido" column="ARQUIVO_DEFERIDO" type="System.Int32" />
+    <property name="ArquivoNaoDeferido" column="ARQUIVO_NAO_DEFERIDO" type="System.Int32" />
+
+  </class>
+</hibernate-mapping>

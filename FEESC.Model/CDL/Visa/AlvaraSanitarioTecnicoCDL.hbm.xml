@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="AlvaraSanitarioTecnicoCDL" table="VS_ALVARA_SANITARIO_TECNICO" lazy="false" dynamic-insert="true">
+	  <id name="Id" column="ID">
+		  <generator class="native">
+			  <param name="sequence">SQ_VSALST</param>
+		  </generator>
+	  </id>
+	  <many-to-one class="AlvaraSanitarioCDL" name="Alvara" column="ID_ALVARA_SANITARIO" />
+	  <many-to-one class="ResponsavelTecnicoCDL" name="ResponsavelTecnico" column="ID_RESPONSAVEL_TECNICO" />
+  </class>
+</hibernate-mapping>

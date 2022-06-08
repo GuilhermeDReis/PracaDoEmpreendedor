@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsSolicitacaoSegundaViaCDL" table="FEESC.VS_SOLICITACAO_SEGUNDA_VIA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_VS_SOLICITACAO_SEGUNDA_VIA</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="Processo" column="ID_PROCESSO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="ProcessoOriginal" column="ID_PROCESSO_ORIGINAL" />
+    <property name="DataPeticao" column="DATA_PETICAO" type="System.DateTime" />
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

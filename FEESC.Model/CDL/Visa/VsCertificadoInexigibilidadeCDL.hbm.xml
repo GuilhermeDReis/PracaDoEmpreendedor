@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsCertificadoInexigibilidadeCDL" table="FEESC.VS_CERTIFICADO_INEXIGIBILIDADE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_CERTIFICADO_INEXIGIBILID</param>
+      </generator>
+    </id>
+    <many-to-one class="ViPessoaPfPjSiatuCDL" name="Pessoa" column="ID_PESSOA" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL, FEESC.Model" name="Processo" column="ID_PROCESSO" />
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework" name="Usuario" column="ID_USUARIO" />
+    <property name="TipoCertificado"
+          column="TIPO_CERTIFICADO"
+          type="PersistentEnumTipoCertificadoInexigibilidade" />
+    <many-to-one class="FEESC.Model.CDL.Visa.AlvaraSanitarioCDL, FEESC.Framework" name="AlvaraSanitario" column="ID_ALVARA_SANITARIO" />
+  </class>
+</hibernate-mapping>

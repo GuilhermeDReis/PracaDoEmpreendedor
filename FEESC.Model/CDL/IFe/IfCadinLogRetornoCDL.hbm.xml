@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfCadinLogRetornoCDL" table="SIATUBLU.IF_CADIN_LOG_RETORNO" lazy="false">
+    <id name="Id" column="ID_IF_CADIN_LOG_RETORNO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_CADIN_LOG_RETORNO</param>
+      </generator>
+    </id>
+    <property name="DataOperacao" column="DATA_OPERACAO" type="System.DateTime" />    
+    <property name="DetalheExecucao" column="DETALHE_EXECUCAO" type="System.String" />
+    <property name="MensagemExecucao" column="MENSAGEM_EXECUCAO" type="System.String" />
+    <property name="NumeroDocumento" column="NUMERO_DOCUMENTO" type="System.Int64" />
+    <property name="TipoDocumento" column="TIPO_DOCUMENTO" type="System.Int32" />            
+    <many-to-one name="IfTabRetornoErro" class="FEESC.Model.CDL.IFe.IfTabRetornoErroCDL" column="ID_IF_TAB_RETORNO_ERRO" />    
+  </class>
+</hibernate-mapping>

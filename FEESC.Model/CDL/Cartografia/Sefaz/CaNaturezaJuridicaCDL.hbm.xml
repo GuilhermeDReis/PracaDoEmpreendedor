@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Sefaz" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaNaturezaJuridicaCDL" table="FEESC.CA_NATUREZA_JURIDICA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_CA_NATUREZA_JURIDICA</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.SiatuWeb.PessoaNaturezaJuridicaCDL" name="NaturezaJuridica" column="ID_NATUREZA_JURIDICA" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Sefaz.CaTipoNaturezaJuridicaCDL" name="Tipo" column="ID_TIPO_NATUREZA_JURIDICA" />
+  </class>
+</hibernate-mapping>

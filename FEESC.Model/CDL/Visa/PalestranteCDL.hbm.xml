@@ -1,0 +1,10 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PalestranteCDL" table="VS_PALESTRANTE" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSPALE</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Siatu.UsuarioCDL" name="usuarioSiatu" column="ID_PESSOA_PF_SIATU"/>        
+  </class>
+</hibernate-mapping>

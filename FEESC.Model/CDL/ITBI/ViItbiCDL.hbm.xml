@@ -1,0 +1,33 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViItbiCDL" table="siatublu.vi_itbi" lazy="false" mutable="false">
+    <id name="Id" column="ID_ITBI">
+      <generator class="assigned"/>
+    </id>
+    <property name="Zona" column="ZONA" type="System.String" />
+    <property name="NumeroCadastro" column="NUMERO_CADASTRO" type="System.String" />
+    <property name="InscCadastral" column="INSCRICAO_CADASTRAL" type="System.String" />
+    <property name="Logradouro" column="LOGRADOURO" type="System.String" />
+    <property name="Complemento" column="COMPLEMENTO" type="System.String"/>
+    <property name="Bairro" column="BAIRRO" type="System.String" />
+    <property name="Loteamento" column="LOTEAMENTO " type="System.String" />
+    <property name="TituloAquisitivo" column="TITULO_AQUISITIVO " type="System.String"/>
+    <property name="ValorDeclarado" column="VALOR_DECLARADO" type="System.Double"/>
+    <property name="ValorFinanciado" column="VALOR_FINANCIADO" type="System.Double" />
+    <property name="ValorTotal" column="VALOR_TOTAL" type="System.Double" />
+    <property name="ValorImposto" column="VALOR_IMPOSTO" type="System.Double" />
+    <property name="CadastroIncra" column="CADASTRO_INCRA" type="System.String" />
+    <property name="IdCarne" column="ID_CARNE" type="System.Int32" />
+    <property name="ObsPrefeitura" column="OBSERVACAO_PREFEITURA" type="System.String" />
+    <property name="IdImovel" column="ID_IMOVEL" type="System.Int32" />
+    <property name="Numero" column="NUMERO" type="System.String" />
+    <property name="ApenasSobreTerreno" column="APENASSOBRETERRENO" type="System.String" />
+    <property name="CohabSc" column="COHAB_SC" />
+    <property name="IdPercentualNatTrans" column="ID_PERCENTUAL_NAT_TRANS" type="System.Int32" />
+    <property name="IncideImposto" column="INCIDE_IMPOSTO" />
+    <property name="DataAvaliacao" column="DATA_AVALIACAO" type="System.DateTime" />
+    <property name="DataInclusao" column="DATA_INCLUSAO" type="System.DateTime" />
+    <property name="ProcessoErp" column="PROCESSO_ERP" type="System.String" />
+    <property name="MostrarComplemento" column="MOSTRAR_COMPLEMENTO" type="System.Int32" />
+    
+  </class>
+</hibernate-mapping>

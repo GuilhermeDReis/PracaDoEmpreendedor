@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaReginSocioCDL" table="FEESC.CA_REGIN_SOCIO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_REGIN_SOCIO</param>
+      </generator>
+    </id>
+    <property name="EhEstrangeiro" column="EH_ESTRANGEIRO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Pessoa" column="ID_PESSOA" type="System.Int32" />
+    <property name="NomeMae" column="NOME_MAE" type="System.String" />
+    <property name="CpfCnpj" column="CPFCNPJ" type="System.String" />
+    <property name="NomeSocio" column="NOME_SOCIO" type="System.String" />
+    <property name="PercentualCapitalSocial" column="PERCENTUAL_CAPITAL_SOCIAL" type="System.Double" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Secretaria.CaSefazCDL" name="IdConsultaCNAE" column="ID_CONSULTA_CNAE" />
+  </class>
+</hibernate-mapping>

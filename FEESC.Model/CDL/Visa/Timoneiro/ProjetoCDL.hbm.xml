@@ -1,0 +1,51 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa.Timoneiro" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProjetoCDL" table="TIMONEIRO.PROJETO" lazy="false">
+    <id name="Id" column="ID_PROJETO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">TIMONEIRO.SQ_PROJETO</param>
+      </generator>
+    </id>
+    <many-to-one name="VIPessoaJuridica" class="FEESC.Model.CDL.Siatu.ViPessoaJuridicaSiatuCDL" column="ID_PESSOA" />
+    <property name="NumeroProjeto" column="NUMERO_PROJETO" type="System.Int32" />
+    <property name="RazaoSocial" column="RAZAO_SOCIAL" type="System.String" />
+    <property name="InscricaoEstadual" column="INSCRICAO_ESTADUAL" type="System.String" />
+    <property name="Cmc" column="CMC" type="System.String" />
+    <property name="Cnpj" column="CNPJ" type="System.String" />
+    <property name="Endereco" column="ENDERECO" type="System.String" />
+    <property name="Cep" column="CEP" type="System.String" />
+    <property name="Cidade" column="CIDADE" type="System.String" />
+    <property name="Estado" column="ESTADO" type="System.String" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+    <property name="Fax" column="FAX" type="System.String" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="PessoaContado" column="PESSOA_CONTADO" type="System.String" />
+    <property name="TelefonePesContato" column="TELEFONE_PES_CONTATO" type="System.String" />
+    <property name="EmailPesContato" column="EMAIL_PES_CONTATO" type="System.String" />
+    <property name="EnderecoProjeto" column="ENDERECO_PROJETO" type="System.String" />
+    <property name="CepProjeto" column="CEP_PROJETO" type="System.String" />
+    <property name="Bairro" column="BAIRRO" type="System.String" />
+    <property name="DescricaoProjeto" column="DESCRICAO_PROJETO" type="System.String" />
+    <property name="ProtocoloNumero" column="PROTOCOLO_NUMERO" type="System.Int32" />
+    
+    <property name="UtilizaMaterialReciclado" column="UTILIZA_MATERIAL_RECICLADO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="DataImplantacao" column="DATA_IMPLANTACAO" type="System.DateTime" />
+    <property name="DataConclusao" column="DATA_CONCLUSAO" type="System.DateTime" />
+    <property name="DataInicio" column="DATA_INICIO" type="System.DateTime" />
+    <property name="RiscoPoluicao" column="RISCO_POLUICAO" type="System.Int32" />
+    <property name="ControlePoluicao" column="CONTROLE_POLUICAO" type="System.Int32" />
+    <property name="ProtocoloExercicio" column="PROTOCOLO_EXERCICIO" type="System.Int32" />
+    <property name="RamoAtividade" column="RAMO_ATIVIDADE" type="System.Int32" />
+         
+    <bag name="Investimentos" table="TIMONEIRO.PROJETO_INVESTIMENTOS">
+      <key column="ID_PROJETO" />
+      <one-to-many class="ProjetoInvestimentosCDL" />
+    </bag>
+    
+    <bag name="CronogramaFinanceiros" table="TIMONEIRO.PROJETO_CRONOGRAMA_FINANC">
+      <key column="ID_PROJETO" />
+      <one-to-many class="ProjetoFaturamentoCDL" />
+    </bag>
+    
+           
+  </class>
+</hibernate-mapping>

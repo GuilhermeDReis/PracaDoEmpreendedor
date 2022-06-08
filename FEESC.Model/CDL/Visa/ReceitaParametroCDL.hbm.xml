@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ReceitaParametroCDL" table="VS_RECEITA_PARAMETRO" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSREPA</param>
+      </generator>
+    </id>
+    <property name="CodigoRegiao" column="CODIGO_REGIAO" type="System.String" />
+    <property name="CodigoMunicipio" column="CODIGO_MUNICIPIO" type="System.String" />
+  </class>
+</hibernate-mapping>

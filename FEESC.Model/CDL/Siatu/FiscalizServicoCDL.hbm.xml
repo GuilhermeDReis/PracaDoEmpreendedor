@@ -1,0 +1,18 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FiscalizServicoCDL" table="SIATUBLU.FISCALIZ_SERVICO" lazy="false">
+    <id name="Id" column="ID_FISCALIZ_SERVICO">
+      <generator class="native"/>
+    </id>    
+    <property name="Codigo" column="CODIGO" type="System.Int32" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Aliquota" column="ALIQUOTA" type="System.Double" />
+    <many-to-one name="FiscalizServicoGrupo" class="FEESC.Model.CDL.Siatu.FiscalizServicoGrupoCDL" column="ID_FISCALIZ_SERVICO_GRUPO" not-found="ignore"/>
+   
+    
+    <bag name="AtivCnaeFiscalizServico" table="SIATUBLU.ATIV_CNAE_FISCALIZ_SERVICO" cascade="all">
+      <key column="ID_FISCALIZ_SERVICO" foreign-key="ID_FISCALIZ_SERVICO" />
+      <one-to-many class="FEESC.Model.CDL.Siatu.AtivCnaeFiscalizServicoCDL, FEESC.Model.CDL " />
+    </bag>
+    
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" 
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmTabelaValoresCDL" table="FEESC.FM_TABELA_VALORES" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_TABELA_VALORES</param>
+      </generator>
+    </id>
+    <many-to-one class="FmTabelaFaemaCDL" name="FmTabelaFaema" column="ID_FM_TABELA" />
+    <many-to-one class="FmTabelaClassifValoresCDL" name="FmTabelaClassifValores" column="ID_FM_CLASSIF_VALORES" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="TipoProcesso" column="ID_TIPO_PROCESSO" />    
+    <property name="Porte" column="PORTE" type="System.String" />
+    <property name="Potencial" column="POTENCIAL" type="System.String" />   
+    <property name="ValorUfir" column="VALOR_UFIR" type="System.Double" />
+  </class>
+</hibernate-mapping>

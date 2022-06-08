@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Regin.Retorno" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProtocoloReginLinkCDL" table="FEESC.protocolo_regin_link" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_protocolo_regin_link</param>
+      </generator>
+    </id>
+    <property name="IdProtocoloReginResposta" column="ID_PROTOCOLO_RESPOSTA" />
+    <property name="CodigoLink" column="CODIGO_LINK" />
+    <property name="URL" column="URL" />
+
+  </class>
+</hibernate-mapping>

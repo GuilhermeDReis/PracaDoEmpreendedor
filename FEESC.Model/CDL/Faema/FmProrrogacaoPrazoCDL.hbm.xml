@@ -1,0 +1,20 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmProrrogacaoPrazoCDL" table="FEESC.FM_PRORROGACAO_PRAZO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_PRORROGACAO_PRAZO</param>
+      </generator>
+    </id>
+    <many-to-one class="FmAnaliseProcessoCDL" name="FmAnalise" column="ID_FM_ANALISE" />
+    <property name="DsJustificativa" column="DS_JUSTIFICATIVA" type="System.String" />
+    <property name="NumDias" column="NUM_DIAS" type="System.Int32" />
+    <property name="DataSolicitacao" column="DATA_SOLICITACAO" type="System.DateTime" />
+    <property name="IdUsuarioSolicitacao" column="ID_USUARIO_SOLICITACAO" type="System.Int32" />
+    <property name="IdArquivo" column="ID_ARQUIVO" type="System.Int32" />
+    <property name="AnaliseFaema" column="ANALISE_FAEMA" type="System.String" />
+    <property name="NumDiasLiberacao" column="NUM_DIAS_LIBERACAO" type="System.Int32" />
+    <property name="DataHoraAnalise" column="DATA_HORA_ANALISE" type="System.DateTime" />
+    <property name="IdUsuarioAnalise" column="ID_USUARIO_ANALISE" type="System.Int32" />
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,41 @@
+<hibernate-mapping auto-import="false" assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Siatu.FiscalizacaoCDL" table="SIATUBLU.FISCALIZACAO" lazy="false">
+    <id name="Id" column="ID_FISCALIZACAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FISCALIZACAO</param>
+      </generator>
+    </id>
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="NumeroTermo" column="NUMERO_TERMO" type="System.Int32" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="DataCadastro" column="DATA_CADASTRO" type="System.DateTime" />
+    <property name="DataInicioPeriodo" column="DATA_INICIO_PERIODO" type="System.DateTime" />
+    <many-to-one class="PessoaCDL" name="Contribuinte" column="ID_CONTRIBUINTE" />
+    <property name="DataFimPeriodo" column="DATA_FIM_PERIODO" type="System.DateTime" />
+    <property name="DataInicioFiscalizacao" column="DATA_INICIO_FISCALIZACAO" type="System.DateTime" />
+    <property name="PrazoEntrega" column="PRAZO_ENTREGA" type="System.Int32" />
+    <property name="ObsTermoInicio" column="OBS_TERMO_INICIO" type="System.String" />
+    <property name="DataEncerramento" column="DATA_ENCERRAMENTO" type="System.DateTime" />
+    <property name="HoraEncerramento" column="HORA_ENCERRAMENTO" type="System.String" />
+    <property name="DataHomologacao" column="DATA_HOMOLOGACAO" type="System.DateTime" />
+    <property name="NumeroLivroFiscal" column="NUMERO_LIVRO_FISCAL" type="System.String" />
+    <property name="DataProrrogacao" column="DATA_PRORROGACAO" type="System.DateTime" />
+    <property name="DataInicioHomologacao" column="DATA_INICIO_HOMOLOGACAO" type="System.DateTime" />
+    <property name="NfServicoInicial" column="NF_SERVICO_INICIAL" type="System.String" />
+    <property name="DataConclusao" column="DATA_CONCLUSAO" type="System.DateTime" />
+    <property name="ObsHomologacao" column="OBS_HOMOLOGACAO" type="System.String" />
+    <property name="NfServicoFinal" column="NF_SERVICO_FINAL" type="System.String" />
+    <property name="ObsEncerramento" column="OBS_ENCERRAMENTO" type="System.String" />
+    <property name="DataFimHomologacao" column="DATA_FIM_HOMOLOGACAO" type="System.DateTime" />
+    <property name="ObsDescrIrregularidades" column="OBS_DESCR_IRREGULARIDADES" type="System.String" />
+    <many-to-one class="FuncionarioCDL" name="FuncionarioFiscal" column="ID_FUNCIONARIO_FISCAL" />
+    <many-to-one class="ProcessoCDL" name="Processo" column="ID_PROCESSO" />
+    <property name="ContribuinteCadastrado" column="CONTRIBUINTE_CADASTRADO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="TipoProrrogacao" column="TIPO_PRORROGACAO" type="System.Int32" />
+    <property name="IdArquivoPlanilha" column="ID_ARQUIVO_PLANILHA" type="System.Int32" />
+    <many-to-one class="FiscalizMotivoCDL" name="FiscalizMotivo" column="ID_FISCALIZ_MOTIVO" />
+    <property name="NivelFiscalizacao" column="NIVEL_FISCALIZACAO" type="System.Int32" />
+    <many-to-one class="FiscalizJustificativaCDL" name="FiscalizJustificativa" column="ID_FISCALIZ_JUSTIFICATIVA" />
+    <many-to-one class="FuncionarioCDL" name="FuncionarioGerente" column="ID_FUNCIONARIO_GERENTE" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsFiscalizacaoParecerFiscalCDL" table="FEESC.VS_FISCALIZACAO_PARECER_FISCAL" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_FISCALIZACAO_PARECER_FIS</param>
+      </generator>
+    </id>
+    <many-to-one class="VsFiscalizacaoSetorCDL" name="FiscalizacaoSetor" column="ID_FISCALIZACAO_SETOR" />
+    <many-to-one class="FiscalCDL" name="Fiscal" column="ID_FISCAL" />
+  </class>
+</hibernate-mapping>

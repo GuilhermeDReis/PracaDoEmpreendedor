@@ -1,0 +1,24 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="ViCadastroIPTUProdamCDL" table="siatublu.VI_CADASTROIPTU_PRODAM" 
+         lazy="false" mutable="false">
+    <id name="Id" column="ID" >
+      <generator class="assigned"/>
+    </id>
+    <property column="NUMERO_CADASTRO" name="NumeroCadastro" />
+    <property column="INSCRICAO_CADASTRAL" name="InscricaoCadastral" />
+    <property column="ANOEXERCICIO" name="AnoExercicio" />
+    <property column="STATUSIMOVEL" name="StatusImovel" />
+    <property column="VALORIPTU" name="ValorIptu" />
+    <property column="CPF_CNPJ"  name="CpfCnpj" />
+    <property column="NOMEPROPRIETARIO"  name="NomeProprietario" />
+    <property column="TIPOLOGRADOURO"  name="TipoLogradouro" />
+    <property column="LOGRADOURO"  name="Logradouro" />
+    <property column="NUMEROENDERECO"  name="NumeroEndereco" />
+    <property column="COMPLEMENTOENDERECO"  name="ComplementoEndereco" />
+    <property column="BAIRRO"  name="Bairro" />
+    <property column="CIDADE"  name="Cidade" />
+    <property column="UF" name="Uf" />
+    <property column="CEP" name="Cep" />
+    <property column="CODIGO_CIDADE" name="CodigoCidade" />
+  </class>
+</hibernate-mapping>

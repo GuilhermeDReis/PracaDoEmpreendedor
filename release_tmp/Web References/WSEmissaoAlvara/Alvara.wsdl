@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="EmitirAlvaraProvisorioPorPessoaEExercicio">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoa" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idSisUsuario" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoaEmissao" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idUsuarioSiatuEmissao" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idCorpAplicacao" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="exercicio" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EmitirAlvaraProvisorioPorPessoaEExercicioResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmitirAlvaraProvisorioPorPessoaEExercicioResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EmitirAlvaraPorPessoaEExercicio">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoa" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idSisUsuario" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoaEmissao" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idUsuarioSiatuEmissao" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idCorpAplicacao" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="exercicio" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EmitirAlvaraPorPessoaEExercicioResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmitirAlvaraPorPessoaEExercicioResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EmitirAlvaraPorBoletim">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoa" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idSisUsuario" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoaEmissao" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idUsuarioSiatuEmissao" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idCorpAplicacao" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idLancamento" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="emitirComoProvisorio" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="idBcBoletim" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EmitirAlvaraPorBoletimResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmitirAlvaraPorBoletimResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EmitirAlvara">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoa" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idSisUsuario" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoaEmissao" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idUsuarioSiatuEmissao" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idCorpAplicacao" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idLancamento" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EmitirAlvaraResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmitirAlvaraResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EmitirAlvaraProvisorio">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoa" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idSisUsuario" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idPessoaEmissao" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idUsuarioSiatuEmissao" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idCorpAplicacao" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="idLancamento" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EmitirAlvaraProvisorioResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmitirAlvaraProvisorioResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="EmitirAlvaraProvisorioPorPessoaEExercicioSoapIn">
+    <wsdl:part name="parameters" element="tns:EmitirAlvaraProvisorioPorPessoaEExercicio" />
+  </wsdl:message>
+  <wsdl:message name="EmitirAlvaraProvisorioPorPessoaEExercicioSoapOut">
+    <wsdl:part name="parameters" element="tns:EmitirAlvaraProvisorioPorPessoaEExercicioResponse" />
+  </wsdl:message>
+  <wsdl:message name="EmitirAlvaraPorPessoaEExercicioSoapIn">
+    <wsdl:part name="parameters" element="tns:EmitirAlvaraPorPessoaEExercicio" />
+  </wsdl:message>
+  <wsdl:message name="EmitirAlvaraPorPessoaEExercicioSoapOut">
+    <wsdl:part name="parameters" element="tns:EmitirAlvaraPorPessoaEExercicioResponse" />
+  </wsdl:message>
+  <wsdl:message name="EmitirAlvaraPorBoletimSoapIn">
+    <wsdl:part name="parameters" element="tns:EmitirAlvaraPorBoletim" />
+  </wsdl:message>
+  <wsdl:message name="EmitirAlvaraPorBoletimSoapOut">
+    <wsdl:part name="parameters" element="tns:EmitirAlvaraPorBoletimResponse" />
+  </wsdl:message>
+  <wsdl:message name="EmitirAlvaraSoapIn">
+    <wsdl:part name="parameters" element="tns:EmitirAlvara" />
+  </wsdl:message>
+  <wsdl:message name="EmitirAlvaraSoapOut">
+    <wsdl:part name="parameters" element="tns:EmitirAlvaraResponse" />
+  </wsdl:message>
+  <wsdl:message name="EmitirAlvaraProvisorioSoapIn">
+    <wsdl:part name="parameters" element="tns:EmitirAlvaraProvisorio" />
+  </wsdl:message>
+  <wsdl:message name="EmitirAlvaraProvisorioSoapOut">
+    <wsdl:part name="parameters" element="tns:EmitirAlvaraProvisorioResponse" />
+  </wsdl:message>
+  <wsdl:portType name="AlvaraSoap">
+    <wsdl:operation name="EmitirAlvaraProvisorioPorPessoaEExercicio">
+      <wsdl:input message="tns:EmitirAlvaraProvisorioPorPessoaEExercicioSoapIn" />
+      <wsdl:output message="tns:EmitirAlvaraProvisorioPorPessoaEExercicioSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvaraPorPessoaEExercicio">
+      <wsdl:input message="tns:EmitirAlvaraPorPessoaEExercicioSoapIn" />
+      <wsdl:output message="tns:EmitirAlvaraPorPessoaEExercicioSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvaraPorBoletim">
+      <wsdl:input message="tns:EmitirAlvaraPorBoletimSoapIn" />
+      <wsdl:output message="tns:EmitirAlvaraPorBoletimSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvara">
+      <wsdl:input message="tns:EmitirAlvaraSoapIn" />
+      <wsdl:output message="tns:EmitirAlvaraSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvaraProvisorio">
+      <wsdl:input message="tns:EmitirAlvaraProvisorioSoapIn" />
+      <wsdl:output message="tns:EmitirAlvaraProvisorioSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AlvaraSoap" type="tns:AlvaraSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="EmitirAlvaraProvisorioPorPessoaEExercicio">
+      <soap:operation soapAction="http://tempuri.org/EmitirAlvaraProvisorioPorPessoaEExercicio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvaraPorPessoaEExercicio">
+      <soap:operation soapAction="http://tempuri.org/EmitirAlvaraPorPessoaEExercicio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvaraPorBoletim">
+      <soap:operation soapAction="http://tempuri.org/EmitirAlvaraPorBoletim" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvara">
+      <soap:operation soapAction="http://tempuri.org/EmitirAlvara" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvaraProvisorio">
+      <soap:operation soapAction="http://tempuri.org/EmitirAlvaraProvisorio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AlvaraSoap12" type="tns:AlvaraSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="EmitirAlvaraProvisorioPorPessoaEExercicio">
+      <soap12:operation soapAction="http://tempuri.org/EmitirAlvaraProvisorioPorPessoaEExercicio" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvaraPorPessoaEExercicio">
+      <soap12:operation soapAction="http://tempuri.org/EmitirAlvaraPorPessoaEExercicio" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvaraPorBoletim">
+      <soap12:operation soapAction="http://tempuri.org/EmitirAlvaraPorBoletim" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvara">
+      <soap12:operation soapAction="http://tempuri.org/EmitirAlvara" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EmitirAlvaraProvisorio">
+      <soap12:operation soapAction="http://tempuri.org/EmitirAlvaraProvisorio" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Alvara">
+    <wsdl:port name="AlvaraSoap" binding="tns:AlvaraSoap">
+      <soap:address location="http://localhost:52994/Services/Alvara.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AlvaraSoap12" binding="tns:AlvaraSoap12">
+      <soap12:address location="http://localhost:52994/Services/Alvara.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

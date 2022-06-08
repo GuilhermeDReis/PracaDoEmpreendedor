@@ -1,0 +1,77 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnProcessoCDL" table="FEESC.GN_PROCESSO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_PROCESSO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Visa.ViPessoaPfPjSiatuCDL" name="Pessoa" column="ID_PESSOA" fetch="select" />    
+    <!--<many-to-one class="FEESC.Model.CDL.Siatu.ViImovelCDL, FEESC.Model.CDL" name="Imovel" column="ID_IMOVEL" lazy="false" fetch="select"/>-->
+    <property name="IdimovelSiatu" column="ID_IMOVEL"/>
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL" name="TipoProcesso" column="ID_TIPO_PROCESSO" fetch="select"/>
+    <!--<many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL, FEESC.Model.CDL" name="Processo" column="ID_PROCESSO" lazy="false" fetch="select"/>-->
+    <property name="IdProcessoSiatu" column="ID_PROCESSO"/>
+    <property name="DataInclusao" column="DATA_INCLUSAO" type="System.DateTime" />
+    <property name="DataConclusao" column="DATA_CONCLUSAO" type="System.DateTime" />
+    <property name="Consulta" column="ID_CONSULTA" type="System.Int32" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscStatusFiscalizacaoCDL" name="StatusProcesso" column="ID_STATUS_PROCESSO" fetch="select"/>
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="AceitouTermo" column="ACEITOU_TERMO" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="EquivaleLP" column="EQUIVALE_LP" type="System.String" />
+    <property name="EquivaleLI" column="EQUIVALE_LI" type="System.String" />
+    <many-to-one class="GnClassificacaoCDL" name="Classificacao" column="ID_CLASSIFICACAO" fetch="select"/>
+    <property name="IdProcessoObrasPosturas" column="ID_PROC_OBRAS_POSTURAS" type="System.Int32" />
+    <property name="ExigeTermoCompensacao" column="EXIGE_TERMO_COMPENSACAO" type="System.Char" />
+    <property name="AssinouTermoCompensacao" column="ASSINOU_TERMO_COMPENSACAO" type="System.Char" />
+    <property name="ExigeTermoCompromisso" column="EXIGE_TERMO_COMPROMISSO" type="System.Char" />
+    <property name="AssinouTermoCompromisso" column="ASSINOU_TERMO_COMPROMISSO" type="System.Char" />
+
+    <bag name="LicencasImovel" table="GN_LICENCA_IMOVEL" lazy="true" fetch="select">
+      <key column="ID_GN_PROCESSO" />
+      <one-to-many class="GnLicencaImovelCDL" />
+    </bag>
+
+    <bag name="Licencas" table="GN_LICENCA_PROJETO" lazy="true" fetch="select">
+      <key column="ID_PROCESSO_PROJETO" />
+      <many-to-many column="ID" class="GnLicencaProjetoCDL" />
+    </bag>
+
+    <bag name="Finalidades" table="GN_FINALIDADE_PROCESSO" lazy="true" fetch="select">
+      <key column="ID_PROCESSO" />
+      <many-to-many column="ID" class="GnFinalidadeProcessoCDL" />
+    </bag>
+
+    <bag name="Normas" table="GN_NORMA_PROCESSO"  fetch="select" lazy="true">
+      <key column="ID_PROCESSO" />
+      <many-to-many column="ID" class="GnNormaProcessoCDL" />
+    </bag>
+
+    <bag name="Responsaveis" table="GN_RESPONSAVEIS_PROCESSO" lazy="true" fetch="select">
+      <key column="ID_GN_PROCESSO" />
+      <one-to-many class="GnResponsaveisProcessoCDL" />
+    </bag>
+    <!--
+    <bag name="Ocorrencias" table="GN_OCORRENCIA_PROCESSO" fetch="select" lazy="false" >
+      <key column="ID_GN_PROCESSO" />
+      <one-to-many class="GnOcorrenciaProcessoCDL"  />
+    </bag>
+    -->
+    <bag name="ProcessoSetor" table="GN_PROCESSO_SETOR" fetch="select" lazy="true">
+      <key column="ID_GN_PROCESSO" />
+      <one-to-many class="GnProcessoSetorCDL" />
+    </bag>
+
+    <bag name="DocProcesso" table="GN_DOC_PROCESSO" fetch="select" lazy="true" >
+      <key column="ID_GN_PROCESSO" />
+      <one-to-many class="GnDocProcessoCDL" />
+    </bag>
+
+    <bag name="Fiscalizacao" table="FM_FICALIZACAO" fetch="select" lazy="true">
+      <key column="ID_GN_PROCESSO" />
+      <one-to-many class="FmFiscalizacaoCDL" />
+    </bag>
+
+  </class>
+</hibernate-mapping>

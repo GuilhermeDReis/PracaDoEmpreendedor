@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnAtivProcessoCDL" table="FEESC.GN_ATIV_PROCESSO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_ATIV_PROCESSO</param>
+      </generator>
+    </id>
+    <property name="Atividade" column="ID_ATIVIDADE" type="System.Int32" />
+    <many-to-one class="FEESC.Model.CDL.Integracao.GnSecretariaCDL, FEESC.Model.CDL" name="Secretaria" column="ID_SECRETARIA" />
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <property name="IsPrincipal" column="PRINCIPAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroTypeNullable, FEESC.Framework.DAL" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroTypeNullable, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

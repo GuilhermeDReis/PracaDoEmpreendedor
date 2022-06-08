@@ -1,0 +1,30 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="AtoCDL" table="VS_ATO" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSATO</param>
+      </generator>
+    </id>
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" />
+    <property name="Valor" column="VALOR" />    
+    <property name="Observacao" column="OBSERVACAO" />
+    <!--<property name="IdAtividadeEconomica" column="ID_ATIVIDADE_ECONOMICA_CNAE" />-->
+    <many-to-one class="FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL" name="Cnae" column="ID_ATIVIDADE_ECONOMICA_CNAE" />
+    <many-to-one class="GrupoAtoCDL" name="GrupoAto" column="ID_GRUPO_ATO" />
+    <bag name="Documentos" table="VS_DOCUMENTO_ATO" inverse="true">
+      <key column="ID_ATO" />
+      <many-to-many column="ID_DOCUMENTO" class="DocumentoCDL"/>
+    </bag>    
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="RequerTecnico" column="REQUER_TECNICO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="RequerAnalise" column="REQUER_ANALISE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="RequerQtdade" column="REQUER_QTDADE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="AtoPessoaFisica" column="ATO_PESSOA_FISICA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="AtoTransporte" column="ATO_TRANSPORTE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="QuestionarioCDL" name="Questionario" column="ID_QUESTIONARIO" />
+    <property name="ValidadeAlvaraInicial" column="VALIDADE_ALVARA_INICIAL"/>
+    <property name="QuestaoQuantidade" column="QUESTAO_QUANTIDADE"/>
+    <property name="Exclusivo" column="EXCLUSIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>  
+</hibernate-mapping>

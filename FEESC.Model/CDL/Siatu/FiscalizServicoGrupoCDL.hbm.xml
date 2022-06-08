@@ -1,0 +1,10 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FiscalizServicoGrupoCDL" table="SIATUBLU.FISCALIZ_SERVICO_GRUPO" lazy="false">
+    <id name="Id" column="ID_FISCALIZ_SERVICO_GRUPO">
+      <generator class="assigned"/>
+    </id>    
+    <property name="Codigo" column="CODIGO" type="System.Int32" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="LocalRecolhimento" column="LOCAL_RECOLHIMENTO" type="System.String" />         
+  </class>
+</hibernate-mapping>

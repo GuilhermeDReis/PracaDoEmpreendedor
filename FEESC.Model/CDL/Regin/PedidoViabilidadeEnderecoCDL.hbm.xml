@@ -1,0 +1,16 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Regin" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PedidoViabilidadeEnderecoCDL" table="FEESC.PEDIDO_VIABILIDADE_ENDERECO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_PEDIDO_VIABILIDADE_ENDERECO</param>
+      </generator>
+    </id>
+    <many-to-one class="PedidoViabilidadeReginCDL" name="PedidoViabilidade" column="ID_PEDIDO_VIABILIDADE" />
+    <property name="TipoLogradouro" column="TIPO_LOGRADOURO" type="PersistentEnumTipoLogradouro" />
+    <property name="Logradouro" column="LOGRADOURO" type="System.String" />
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="Complemento" column="COMPLEMENTO" type="System.String" />
+    <property name="Bairro" column="BAIRRO" type="System.String" />
+    <property name="Cep" column="CEP" type="System.String" />
+  </class>
+</hibernate-mapping>

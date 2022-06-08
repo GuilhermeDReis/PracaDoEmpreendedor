@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Fluxo" 
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscOcorrenciaRespostaCDL" table="FEESC.SW_FISC_OCORRENCIA_RESPOSTA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_FISC_OCORRENCIA_RESPOSTA</param>
+      </generator>
+    </id>
+    <many-to-one class="SwFiscOcorrenciaCDL" name="FiscalizacaoOcorrencia" column="ID_FISCALIZACAO_OCORRENCIA" />
+    <many-to-one class="FEESC.Model.CDL.Visa.QuestaoCDL, FEESC.Model.CDL" name="Questao" column="ID_QUESTAO" />
+    <property name="RespInteger" column="RESP_INTEGER" type="System.Int32" />
+    <property name="RespString" column="RESP_STRING" type="System.String" />
+    <property name="RespDecimal" column="RESP_DECIMAL" type="System.Int32" />
+    <property name="RespDate" column="RESP_DATE" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

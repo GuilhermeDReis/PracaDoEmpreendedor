@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfDesDifCDL" table="SIATUBLU.IF_DES_DIF" lazy="false">
+    <id name="Id" column="ID_IF_DES_DIF" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_DES_DIF</param>
+      </generator>
+    </id>    
+    <property name="IdPessoa" column="ID_PESSOA" type="System.Int32" />
+    <property name="MesReferencia" column="MES_REFERENCIA" type="System.Int32" />
+    <property name="AnoReferencia" column="ANO_REFERENCIA" type="System.Int32" />
+    <property name="DataCadastro" column="DATA_CADASTRO" type="System.DateTime" />   
+    <property name="Substituicao" column="SUBSTITUICAO" type="System.String" />
+    <property name="NumeroDeclaracao" column="NUMERO_DECLARACAO" type="System.String" />
+    <property name="Tipo" column="TIPO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

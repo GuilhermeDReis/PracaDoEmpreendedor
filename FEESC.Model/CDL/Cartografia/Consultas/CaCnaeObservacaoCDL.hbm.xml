@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaCnaeObservacaoCDL" table="FEESC.CA_CNAE_OBSERVACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_CNAE_OBSERVACAO</param>
+      </generator>
+    </id>
+    
+    <many-to-one name="Cnae" column="ID_CNAE" class="FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL" />
+    <many-to-one name="Observacao" column="ID_OBSERVACAO" class="CaObservacaoCDL" />
+    <many-to-one class="FEESC.Model.CDL.Integracao.GnSecretariaCDL" name="Secretaria" column="ID_SECRETARIA" />
+    
+  </class>
+</hibernate-mapping>
+ 

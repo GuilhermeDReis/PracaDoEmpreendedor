@@ -1,0 +1,33 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema.ProcessoLicenciamento" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmComplementacaoProcessoCDL" table="FEESC.fm_complementacao_processo" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">sq_fm_complementacao_processo</param>
+      </generator>
+    </id>
+    <many-to-one name="Processo" column="ID_GN_PROCESSO" class="FEESC.Model.CDL.Faema.GnProcessoCDL"/>
+    <many-to-one name="TipoSolicitacao" column="ID_FM_TIPO_SOLICITACAO" class="FEESC.Model.CDL.Faema.ProcessoLicenciamento.FmTipoSolicitacaoProcessoCDL"/>
+    <property name="DescAtivRealizada" column="DESC_ATIV_REALIZADA" type="AnsiString" />
+    <property name="Porte" column="PORTE" type="System.String" />
+    <property name="Potencial" column="POTENCIAL" type="System.String" />
+    <property name="Deferido" column="DEFERIDO" type="System.String"/>
+    <property name="ParecerProcesso" column="PARECER_PROCESSO" type="AnsiString"/>
+    <many-to-one name="Modalidade" column="ID_FM_MODALIDADE_PROCESSO" class="FEESC.Model.CDL.Faema.FmModalidadeProcessoCDL"/>
+    <many-to-one name="Endereco" column="ID_ENDERECO" class="FEESC.Model.CDL.Siatu.EnderecoCDL"/>
+    <many-to-one name="EnderecoRequerente" column="ID_ENDERECO_REQUERENTE" class="FEESC.Model.CDL.Siatu.EnderecoCDL"/>
+    <property name="MatriculaImovel" column="matricula_imovel"></property>
+    <property name="NumeroINCRA" column="numero_incra"></property>
+    <property name="QuantidadeArvores" column="quantidade_arvores"></property>
+    <property name="AreaUtilizada" column="area_utilizada"></property>
+    <property name="AreaTotalLote" column="area_total_lote"></property>
+    <property name="NumeroCadastroIBAMA" column="num_cadastro_ibama"></property>
+    <property name="HaveraReutilizacaoMadeira" column="havera_reutilizacao_madeira"></property>
+    <property name="IsPequenoProdutor" column="pequeno_produtor"></property>
+    <property name="DescricaoFinalidadeOutros" column="desc_finalidade_outros" type="System.String"></property>
+    <property name="InformacaoAdicional" column="info_adicional" type="System.String"></property>
+    <property name="ComplementoAdicional" column="complemento_adicional" type="System.String"></property>
+    <property name="EmailRequerente" column="email_requerente" type="System.String"></property>
+    <property name="EmailSolicitante" column="email_solicitante" type="System.String"></property>
+    <property name="RazaoSocialRequerente" column="RAZAO_SOCIAL_REQUERENTE" type="System.String"></property>
+  </class>
+</hibernate-mapping>

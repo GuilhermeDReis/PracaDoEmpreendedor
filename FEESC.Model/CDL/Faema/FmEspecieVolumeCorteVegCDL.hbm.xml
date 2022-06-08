@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmEspecieVolumeCorteVegCDL" table="FEESC.FM_ESPECIE_VOLUME_CORTE_VEG" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_ESPECIE_VOLUME_CORTE_VEG</param>
+      </generator>
+    </id>
+    <property name="NomeComum" column="NOME_COMUM" type="System.String" />
+    <property name="NomeCientifico" column="NOME_CIENTIFICO" type="System.String" />
+    <property name="NumArvores" column="NUM_ARVORES" type="System.Int32" />
+    <property name="VolumeM3" column="VOLUME_M3" type="System.Int32" />
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+  </class>
+</hibernate-mapping>

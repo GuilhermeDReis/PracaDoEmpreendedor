@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmLicencaCorteVegetacaoCDL" table="FEESC.FM_LICENCA_CORTE_VEGETACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_LICENCA_CORTE_VEGETACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="GnLicencaImovelCDL" name="GnLicencaImovel" column="ID_GN_LICENCA_IMOVEL" />
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="Ano" column="ANO" type="System.Int32" />
+    <property name="DescOutroTipoExploracao" column="DESC_OUTRO_TIPO_EXPLORACAO" type="System.String" />
+    <property name="Validade" column="VALIDADE" type="System.DateTime" />
+    <property name="VolumeTotalDescricao" column="VOLUME_TOTAL_DESCRICAO" type="System.String" />
+    <property name="Enquadramento" column="ENQUADRAMENTO" type="System.String" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="UsuarioResponsavelTec" column="ID_USUARIO_RESPONSAVEL_TEC" />
+    <property name="CondicionanteAmbiental" column="CONDICIONANTE_AMBIENTAL" type="System.String" />
+    <property name="ClassificacaoVegetacao" column="CLASSIFICACAO_VEGETACAO" type="System.String" />
+  </class>
+</hibernate-mapping>

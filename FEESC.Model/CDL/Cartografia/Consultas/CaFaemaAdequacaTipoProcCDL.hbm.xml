@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaFaemaAdequacaTipoProcCDL" table="FEESC.CA_FAEMA_ADEQUACA_TIPO_PROC" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence"> SQ_CA_FAEMA_ADEQUACA_TIPO_PROC</param>
+      </generator>
+    </id>
+    <many-to-one class="CaAdequacaoAtivZonaCDL" name="Adequacao" column="ID_ADEQUACAO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL" name="FiscTipoProcesso" column="ID_SW_FISC_TIPO_PROCESSO" />
+    <many-to-one class="CaTipoConsultaImobCDL" name="TipoConsulta" column="ID_TIPO_CONSULTA_IMOB" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,29 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ExecucaoFiscalCDL" table="SIATUBLU.EXECUCAO_FISCAL" lazy="false">
+    <id name="Id" column="ID_EXECUCAO_FISCAL" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_EXECUCAO_FISCAL</param>
+      </generator>
+    </id>
+    <property name="DataAjuizamento" column="DATA_AJUIZAMENTO" type="System.DateTime" />
+    <property name="NroProcessoJudicial" column="NRO_PROCESSO_JUDICIAL" type="System.String" />
+    <property name="ValorCausa" column="VALOR_CAUSA" type="System.Double" />
+    <property name="DataExtincao" column="DATA_EXTINCAO" type="System.DateTime" not-null="false" />
+    <property name="DataCitacao" column="DATA_CITACAO" type="System.DateTime" not-null="false" />
+    <property name="Penhora" column="PENHORA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />    
+    <property name="TitularExecucao" column="TITULAR_EXECUCAO" type="System.String" />
+    <property name="DataEmbargo" column="DATA_EMBARGO" type="System.DateTime" not-null="false" />
+    <property name="DataAdjudicacao" column="DATA_ADJUDICACAO" type="System.DateTime" not-null="false" />
+    <property name="DataCadastro" column="DATA_CADASTRO" type="System.DateTime" not-null="false" />    
+    <property name="NroProcessoFederal" column="NRO_PROCESSO_FEDERAL" type="System.String" />
+    <property name="AssinadoPmb" column="ASSINADO_PMB" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="AssinadoTj" column="ASSINADO_TJ" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one name="Arquivo" column="ID_ARQUIVO" class="FEESC.Model.CDL.Siatu.ArquivoCDL, FEESC.Model.CDL"/>
+    <many-to-one name="Endereco" column="ID_ENDERECO" class="FEESC.Model.CDL.Siatu.ViEnderecoCDL, FEESC.Model.CDL"/>
+    <bag table="SIATUBLU.EXECUCAO_CDA" inverse="true" lazy="true" name="CDAs">
+      <key column="ID_EXECUCAO_FISCAL" />
+      <many-to-many class="FEESC.Model.CDL.Siatu.DaCdaCDL, FEESC.Model.CDL" column="ID_DA_CDA" />
+    </bag>
+    <many-to-one class="FEESC.Model.CDL.Siatu.ViPessoaTodasCDL" name="Pessoa" column="ID_PESSOA" fetch="select" />    
+  </class>
+</hibernate-mapping>

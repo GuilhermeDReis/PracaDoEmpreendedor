@@ -1,0 +1,9 @@
+<Configuracoes>
+	<!-- Configura os menus que ficarao indisponiveis em um determinado periodo -->
+	<Tipo Configuracao="HorarioFerias" Sistema="Consulta" visible="false">
+		<Acao dataSaida="19/12/2019 23:59:59" dataVolta="06/01/2020 00:00:01" pagina="Ferias.html"></Acao>		
+	</Tipo>
+	<Tipo Configuracao="HorarioFerias" Sistema="Praca" visible="false">
+		<Acao dataSaida="19/12/2019 23:59:59" dataVolta="06/01/2020 00:00:01" pagina="Ferias.html"></Acao>		
+	</Tipo>
+</Configuracoes>	

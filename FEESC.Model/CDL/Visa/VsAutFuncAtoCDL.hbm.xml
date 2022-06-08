@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsAutFuncAtoCDL" table="FEESC.VS_AUT_FUNC_ATO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_AUT_FUNC_ATO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Visa.VsAutorizacaoFuncionamentoCDL" name="AutorizacaoFuncionamento" column="ID_AUT_FUNC" />
+    <many-to-one class="FEESC.Model.CDL.Visa.AtoCDL" name="Ato" column="ID_ATO" />
+  </class>
+</hibernate-mapping>

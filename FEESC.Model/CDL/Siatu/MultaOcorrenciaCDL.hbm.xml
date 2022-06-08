@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="MultaOcorrenciaCDL" table="SIATUBLU.MULTA_OCORRENCIA" lazy="false">
+    <id name="Id" column="ID_MULTA_OCORRENCIA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_MULTA_OCORRENCIA</param>
+      </generator>
+    </id>
+    <many-to-one class="MultaCDL" name="Multa" column="ID_MULTA" />
+    <many-to-one class="UsuarioCDL" name="Usuario" column="ID_USUARIO" />
+    <property name="DataOcorrencia" column="DATA_OCORRENCIA" type="System.DateTime" />
+    <property name="Observacoes" column="OBSERVACOES" type="System.String" />
+    <many-to-one class="MultaMotivoCDL" name="MultaMotivo" column="ID_MULTA_MOTIVO" />
+    <many-to-one class="LancamentoSituacaoMotivoCDL" name="LancamentoSituacaoMotivo" column="ID_LANCAMENTO_SITUACAO_MOTIVO" />
+  </class>
+</hibernate-mapping>

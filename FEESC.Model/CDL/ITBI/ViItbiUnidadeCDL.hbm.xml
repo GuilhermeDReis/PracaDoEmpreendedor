@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViItbiUnidadeCDL" table="siatublu.vi_itbi_imovel_unidade" lazy="false" mutable="false">
+    <id name="Id" column="ID_IMOVEL_UNIDADE">
+      <generator class="assigned"/>
+    </id>
+    <property name="Unidade" column="UNIDADE_AVALIACAO" type="System.Int32" />
+    <property name="AreaTributaria" column="AREA_TRIBUTAVEL"  type="System.Double" />
+    <property name="AreaConstruida" column="AREA_CONSTRUIDA" type="System.Double" />
+    <property name="FracaoIdeal" column="FRACAO_IDEAL" type="System.Double" />
+    <property name="AnoConstrucao" column="ANO_CONSTRUCAO" type="System.String"  />
+    <property name="TipoDeUso" column="TIPO_USO" type="System.String" />
+    <property name="Tipologia" column="TIPOLOGIA" type="System.String" />
+    <property name="MaterialPredominante" column="MATERIAL_PREDOMINANTE" type="System.String" />
+  </class>
+</hibernate-mapping>

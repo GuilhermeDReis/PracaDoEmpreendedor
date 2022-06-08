@@ -1,0 +1,42 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmConsemaCDL" table="FEESC.FM_CONSEMA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_CONSEMA</param>
+      </generator>
+    </id>
+    <many-to-one class="FmGrupoConsemaCDL" name="GrupoConsema" column="ID_GRUPO_CONSEMA" />
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="CompetenciaMunicipal" column="COMPETENCIA_MUNICIPAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Visa.QuestionarioCDL, FEESC.Model.CDL" name="Questionario" column="ID_QUESTIONARIO" />
+    <many-to-one class="FEESC.Model.CDL.Faema.FmResolucaoConsemaCDL" name="ResolucaoConsema" column="ID_RESOLUCAO_CONSEMA"></many-to-one>
+
+    <bag name="CNAE" table="FM_CONSEMA_CNAE" inverse="true" lazy="true" fetch="select">
+      <key column="ID_CONSEMA" />
+      <many-to-many column="ID_CNAE" class="FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL"/>
+    </bag>
+
+    <bag name="DispLegal" table="FM_CONSEMA_DISP_LEGAL" inverse="true" lazy="true" fetch="select">
+      <key column="ID_CONSEMA" />
+      <many-to-many column="ID_DISP_LEGAL" class="FEESC.Model.CDL.Visa.DispositivoLegalCDL"/>
+    </bag>
+
+    <bag name="Documentos" table="FM_CONSEMA_DOCUMENTO" inverse="true" lazy="true" fetch="select">
+      <key column="ID_CONSEMA" />
+      <many-to-many column="ID_DOCUMENTO" class="FEESC.Model.CDL.Visa.DocumentoCDL"/>
+    </bag>
+
+    <bag name="Parecer" table="FM_PARECER_CONSEMA" inverse="true" lazy="true" fetch="select">
+      <key column="ID_CONSEMA"  />
+      <one-to-many class="FmConsemaParecerCDL" />
+    </bag>
+
+    <bag name="PotPoluidor" table="FM_POT_POLUIDOR_CONSEMA" inverse="true" lazy="true" fetch="select">
+      <key column="ID_CONSEMA" />
+      <one-to-many class="FmPotPoluidorConsemaCDL"/>
+    </bag>    
+
+  </class>
+</hibernate-mapping>

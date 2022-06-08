@@ -1,0 +1,27 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaConsultaLocalizacaoCDL" table="FEESC.CA_CONSULTA_LOCALIZACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_CONSULTA_LOCALIZACAO</param>
+      </generator>
+    </id>
+    <property name="Ic" column="IC" type="System.String" />    
+    <many-to-one  name="Lote" column="ID_LOTE" class="FEESC.Model.CDL.Siatu.ViLoteCDL" />
+    <property name="NumeroInformado" column="NUMERO" type="System.String" />
+
+    <property name="IdLogradouroInformado" column="ID_LOGRADOURO" type="System.Int32" />
+    <property name="IdBairroInformado" column="ID_BAIRRO" type="System.Int32" />
+
+    <property name="AreaExterna" column="AREA_EXTERNA" type="System.Double"></property>
+
+    <bag name="Zonas" table="CA_CONSULTA_ZONA" inverse="true" lazy="true">
+      <key column="ID_CONSULTA_LOCALIZACAO"/>
+      <many-to-many class="FEESC.Model.CDL.Cartografia.Consultas.CaZonaCDL" column="ID_ZONA"></many-to-many>      
+    </bag>
+
+    <bag name="ImoveisUnidade" table="CA_CONSULTA_IMOVEL_UNIDADE" inverse="true" lazy="true">
+      <key column="ID_CONSULTA_LOCALIZACAO"></key>
+      <one-to-many class="FEESC.Model.CDL.Cartografia.Consultas.CaConsultaImovelUnidadeCDL"></one-to-many>
+    </bag>    
+  </class>
+</hibernate-mapping>

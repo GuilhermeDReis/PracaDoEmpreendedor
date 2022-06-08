@@ -1,0 +1,55 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.PracaEmpreendedor" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="BcBoletimInformacaoCDL" table="FEESC.BC_BOLETIM_INFORMACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_BC_BOLETIM_INFORMACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaConsultaCDL" name="Consulta" column="ID_CONSULTA" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="Processo" column="ID_PROCESSO" fetch="select"/>
+    <property name="TipoServico" column="TIPO_SERVICO" type="PersistentBcBoletimTipoServico" />
+    <property name="NumeroProtocoloLegalizacao" column="NUMERO_PROTOCOLO_LEGALIZACAO" type="System.String" />
+    <property name="NumeroProtocoloViabilidade" column="NUMERO_PROTOCOLO_VIABILIDADE" type="System.String" />
+    <property name="RazaoSocial" column="RAZAO_SOCIAL" type="System.String" />
+    <property name="RazaoSocialAnterior" column="RAZAO_SOCIAL_ANTERIOR" type="System.String" />
+    <property name="NomeFantasia" column="NOME_FANTASIA" type="System.String" />
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="Cmc" column="CMC" type="System.String" />
+    <property name="DataAbertura" column="DATA_ABERTURA" type="System.DateTime" />
+    <property name="DataEncerramento" column="DATA_ENCERRAMENTO" type="System.DateTime" />
+    <property name="Tipo" column="TIPO" type="PersistentBcBoletimTipoEmpresa" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <property name="NumeroEmpregados" column="NUMERO_EMPREGADOS" type="System.Int32" not-null="false" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="NomeContador" column="NOME_CONTADOR" type="System.String" />
+    <property name="EmailContador" column="EMAIL_CONTADOR" type="System.String" />
+    <property name="TelefoneContador" column="TELEFONE_CONTADOR" type="System.String" />
+    <property name="IdLogradouro" column="ID_LOGRADOURO" type="System.Int32" not-null="false" />
+    <property name="IdBairro" column="ID_BAIRRO" type="System.Int32" not-null="false" />
+    <property name="Numero" column="NUMERO" type="System.String" />
+    <property name="Complemento" column="COMPLEMENTO" type="System.String" />
+    <property name="Cep" column="CEP" type="System.String" />
+    <property name="IdPessoaContador" column="ID_PESSOA_CONTADOR" type="System.Int32" not-null="false" />
+    <property name="CpfCnpjContador" column="CPF_CNPJ_CONTADOR" type="System.String" />
+    <property name="Status" column="STATUS" type="PersistentEnumBcBoletimStatus" />
+    <property name="DataCadastro" column="DATA_CADASTRO" type="System.DateTime" />
+    <property name="IdResponsavelAnalise" column="ID_RESPONSAVEL_ANALISE" not-null="false" type="System.Int32" />
+    <property name="AreaUtilizada" column="AREA_UTILIZADA" type="System.Double" />
+    <property name="IdPessoaCadastro" column="ID_PESSOA_CADASTRO" type="System.Int32" not-null="false" />
+    <property name="IdLogradouroCorrespondencia" column="ID_LOGRADOURO_CORRESPONDENCIA" type="System.Int32" not-null="false" />
+    <property name="IdBairroCorrespondencia" column="ID_BAIRRO_CORRESPONDENCIA" type="System.Int32" not-null="false" />
+    <property name="NumeroCorrespondencia" column="NUMERO_CORRESPONDENCIA" type="System.String" />
+    <property name="ComplementoCorrespondencia" column="COMPLEMENTO_CORRESPONDENCIA" type="System.String" />
+    <property name="CepCorrespondencia" column="CEP_CORRESPONDENCIA" type="System.String" />
+    <property name="IdEstadoCorrespondencia" column="ID_ESTADO_CORRESPONDENCIA" type="System.Int32" not-null="false" />
+    <property name="IdMunicipioCorrespondencia" column="ID_MUNICIPIO_CORRESPONDENCIA" type="System.Int32" not-null="false" />
+    <property name="LogradouroCorrespondencia" column="LOGRADOURO_CORRESPONDENCIA" type="System.String" />
+    <property name="BairroCorrespondencia" column="BAIRRO_CORRESPONDENCIA" type="System.String" />
+    <property name="TotalPessoasEnvolvidas" column="TOTAL_PESSOAS"/>
+    <property name="IdNaturezaJuridica" column="ID_NATUREZA_JURIDICA" type="System.Int32" not-null="false" />
+    <property name="EhMei" column="EH_MEI" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroTypeNullable, FEESC.Framework.DAL" not-null="false" />
+    <property name="EmiteNotaBlu" column="EMITE_NOTA_BLU" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroTypeNullable, FEESC.Framework.DAL" not-null="false" />
+    <property name="Deletado" column="DELETADO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroTypeNullable, FEESC.Framework.DAL" not-null="false" />
+  </class>
+</hibernate-mapping>

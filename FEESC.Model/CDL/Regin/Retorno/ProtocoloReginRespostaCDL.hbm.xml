@@ -1,0 +1,18 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Regin.Retorno" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProtocoloReginRespostaCDL" table="FEESC.protocolo_regin_resposta" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_protocolo_regin_resposta</param>
+      </generator>
+    </id>
+    <property name="IdProtocoloRegin" column="ID_PROTOCOLO_REGIN" />
+    <property name="FinalizarProcesso" column="FINALIZA_PROCESSO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="XML" column="XML" type="AnsiString" />
+    <property name="DataGeracao" column="DATA_GERACAO" type="DateTime" not-null="false" />
+    <!--<property name="DataEnvio" column="DATA_ENVIO" type="DateTime" not-null="false" />-->    
+    <property name="ProcessoInteresseInstituicao" column="PROCESSO_INTERESSE_INSTITUICAO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Situacao" column="SITUACAO" type="PersistentEnumSituacaoResposta" />
+    <property name="RetornoEnvio" column="RETORNO_ENVIO" not-null="false" />
+    <property name="TokenErro" column="TOKEN_ERRO" />
+  </class>
+</hibernate-mapping>

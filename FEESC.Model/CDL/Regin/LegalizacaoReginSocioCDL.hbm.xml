@@ -1,0 +1,33 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Regin" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LegalizacaoReginSocioCDL" table="FEESC.LEGALIZACAO_REGIN_SOCIO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_legalizacao_regin_SOCIO</param>
+      </generator>
+    </id>
+    <many-to-one class="LegalizacaoReginCDL" name="LegalizacaoReginCDL" column="ID_LEGALIZACAO" />
+
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="NomeMae" column="NOME_MAE" type="System.String" />
+    <property name="Tipo" column="TIPO" type="System.Int32" />
+    <property name="PercentualParticipacao" column="PERCENTUAL_PARTICIPACAO" type="System.Int32" />
+    <property name="SocioAdministrador" column="SOCIO_ADMINISTRADOR" type="System.String" />
+    <property name="ApenasAdministrador" column="APENAS_ADMINISTRADOR" type="System.String" />
+    <property name="Qualificacao" column="QUALIFICACAO" type="PersistentEnumQualificacao" />
+    <property name="DataNascimento" column="DATA_NASCIMENTO" type="System.DateTime" />
+    <property name="Rg" column="RG" type="System.String" />
+    <property name="OrgaoExpedidor" column="ORGAO_ESPEDIDOR" type="System.String" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="LogradouroTipo" column="LOGRADOURO_TIPO" type="System.String" />
+    <property name="Logradouro" column="LOGRADOURO" type="System.String" />
+    <property name="Numero" column="NUMERO" type="System.String" />
+    <property name="Complemento" column="COMPLEMENTO" type="System.String" />
+    <property name="Bairro" column="BAIRRO" type="System.String" />
+    <property name="Municipio" column="MUNICIPIO" type="System.String" />
+    <property name="Estado" column="ESTADO" type="System.String" />
+    <property name="Cep" column="CEP" type="System.String" />
+    
+  </class>
+</hibernate-mapping>

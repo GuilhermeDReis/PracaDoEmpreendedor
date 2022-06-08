@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PessoaCertidaoEmissaoCDL" table="SIATUBLU.PESSOA_CERTIDAO_EMISSAO" lazy="false">
+    <id name="Id" column="ID_PESSOA_CERTIDAO_EMISSAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_PESSOA_CERTIDAO_EMISSAO</param>
+      </generator>
+    </id>
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <property name="DataValidade" column="DATA_VALIDADE" type="System.DateTime" />
+    <many-to-one class="PessoaFinalidadeCertidaoCDL" name="PessoaFinalidadeCertidao" column="ID_PESSOA_FINALIDADE_CERTIDAO" />
+    <many-to-one class="PessoaCDL" name="Pessoa" column="ID_PESSOA" />
+    <many-to-one class="PessoaCertidaoTipoCDL" name="PessoaCertidaoTipo" column="ID_PESSOA_CERTIDAO_TIPO" />
+    <property name="IdImovel" column="ID_IMOVEL" type="System.Int32" />
+    <many-to-one class="UsuarioCDL" name="Usuario" column="ID_USUARIO" />
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="NomeContribuinte" column="NOME_CONTRIBUINTE" type="System.String" />
+    <property name="NumeroCertidao" column="NUMERO_CERTIDAO" type="System.Double" />
+  </class>
+</hibernate-mapping>

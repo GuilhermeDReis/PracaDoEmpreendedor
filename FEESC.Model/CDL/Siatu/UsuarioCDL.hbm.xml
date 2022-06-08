@@ -1,0 +1,20 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Siatu"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="UsuarioCDL" table="siatublu.USUARIO" lazy="false">
+    <id name="Id" column="ID_USUARIO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">siatublu.SQ_USUARIO</param>
+      </generator>
+    </id>
+    <many-to-one name="UsuarioNivel" class="UsuarioNivelCDL" column="ID_USUARIO_NIVEL" />
+    <property name="Login" column="LOGIN" type="System.String" />
+    <property name="Senha" column="SENHA" type="System.String" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="IdFuncionario" column="ID_FUNCIONARIO" type="System.Int32" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="IdItbiNivel" column="ID_ITBI_NIVEL" type="System.Int32" />
+    <property name="IdItbiPessoa" column="ID_ITBI_PESSOA" type="System.Int32" />
+    <property name="Fone" column="FONE" type="System.String" />
+  </class>
+</hibernate-mapping>

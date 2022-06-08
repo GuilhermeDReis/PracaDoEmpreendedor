@@ -1,0 +1,22 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfDemParLancContabCDL" table="SIATUBLU.IF_DEM_PAR_LANC_CONTAB" lazy="false">
+    <id name="Id" column="ID_IF_DEM_PAR_LANC_CONTAB" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_DEM_PAR_LANC_CONTAB</param>
+      </generator>
+    </id>
+    <property name="CnpjCtbl" column="CNPJ_CTBL" type="System.String" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.MunicipioCDL" name="MunicipioCtbl" column="ID_MUNICIPIO_CTBL" />
+    <property name="IdtoLanc" column="IDTO_LANC" type="System.String" />
+    <property name="DatLanc" column="DAT_LANC" type="System.DateTime" />
+    <property name="ValrPrdaLanc" column="VALR_PRDA_LANC" type="System.Int32" />
+    <many-to-one class="IfPgccCDL" name="IfPgcc" column="ID_IF_PGCC" />
+    <many-to-one class="IfTipoPartidaCDL" name="IfTipoPartida" column="ID_IF_TIPO_PARTIDA" />
+    <many-to-one class="IfEventoContabilCDL" name="IfEventoContabil" column="ID_IF_EVENTO_CONTABIL" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.MunicipioCDL" name="MunicipioVinc" column="ID_MUNICIPIO_VINC" />
+    <property name="HistPrda" column="HIST_PRDA" type="System.String" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.PessoaPjContribuinteCDL" name="PessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" />
+    <property name="DataHoraInclusao" column="DATA_HORA_INCLUSAO" type="System.DateTime" />
+    <property name="CodDepe" column="COD_DEPE" type="System.String" />
+  </class>
+</hibernate-mapping>

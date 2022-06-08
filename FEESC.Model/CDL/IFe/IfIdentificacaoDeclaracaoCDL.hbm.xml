@@ -1,0 +1,22 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfIdentificacaoDeclaracaoCDL" table="SIATUBLU.IF_IDENTIFICACAO_DECLARACAO" lazy="false">
+    <id name="Id" column="ID_IF_IDENTIFICACAO_DECLARACAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_IDENTIFICACAO_DECLARACAO</param>
+      </generator>
+    </id>
+    <property name="Cnpj" column="CNPJ" type="System.String" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="AnoMesInicCmpe" column="ANO_MES_INIC_CMPE" type="System.String" />
+    <property name="AnoMesFimCmpe" column="ANO_MES_FIM_CMPE" type="System.String" />
+    <property name="CnpjRespRclh" column="CNPJ_RESP_RCLH" type="System.String" />    
+    <!--<many-to-one class="FEESC.Model.CDL.Siatu.PessoaPjContribuinteCDL" name="PessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" />        
+    <many-to-one class="IfTipoConsolidacaoCDL" name="IfTipoConsolidacao" column="ID_TIPO_CONSOLIDACAO" />
+    <many-to-one class="IfTipoArredondamentoCDL" name="IfTipoArredondamento" column="ID_IF_TIPO_ARREDONDAMENTO" />    -->     
+    <property name="CodDepe" column="COD_DEPE" type="System.String" />
+    <property name="IdIfTipoConsolidacao"     column="ID_IF_TIPO_CONSOLIDACAO" type="System.Int32" />
+    <property name="IdIfTipoArredondamento"   column="ID_IF_TIPO_ARREDONDAMENTO" type="System.Int32" />
+    <property name="IdPessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" type="System.Int32" />
+    <property name="IdMunicipio" column="ID_MUNICIPIO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

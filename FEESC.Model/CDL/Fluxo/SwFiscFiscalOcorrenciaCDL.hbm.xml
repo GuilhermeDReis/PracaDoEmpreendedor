@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Fluxo"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscFiscalOcorrenciaCDL" 
+         table="FEESC.SW_FISC_FISCAL_OCORRENCIA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_FISC_FISCAL_OCORRENCIA</param>
+      </generator>
+    </id>
+    <many-to-one class="SwFiscOcorrenciaCDL" name="Ocorrencia" column="ID_OCORRENCIA" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.UsuarioCDL, FEESC.Model.CDL" name="Usuario" column="ID_USUARIO" />
+  </class>
+</hibernate-mapping>

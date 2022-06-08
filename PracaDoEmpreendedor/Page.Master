@@ -1,0 +1,266 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" Inherits="PracaDoEmpreendedor.Page" CodeBehind="Page.Master.cs" %>
+
+<%@ Register Assembly="FEESC.Componentes" Namespace="FEESC.Componentes" TagPrefix="cc2" %>
+
+<%@ Register Assembly="FEESC.Componentes" Namespace="FEESC.Componentes.Generico" TagPrefix="cc1" %>
+
+<%@ Register Assembly="DevExpress.Web.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web" TagPrefix="dx" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Praça do Empreendedor</title>
+    <link rel="icon" href="Imagens/icone.png" />
+    <link href="Imagens/fontawesome/css/all.css" rel="stylesheet">
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.0.0-alpha14/css/tempusdominus-bootstrap-4.min.css" />
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.0.0-alpha14/js/tempusdominus-bootstrap-4.min.js"></script>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+
+    <style type="text/css">
+        body {
+            margin: 0;
+            padding: 0;
+            bottom: 0;
+        }
+
+        #divfora {
+            margin: 0 auto;
+        }
+
+        #header {
+            background: #D6D5D3;
+            padding: 0px 13px 0px 10px;
+            height: 40px;
+            line-height: 40px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 9999;
+            border-bottom: 1px solid #d20a11;
+        }
+
+        .panelTitulo {
+            margin-top: 40px;
+            background-color: #747474;
+            line-height: 30px;
+        }
+
+        .labelTitulo {
+            padding-left: 13px;
+        }
+
+        .expandButton {
+            text-align: right;
+            float: right;
+        }
+
+        .panelMenu {
+            text-align: right;
+            float: right;
+            margin-right: 10px;
+        }
+
+        .pMenuExpandedExpandBar {
+            background-color: transparent;
+        }
+
+        .expandedPanel {
+            background-color: transparent;
+            width: 100%;
+            margin-left: -75%;
+        }
+
+        .pMenuPrincipalExpandedExpandBar {
+            background-color: #D6D5D3;
+        }
+
+        .pMenuPrincipalExpandedPanel {
+            background-color: #D6D5D3;
+        }
+
+        .separatorMenuControl {
+            background: #D6D5D3;
+        }
+
+        #panelMenuPrincipal_callbackPanelMenu_menuControl_DXI0_T {
+            line-height: 31px;
+        }
+
+        .dx-vam dx-wrap {
+            vertical-align: middle;
+        }
+
+        .dxgvTitlePanel_MetropolisBlue, .dxgvTable_MetropolisBlue caption {
+            background-color: #f0f0f0;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .dxgvHeader_MetropolisBlue td {
+            font-weight: 800;
+        }
+
+        #divpagemaster {
+            margin: 10px;
+            margin-top: 15px;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div id="divfora">
+            <div id="menu">
+                <div id="header">
+                    <div style="width: 228px; float: left; text-align: left">
+                        <dx:ASPxHyperLink Font-Underline="False" ID="ASPxHyperLink1" runat="server" Font-Bold="True" Font-Size="Medium" ForeColor="#4D4D4B" Text="PRAÇA DO EMPREENDEDOR" NavigateUrl="~/Default.aspx">
+                            <ClientSideEvents Click="function(s, e) {
+	    MostrarFLoadingPanel('Carregando página...');
+    }" />
+                        </dx:ASPxHyperLink>
+                    </div>
+                    <div style="float: left">
+                        <%--<dx:ASPxMenu ID="ASPxMenu1" runat="server" AppearAfter="100" Height="40px" SeparatorHeight="40px" ItemAutoWidth="false" ShowPopOutImages="True" SeparatorColor="#0072C6" SeparatorWidth="0px">
+                            <ClientSideEvents ItemClick="function(s, e) {
+                                        var url = e.item.GetNavigateUrl();
+                                        var urlVazia = url.indexOf('#', url.length - 1) !== -1;
+                                        if (url != '' && !urlVazia)
+                                            loadPanel.Show();
+    }" />
+                            <ItemStyle Width="150px" Wrap="True" BackColor="#0072C6" ForeColor="White">
+                                <HoverStyle BackColor="#00508A">
+                                </HoverStyle>
+                            </ItemStyle>
+                            <SubMenuItemStyle>
+                                <HoverStyle BackColor="#EEEEEE" ForeColor="Black">
+                                </HoverStyle>
+                            </SubMenuItemStyle>
+                            <SubMenuStyle BackColor="#FAFAFA" />
+                        </dx:ASPxMenu>--%>
+                        <dx:ASPxPanel ID="panelMenuPrincipal" CssClass="panelMenuPrincipal" runat="server" Collapsible="true" Theme="Default">
+                            <Styles>
+                                <ExpandedExpandBar CssClass="pMenuPrincipalExpandedExpandBar">
+                                </ExpandedExpandBar>
+                                <ExpandButton CssClass="pMenuPrincipalExpandButton">
+                                </ExpandButton>
+                                <ExpandedPanel CssClass="pMenuPrincipalExpandedPanel">
+                                </ExpandedPanel>
+                            </Styles>
+                            <SettingsAdaptivity CollapseAtWindowInnerWidth="775" />
+                            <SettingsCollapsing ExpandOnPageLoad="false" AnimationType="Fade" ExpandEffect="PopupToBottom">
+                                <ExpandButton GlyphType="Strips" />
+                            </SettingsCollapsing>
+                            <ClientSideEvents Expanded="function(s, e){callbackPanelMenu.PerformCallback('vertical');}"
+                                Collapsed="function(s, e){callbackPanelMenu.PerformCallback('horizontal');}" />
+                            <PanelCollection>
+                                <dx:PanelContent runat="server">
+                                    <dx:ASPxCallbackPanel ID="callbackPanelMenu" ClientInstanceName="callbackPanelMenu" runat="server" OnCallback="callbackPanelMenu_Callback">
+                                        <PanelCollection>
+                                            <dx:PanelContent>
+                                                <dx:ASPxMenu ID="menuControl" ClientInstanceName="menuControl" runat="server" AppearAfter="100" Height="40px" ItemAutoWidth="False" SeparatorHeight="40px" ShowPopOutImages="True" SeparatorColor="#D6D5D3" SeparatorWidth="0px" DisappearAfter="500">
+                                                    <ClientSideEvents ItemClick="function(s, e) {
+                                        var url = e.item.GetNavigateUrl();
+                                        var urlVazia = url.indexOf('#', url.length - 1) !== -1;
+                                        if (url != '' && !urlVazia)
+                                            loadPanel.Show();
+    }" />
+                                                    <ItemStyle Width="150px" Height="40px" Wrap="True" BackColor="#D6D5D3" ForeColor="#4D4D4B">
+                                                        <HoverStyle BackColor="#b1afab">
+                                                        </HoverStyle>
+                                                    </ItemStyle>
+                                                    <SubMenuItemStyle>
+                                                        <HoverStyle BackColor="#EEEEEE" ForeColor="Black">
+                                                        </HoverStyle>
+                                                    </SubMenuItemStyle>
+                                                    <SubMenuStyle BackColor="#FAFAFA" />
+                                                </dx:ASPxMenu>
+                                            </dx:PanelContent>
+                                        </PanelCollection>
+                                    </dx:ASPxCallbackPanel>
+                                </dx:PanelContent>
+                            </PanelCollection>
+                        </dx:ASPxPanel>
+                    </div>
+                    <dx:ASPxPanel ID="panelMenu" CssClass="panelMenu" runat="server" Collapsible="True" BackColor="Transparent" Theme="Default">
+                        <Styles>
+                            <ExpandedExpandBar CssClass="pMenuExpandedExpandBar">
+                            </ExpandedExpandBar>
+                            <ExpandButton CssClass="expandButton">
+                            </ExpandButton>
+                            <ExpandedPanel CssClass="expandedPanel">
+                            </ExpandedPanel>
+                        </Styles>
+                        <SettingsAdaptivity CollapseAtWindowInnerWidth="900" />
+                        <SettingsCollapsing ExpandOnPageLoad="false" AnimationType="Fade" ExpandEffect="PopupToBottom">
+                            <ExpandButton GlyphType="ArrowBottom" />
+                        </SettingsCollapsing>
+                        <ClientSideEvents Expanded="function(s, e){
+                                var div = document.getElementById('divDadosLogin');
+                                div.style.paddingRight = '200px'
+                            }"
+                            Collapsed="function(s, e){
+                                var div = document.getElementById('divDadosLogin');
+                                div.style.paddingRight = '0px';
+                            }" />
+                        <PanelCollection>
+                            <dx:PanelContent runat="server">
+                                <div id="divDadosLogin" style="background-color: #D6D5D3; text-align: right; margin-right: 10px; line-height: 32px;">
+                                    <table>
+                                        <tr>
+                                            <td>
+                                                <asp:LoginName ID="LoginName1" runat="server" Font-Names="'Segoe UI', Helvetica, 'Droid Sans', Tahoma, Geneva, sans-serif;" Font-Size="Small" ForeColor="#4D4D4B" />
+                                            </td>
+                                            <td>
+                                                <dx:ASPxLabel ID="labelBarra2" runat="server" Font-Names="'Segoe UI', Helvetica, 'Droid Sans', Tahoma, Geneva, sans-serif;" Font-Size="Small" ForeColor="#4D4D4B" Text="|">
+                                                </dx:ASPxLabel>
+                                            </td>
+                                            <td>
+                                                <asp:LoginStatus LoginText="Fazer Login" LogoutText="Sair" ID="LoginStatus1" runat="server" Font-Names="'Segoe UI', Helvetica, 'Droid Sans', Tahoma, Geneva, sans-serif;" Font-Size="Small" Font-Underline="False" ForeColor="#4D4D4B" OnLoggedOut="LoginStatus1_LoggedOut" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </dx:PanelContent>
+                        </PanelCollection>
+                    </dx:ASPxPanel>
+                </div>
+            </div>
+            <div style="height: 30px;">
+                <dx:ASPxPanel ID="ASPxPanel1" runat="server" Width="100%" Height="30px" CssClass="panelTitulo">
+                    <PanelCollection>
+                        <dx:PanelContent runat="server">
+                            <dx:ASPxLabel CssClass="labelTitulo" ID="lbTituloFuncao" Font-Bold="True" Font-Size="Medium" runat="server" Text="" ForeColor="White"></dx:ASPxLabel>
+                        </dx:PanelContent>
+                    </PanelCollection>
+                </dx:ASPxPanel>
+            </div>
+            <div id="divpagemaster">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </div>
+        <cc2:FPopupAvisoCallback ID="FPopupAvisoCallback1" runat="server"></cc2:FPopupAvisoCallback>
+        <cc1:FPopupMensagem ID="FPopupMensagemMaster" runat="server" />
+        <cc1:FPopupAvisoBarra ID="FPopupAvisoBarraMaster" runat="server" />
+        <cc1:FLoadingPanel ID="FLoadingPanel1" runat="server" />
+    </form>
+
+    <script src="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+
+
+</body>
+
+</html>

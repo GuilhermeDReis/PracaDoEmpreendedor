@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnConfProcessoComplementarCDL" table="FEESC.GN_CONF_PROCESSO_COMPLEMENTAR" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_CONF_PROC_COMPLEMENTAR</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL" name="TipoProcessoComplementar" column="ID_TIPO_PROCESSO_COMPLEMENTAR" />
+    <property name="Url" column="URL" type="System.String" />
+  </class>
+</hibernate-mapping>

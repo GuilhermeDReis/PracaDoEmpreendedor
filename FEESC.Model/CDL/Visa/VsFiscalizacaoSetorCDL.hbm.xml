@@ -1,0 +1,25 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsFiscalizacaoSetorCDL" table="FEESC.VS_FISCALIZACAO_SETOR" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_FISCALIZACAO_SETOR</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL" name="Setor" column="ID_SETOR" />
+    <many-to-one class="VsFiscalizacaoCDL" name="Fiscalizacao" column="ID_FISCALIZACAO" />
+    <property name="DataInclusão" column="DATA_INCLUSAO" type="System.DateTime" />
+    <property name="DataConclusao" column="DATA_CONCLUSAO" type="System.DateTime" not-null="false" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL" name="UsuarioInclusao" column="ID_USUARIO_INCLUSAO" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <property name="Origem" column="ORIGEM" type="PersistentOrigem" />
+    <property name="Status" column="STATUS" type="PersistentStatus" />
+    <property name="AnaliseAtual" column="ANALISE_ATUAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" not-null="false" />
+    <many-to-one class="VsFiscalizacaoSetorCDL" name="AnaliseAnterior" column="ID_ANALISE_ANTERIOR" />
+    <property name="DataParecer" column="DATA_PARECER" type="System.DateTime" not-null="false" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL" name="UsuarioDeferimento" column="ID_USUARIO_DEFERIMENTO" />
+    <property name="DataDeferimento" column="DATA_DEFERIMENTO" type="System.DateTime" not-null="false" />
+    <property name="Deferido" column="DEFERIDO" type="PersistentDeferido" />
+    <property name="Parecer" column="PARECER" type="System.String" />
+    <many-to-one class="FEESC.Model.CDL.Visa.FiscalCDL" name="FiscalParecer" column="ID_FISCAL_PARECER" />
+  </class>
+</hibernate-mapping>

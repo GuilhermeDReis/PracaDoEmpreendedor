@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="AutoIntimacaoProrrogacaoCDL" table="VS_AUTO_INTIMACAO_PRORROGACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VSAIPR</param>
+      </generator>
+    </id>
+    <property name="IdProcesso" column="ID_PROCESSO" type="System.Int32" />
+    <many-to-one class="AutoIntimacaoCDL" name="AutoIntimacao" column="ID_AUTO_INTIMACAO" />
+    <property name="DataProrrogacao" column="DATA_PRORROGACAO" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

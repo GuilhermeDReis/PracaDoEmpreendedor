@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="TributoCDL" table="SIATUBLU.TRIBUTO" lazy="false">
+    <id name="Id" column="ID_TRIBUTO" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <property name="Tributo" column="TRIBUTO" type="System.Int32" />
+    <property name="Sigla" column="SIGLA" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="PodeInscreverDaChar" column="PODE_INSCREVER_DA" />
+    <property name="EhDividaAtivaChar" column="EH_DIVIDA_ATIVA" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.TributoCDL" name="TributoDa" column="ID_TRIBUTO_DA" />
+    <property name="MaisLancAbertoChar" column="MAIS_LANC_ABERTO" />
+  </class>
+</hibernate-mapping>

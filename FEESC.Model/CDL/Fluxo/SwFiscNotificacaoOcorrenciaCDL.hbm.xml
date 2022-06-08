@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Fluxo" 
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscNotificacaoOcorrenciaCDL" table="FEESC.SW_FISC_NOTIFICACAO_OCORRENCIA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_FISC_NOTIF_OCORRENCIA</param>
+      </generator>
+    </id>
+    <many-to-one class="SwFiscNotificacaoCDL" name="Notificacao" column="ID_NOTIFICACAO" />    
+    <property name="TipoProrrogacao" column="TIPO_PRORROGACAO" type="System.Int32" />
+    <property name="DiasProrrogacao" column="DIAS_PRORROGACAO" type="System.Int32" />
+    <property name="Descicao" column="DESCICAO" type="System.String" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL, FEESC.Model.CDL" name="Processo" column="ID_PROCESSO" />    
+    <property name="DataCriacao" column="DATA_CRIACAO" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

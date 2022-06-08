@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsAutoImposicaoPenalidadeCDL" table="FEESC.VS_AUTO_IMPOSICAO_PENALIDADE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_VS_AUTO_IMP_PENALIDADE</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Siatu.PessoaCDL" name="Pessoa" column="ID_PESSOA" />
+    <property name="Data" column="DATA" type="System.DateTime" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="ProcessoAdministrativo" column="ID_PROCESSO_ADMINISTRATIVO" />
+    <property name="NumeroAutoInfracao" column="NUMERO_AUTO_INFRACAO" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <many-to-one class="PenalidadeTipoCDL" name="PenalidadeTipo" column="ID_PENALIDADE_TIPO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.MultaCDL" name="Multa" column="ID_MULTA" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Visa.FiscalCDL" name="FiscalCiencia" column="ID_FISCAL_CIENCIA" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.FiscalizDispositivoLegalCDL" name="DispositivoLegal" column="ID_DISPOSITIVO_LEGAL" />
+  </class>
+</hibernate-mapping>

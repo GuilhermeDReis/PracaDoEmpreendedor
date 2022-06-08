@@ -1,0 +1,10 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="ViCadastroCadinProdamCDL" table="siatublu.VI_CADASTROCADIN_PRODAM" 
+         lazy="false" mutable="false">
+    <id name="Id" column="ID" >
+      <generator class="assigned"/>
+    </id>
+    <property column="TIPODOCUMENTO" name="TipoDocumento" />
+    <property column="NUMERODOCUMENTO" name="NumeroDocumento" />
+  </class>
+</hibernate-mapping>

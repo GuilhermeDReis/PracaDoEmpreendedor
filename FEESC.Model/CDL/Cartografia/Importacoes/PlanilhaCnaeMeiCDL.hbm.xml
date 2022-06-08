@@ -1,0 +1,29 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Importacoes" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PlanilhaCnaeMeiCDL" table="FEESC.Planilha_Cnae_Mei" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_Planilha_Cnae_Mei</param>
+      </generator>
+    </id>
+  
+ <!--<property name="Id" column="Id" type="System.Int32" />-->
+ <property name="Numero" column="Numero" type="System.String" />
+ <property name="NOME_DA_OCUPACAO_MEI" column="NOME_DA_OCUPAÇÃO_MEI" type="System.String" />
+ <property name="Cod_CNAE" column="Cod_CNAE" type="System.String" />
+ <property name="ISS" column="ISS" type="System.String" />
+ <property name="ICMS" column="ICMS" type="System.String" />
+ <property name="NOTAS_EXPLICATIVAS_CNAE" column="NOTAS_EXPLICATIVAS_CNAE" type="System.String" />
+ <property name="VISA" column="VISA" type="System.String" />
+ <property name="EA" column="EA" type="System.String" />
+ <property name="SD" column="SD" type="System.String" />
+ <property name="Risco" column="Risco" type="System.String" />
+ <property name="Obs_Licenciamento_Sanitario" column="Obs_Licenciamento_Sanitario" type="System.String" />
+ <property name="BR_A" column="BR_A" type="System.String" />
+ <property name="Restricoes" column="Restricoes" type="System.String" />
+ <property name="Versao" column="Versao" type="System.String" />
+ <property name="Data_importacao" column="Data_importacao" type="System.DateTime" />
+ <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.Estabelecer.CaCnaeMeiCDL" name="CnaeMei" column="ID_CNAE_MEI" />
+
+
+  </class>
+</hibernate-mapping>

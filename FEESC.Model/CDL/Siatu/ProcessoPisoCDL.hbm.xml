@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProcessoPisoCDL" table="SIATUBLU.PROCESSO_PISO" lazy="false">
+    <id name="Id" column="ID_PROCESSO_PISO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_PROCESSO_PISO</param>
+      </generator>
+    </id>
+    <many-to-one class="ImovelTipologiaCDL" name="ImovelTipologia" column="ID_IMOVEL_TIPOLOGIA" />
+    <many-to-one class="ImovelTipoUsoCDL" name="ImovelTipoUso" column="ID_IMOVEL_TIPO_USO" />
+    <property name="PisoSuperior" column="PISO_SUPERIOR" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="ProcessoCDL" name="Processo" column="ID_PROCESSO" />
+    <property name="NumeroPiso" column="NUMERO_PISO" type="System.Int32" />
+    <property name="AreaAprovada" column="AREA_APROVADA" />
+    <property name="AreaComum" column="AREA_COMUM" />
+  </class>
+</hibernate-mapping>

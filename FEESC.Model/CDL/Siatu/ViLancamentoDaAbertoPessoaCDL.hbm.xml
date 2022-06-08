@@ -1,0 +1,30 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViLancamentoDaAbertoPessoaCDL" table="siatublu.VI_LANCAMENTO_DA_ABERTO_PESSOA" lazy="false" mutable="false">
+    <id name="Id" column="ID_LANCAMENTO">
+      <generator class="assigned"/>
+    </id>
+    <property column="ID_TRIBUTO" name="IdTributo" />
+    <property column="TRIBUTO" name="Tributo" />
+    <property column="EXERCICIO" name="Exercicio" />
+    <property column="DATA_EMISSAO" name="DataEmissao" />
+    <property column="DATA_ACEITE" name="DataAceite" />
+    <property column="PRINCIPAL" name="ValorPrincipal" />
+    <property column="PRINCIPAL_ATUALIZADO" name="ValorPrincipalAtualizado" />
+    <property column="CORRECAO" name="Correcao" />
+    <property column="JUROS_FISCAIS" name="JurosFiscais" />
+    <property column="JUROS" name="Juros" />
+    <property column="MULTA" name="Multa" />
+    <property column="MULTA_INFRACAO" name="MultaInfracao" />
+    <property column="SUBTOTAL" name="Subtotal" />
+    <property column="DESCONTO" name="Desconto" />
+    <property column="TOTAL" name="Total" />
+    <property column="VALOR_PAGO" name="ValorPago" />
+    <property column="ALIQUOTA" name="Aliquota" />
+    <property column="ID_IMOVEL" name="IdImovel" />
+    <property column="ID_PESSOA" name="IdPessoa" />
+    <property column="PESSOA_TIPO" name="PessoaTipo" />
+    <property column="ID_LANCAMENTO_SITUACAO_MOTIVO" name="IdLancamentoSituacaoMotivo" />
+    <property column="MOTIVO" name="Motivo" />
+    <property column="NUMERO_CADASTRO" name="Numero_Cadastro" />
+  </class>
+</hibernate-mapping>

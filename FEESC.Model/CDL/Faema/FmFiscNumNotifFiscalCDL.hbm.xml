@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmFiscNumNotifFiscalCDL" table="FM_FISC_NUM_NOTIF_FISCAL" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_FISC_NUM_NOTIF_FISCAL</param>
+      </generator>
+    </id>
+    <property name="IdUsuarioFiscal" column="ID_USUARIO_FISCAL" type="System.Int32" />
+    <property name="MenorNumero" column="MENOR_NUM" />
+    <property name="MaiorNumero" column="MAIOR_NUM" type="System.Int32" />
+    <property name="UltimoNumero" column="ULTIMO_NUMERO" type="System.Int32" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

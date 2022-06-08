@@ -1,0 +1,10 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfIssDocXmlCDL" table="SIATUBLU.IF_ISS_DOC" lazy="false" mutable="false">
+    <id name="Id" column="ID_IF_ISS_DOC">
+      <generator class="assigned"/>              
+    </id> 
+    <property name="ValorPago" column="VALOR_PAGO" type="System.Double" />
+    <property name="DataPagamento" column="DATA_PAGAMENTO" type="System.DateTime" />
+    <property name="NumeroControle" column="NUMERO_CONTROLE" type="System.String" />
+  </class>
+</hibernate-mapping>

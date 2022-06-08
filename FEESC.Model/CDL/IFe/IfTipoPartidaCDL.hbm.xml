@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfTipoPartidaCDL" table="SIATUBLU.IF_TIPO_PARTIDA" lazy="false">
+    <id name="Id" column="ID_IF_TIPO_PARTIDA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_TIPO_PARTIDA</param>
+      </generator>
+    </id>
+    <property name="Codigo" column="CODIGO" type="System.Int32" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+  </class>
+</hibernate-mapping>

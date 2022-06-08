@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaItemAtividadeCDL" table="FEESC.CA_ITEM_ATIVIDADE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_ITEM_ATIVIDADE</param>
+      </generator>
+    </id>
+    <many-to-one class="CaAtividadeSeplanCDL" name="Atividade" column="ID_ATIVIDADE" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+  </class>
+</hibernate-mapping>

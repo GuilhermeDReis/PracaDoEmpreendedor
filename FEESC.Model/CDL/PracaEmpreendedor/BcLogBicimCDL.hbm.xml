@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.PracaEmpreendedor" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="BcLogBicimCDL" table="FEESC.BC_LOG_BICIM" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_BC_LOG_BICIM</param>
+      </generator>
+    </id>
+    <property name="IdBcBoletimInformacao" column="ID_BC_BOLETIM_INFORMACAO" type="System.Int32" />
+    <property name="DataAlteracao" column="DATA_ALTERACAO" type="System.DateTime" />
+    <property name="IdUsuarioAlteracao" column="ID_USUARIO_ALTERACAO" type="System.Int32" />
+    <property name="IdAplicacao" column="ID_APLICACAO" type="System.Int32" />
+    <property name="Cnpj" column="CNPJ" type="System.String" />
+  </class>
+</hibernate-mapping>

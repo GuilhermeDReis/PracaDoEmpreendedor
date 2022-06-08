@@ -1,0 +1,18 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CarneCDL" table="SIATUBLU.CARNE" lazy="false">
+    <id name="Id" column="ID_CARNE">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_CARNE</param>
+      </generator>
+    </id>
+    <property name="Exportado" column="EXPORTADO"/>
+    <property name="DataGeracao" column="DATA_GERACAO" type="System.DateTime" />
+    <property name="EhSiatu" column="EH_SIATU" />
+    <property name="TipoParcelamento" column="ID_TIPO_PARCELAMENTO" type="System.Int32" />
+    <property name="DaParcSituacao" column="ID_DA_PARC_SITUACAO" type="System.Int32" />
+    <bag name="Parcela" inverse="true" lazy="true" >
+      <key column="ID_CARNE" />
+      <one-to-many class="ParcelaCDL"/>
+    </bag>    
+  </class>
+</hibernate-mapping>

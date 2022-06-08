@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaQuestionarioRespostaCDL" table="FEESC.CA_QUESTIONARIO_RESPOSTA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_QUESTIONARIO_RESPOSTA</param>
+      </generator>
+    </id>
+    <many-to-one class="CaQuestionarioCDL" name="Questionario" column="ID_QUESTIONARIO" />
+    <many-to-one class="CaRespostaCDL" name="Resposta" column="ID_RESPOSTA" />
+    <many-to-one class="CaAtividadeSeplanCDL" name="AtividadeSeplan" column="ID_ATIVIDADE_SEPLAN" />
+    <property name="AtoVisa" column="ID_ATO_VISA" not-null="false" />
+    <many-to-one class="FEESC.Model.CDL.Sim.SnAtoCDL" name="AtoSim" column="ID_ATO_SIM" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Integracao.GnSecretariaCDL" name="Secretaria" column="ID_SECRETARIA" />
+    <many-to-one class="CaTipoConsultaImobCDL" name="TipoConsulta" column="ID_TIPO_CONSULTA" />
+  </class>
+</hibernate-mapping>

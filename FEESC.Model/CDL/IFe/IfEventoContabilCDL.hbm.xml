@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfEventoContabilCDL" table="SIATUBLU.IF_EVENTO_CONTABIL" lazy="false">
+    <id name="Id" column="ID_IF_EVENTO_CONTABIL" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_EVENTO_CONTABIL</param>
+      </generator>
+    </id>
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <many-to-one name="IfEventoContabilTipo" class="FEESC.Model.CDL.IFe.IfEventoContabilTipoCDL" column="ID_IF_EVENTO_CONTABIL_TIPO" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnLicencaProjetoCDL" table="FEESC.GN_LICENCA_PROJETO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_LICENCA_PROJETO</param>
+      </generator>
+    </id>
+    <many-to-one class="GnProcessoCDL" name="ProcessoProjeto" column="ID_PROCESSO_PROJETO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="TipoProcesso" column="ID_TIPO_PROCESSO" />
+    <many-to-one class="GnProcessoCDL" name="ProcessoLicencaFaema" column="ID_PROCESSO_LICENCA_FAEMA" />
+    <many-to-one class="GnDocProcessoCDL" name="DocProcesso" column="ID_DOC_PROCESSO" />
+    <property name="Aprovado" column="APROVADO" type="System.String" />
+  </class>
+</hibernate-mapping>

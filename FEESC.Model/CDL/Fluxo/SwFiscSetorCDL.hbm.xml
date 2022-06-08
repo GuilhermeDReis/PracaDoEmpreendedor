@@ -1,0 +1,22 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Fluxo" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscSetorCDL" table="FEESC.SW_FISC_SETOR" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_FISC_SETOR</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Obs" column="OBS" type="System.String" />
+    <property name="Aplicacao" column="ID_APLICACAO" />   
+    <!--<property name="CodigoERP" column="CODIGO_DPTO_ERP" />-->
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="Responsavel" column="ID_RESPONSAVEL" fetch="select" />
+    <property name="DataCriacao" column="DATA_CRIACAO" type="System.DateTime" />
+    
+    <bag name="Fiscais" table="SW_FISC_FISCAL_SETOR" inverse="true" lazy="false">
+      <key column="ID_SETOR" />
+      <many-to-many column="ID_FISCAL" class="FEESC.Model.CDL.Visa.FiscalCDL, FEESC.Model.CDL" />
+    </bag>
+    <property name="IdSecretaria" column="ID_SECRETARIA" not-null="false" />
+    <many-to-one class="FEESC.Model.CDL.Erp.ErpDepartamentoCDL, FEESC.Model.CDL" name="Departamento" column="CODIGO_DPTO_ERP" fetch="select" />
+  </class>  
+</hibernate-mapping>

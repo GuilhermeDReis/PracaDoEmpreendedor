@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="GrupoAtoCDL" table="VS_GRUPO_ATO" lazy="false">
+		<id name="Id" column="ID" type="System.Int32">
+			<generator class="native">
+				<param name="sequence">SQ_VSGRAT</param>
+			</generator>
+		</id>
+		<property name="Descricao" column="DESCRICAO" type="System.String" />
+		<property name="Codigo" column="CODIGO" type="System.Int32" />
+		<bag name="Documentos" table="VS_DOCUMENTO_GRUPO_ATO">
+			<key column="ID_GRUPO_ATO" />
+			<many-to-many column="ID_DOCUMENTO" class="DocumentoCDL"/>
+		</bag>
+	</class>
+</hibernate-mapping>

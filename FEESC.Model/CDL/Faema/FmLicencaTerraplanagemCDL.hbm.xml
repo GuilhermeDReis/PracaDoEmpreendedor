@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmLicencaTerraplanagemCDL" table="FEESC.FM_LICENCA_TERRAPLANAGEM" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_LICENCA_TERRAPLANAGEM</param>
+      </generator>
+    </id>
+    <many-to-one class="GnLicencaImovelCDL" name="GnLicencaImovel" column="ID_GN_LICENCA_IMOVEL" />
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="Validade" column="VALIDADE" type="System.String" />
+    <property name="Cabecalho" column="CABECALHO" type="System.String" />
+    <property name="CondicoesGerais" column="CONDICOES_GERAIS" type="System.String" />
+    <property name="CondicoesEspecificas" column="CONDICOES_ESPECIFICAS" type="System.String" />
+  </class>
+</hibernate-mapping>

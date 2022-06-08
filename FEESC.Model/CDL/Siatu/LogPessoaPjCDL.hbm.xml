@@ -1,0 +1,24 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LogPessoaPjCDL" table="SIATUBLU.LOG_PESSOA_PJ" lazy="false">
+    <id name="Id" column="ID_PESSOA_PJ" type="System.Int32">
+      <generator class="assigned" />
+    </id>
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="NomeFantasia" column="NOME_FANTASIA" type="System.String" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+    <property name="Fax" column="FAX" type="System.String" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="NomeResponsavel" column="NOME_RESPONSAVEL" type="System.String" />
+    <property name="CpfCnpjResponsavel" column="CPF_CNPJ_RESPONSAVEL" type="System.String" />
+    <property name="EmailResponsavel" column="EMAIL_RESPONSAVEL" type="System.String" />
+    <property name="TelefoneResponsavel" column="TELEFONE_RESPONSAVEL" type="System.String" />
+    <property name="FaxResponsavel" column="FAX_RESPONSAVEL" type="System.String" />
+    <property name="NomeProfLiberal" column="NOME_PROF_LIBERAL" type="System.String" />
+    <property name="MatriculaProfLiberal" column="MATRICULA_PROF_LIBERAL" type="System.String" />
+    <property name="Tipo" column="TIPO" type="System.Int32" />
+    <property name="NumeroCadastro" column="NUMERO_CADASTRO" type="System.Int32" />
+    <property name="NcOld" column="NC_OLD" type="System.Int32" />
+    <property name="Cmc" column="ID_CMC" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

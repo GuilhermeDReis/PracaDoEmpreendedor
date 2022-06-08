@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LancamentoSituacaoCDL" 
+         table="SIATUBLU.LANCAMENTO_SITUACAO" 
+         lazy="false" 
+         mutable="false">
+    <id name="Id" column="ID_LANCAMENTO_SITUACAO" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <property name="Codigo" column="CODIGO" type="System.Double" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+  </class>
+</hibernate-mapping>

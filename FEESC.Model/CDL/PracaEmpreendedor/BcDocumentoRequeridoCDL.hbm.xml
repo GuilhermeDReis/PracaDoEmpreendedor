@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.PracaEmpreendedor" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="BcDocumentoRequeridoCDL" table="FEESC.BC_DOCUMENTO_REQUERIDO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_BC_DOCUMENTO_REQUERIDO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Visa.DocumentoCDL" name="Documento" column="ID_DOCUMENTO" />
+    <property name="Tipo" column="TIPO" type="System.Int32" />
+    <property name="Baixa" column="BAIXA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+     <property name="EnumFlag" column="ENUMFLAG" type="System.Int32" />
+  </class>
+</hibernate-mapping>

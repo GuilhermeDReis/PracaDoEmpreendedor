@@ -1,0 +1,86 @@
+﻿using FEESC.Framework;
+using FEESC.Model.BLL.Siatu;
+using FEESC.Model.CDL.Siatu;
+using System;
+using System.Collections.Generic;
+
+namespace FEESC.Report.Siatu.Boleto
+{
+    public partial class GuiaRecolhimento : DevExpress.XtraReports.UI.XtraReport
+    {
+        const string TITULO_DEFAULT = "GUIA DE RECOLHIMENTO - CARNÊ";
+
+        public IList<ParcelaDocArrecadacaoCDL> Parcelas { get; set; }
+        public int IdTributo { get; set; }
+        public string Titulo { get; set; }
+        public string Boleto_Parcelas { get; set; }
+        public string Boleto_CadastrosParcelamento { get; set; }
+        public DocArrecadacaoCDL Boleto_DocArrecadacao { get; set; }
+        public byte[] Boleto_Imagem { get; set; }
+        public LancamentoCDL Boleto_Lancamento { get; set; }
+        public ViLancamentoCarneCDL Carne { get; set; }
+
+        public GuiaRecolhimento()
+        {
+            InitializeComponent();
+        }
+
+        public void GerarRelatorio()
+        {
+            xrTitulo.Text = TITULO_DEFAULT;
+            if (Titulo != null)
+                xrTitulo.Text = Titulo;
+            bsLancamentoCarne.DataSource = Carne;
+        }
+
+        private void srParcelas_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        {
+            GuiaRecolhimentoParcelas report = new GuiaRecolhimentoParcelas();
+            report.Parcelas = Parcelas;
+            report.IdTributo = IdTributo;
+            srParcelas.ReportSource = report;
+        }
+
+        private void srBoleto_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        {
+            var paransBanco =
+               Singleton<ParansBancoFichaCompBLL>.Instance.GetBancoTributoExercicio(
+                               Singleton<TributoBLL>.Instance.SelectByKey(IdTributo),
+                               DateTime.Now.Year);
+            FEESC.Report.Siatu.Boleto.IBoletoFEESC boleto;
+            if (paransBanco.Banco.Codigo == "237")//Bradesco
+            {
+                boleto = new FEESC.Report.Siatu.Boleto.Boleto2016();
+            }
+            else
+            {
+                boleto = new FEESC.Report.Siatu.Boleto.Boleto();
+            }
+            boleto.CadastrosParcelamento = Boleto_CadastrosParcelamento;
+            boleto.InformacoesParcelamento = null;
+            boleto.InserirImagem(Boleto_Imagem);
+            boleto.Parcelas = Boleto_Parcelas;
+
+            boleto.GerarBoleto(paransBanco, Boleto_Lancamento, Boleto_DocArrecadacao, false, null);
+            srBoleto.ReportSource = boleto.GetXtraReport();
+        }
+
+        private void srContribuinte_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        {
+            GuiaRecolhimentoParcelasContribuinte report = new GuiaRecolhimentoParcelasContribuinte();
+            report.Carne = Carne;
+            report.IdTributo = IdTributo;
+
+            srContribuinte.ReportSource = report;
+        }
+
+        private void srCadastro_BeforePrint(object sender, System.Drawing.Printing.PrintEventArgs e)
+        {
+            GuiaRecolhimentoParcelasCadastro report = new GuiaRecolhimentoParcelasCadastro();
+            report.Parcelas = Parcelas;
+            report.Carne = Carne;
+
+            srCadastro.ReportSource = report;
+        }
+    }
+}

@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsSolicitacaoDocSetorCDL" table="FEESC.VS_SOLICITACAO_DOC_SETOR" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_VS_SOLICITACAO_DOC_SETOR</param>
+      </generator>
+    </id>
+    <many-to-one class="VsDocProcessoCDL" name="DocProcesso" column="ID_DOC_PROCESSO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL" name="Setor" column="ID_SETOR" />
+    <property name="Situacao" column="SITUACAO" type="System.Double" />
+    <property name="Parecer" column="PARECER" />
+  </class>
+</hibernate-mapping>

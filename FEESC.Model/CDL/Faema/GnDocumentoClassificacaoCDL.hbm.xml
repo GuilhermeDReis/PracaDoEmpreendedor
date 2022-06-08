@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnDocumentoClassificacaoCDL" table="FEESC.GN_DOCUMENTO_CLASSIFICACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_DOCUMENTO_CLASSIFICACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Visa.DocumentoCDL, FEESC.Model.CDL" name="Documento" column="ID_DOCUMENTO" />
+    <many-to-one class="GnClassificacaoCDL" name="Classificacao" column="ID_CLASSIFICACAO" />
+  </class>
+</hibernate-mapping>

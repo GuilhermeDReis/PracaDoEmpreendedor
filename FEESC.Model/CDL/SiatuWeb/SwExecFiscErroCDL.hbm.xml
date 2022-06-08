@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.SiatuWeb" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwExecFiscErroCDL" table="FEESC.SW_EXEC_FISC_ERRO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SW_EX_ER</param>
+      </generator>
+    </id>
+    <many-to-one name="Lote" column="ID_LOTE" class="FEESC.Model.CDL.Siatu.DaCdaArquivoLoteCDL, FEESC.Model.CDL"/>
+    <property name="Codigo" column="CODIGO" type="System.Int32" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="ArquivoXml" column="ARQUIVO_XML" />
+  </class>
+</hibernate-mapping>

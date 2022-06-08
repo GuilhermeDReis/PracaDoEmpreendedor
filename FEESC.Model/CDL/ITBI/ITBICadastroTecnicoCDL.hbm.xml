@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ITBICadastroTecnicoCDL" table="siatublu.ITBI_CADASTRO_TECNICO" lazy="false" mutable="false">
+    <id name="Id" column="ID_ITBI_CADATRO_TECNICO">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_ITBI_CADASTRO_TECNICO</param>
+      </generator>
+    </id>    
+    <property name="IdItbi" column="ID_ITBI" />
+    <property name="DataHoraAtualizSiatu" column="data_hora_atualiz_siatu"/>
+    <property name="IdUsuarioAtualizacao" column="id_usuario_atualizacao" />
+    <property name="NovoNroMtrImovel" column="NOVO_NRO_MTR_IMOVEL" />    
+  </class>
+</hibernate-mapping>

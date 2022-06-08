@@ -1,0 +1,46 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViImovelUnidadeCDL" table="siatublu.VI_IMOVEL_UNIDADE" lazy="false" mutable="false">
+    <id name="Id" column="ID_IMOVEL_UNIDADE">
+      <generator class="assigned"/>
+    </id>
+    <property column="ATIVO"  name="Ativo" />
+    <property column="TIPOLOGIA"  name="Tipologia" />
+    <property column="TIPO_USO"  name="TipoUso" />
+    <property column="AREA_CONSTRUIDA"  name="AreaConstruida" />
+    <property column="ESTRUTURA"  name="Estrutura" />
+    <property column="MATERIAL_PREDOMINANTE"  name="MaterialPredominante" />
+    <property column="REVESTIMENTO_EXTERNO"  name="RevestimentoExterno"/>
+    <property column="PINTURA_EXTERNA"  name="PinturaExterna" />
+    <property column="COBERTURA"  name="Cobertura" />
+    <property column="ESQUADRIAS"  name="Esquadrias"/>
+    <property column="UNIDADE_AVALIACAO"  name="UnidadeAvaliacao" />
+    <property column="COMPLEMENTO_CONTRIBUINTE"  name="ComplementoContribuinte" />
+    <property column="ANO_CADASTRO"  name="AnoCadastro" />
+    <property column="ANO_ULTIMA_REFORMA"  name="AnoUltimaReforma" />
+    <property column="AREA_REAL_CARTOGRAFIA"  name="AreaRealCartografia" />
+    <property column="AREA_TRIBUTAVEL_CARTOGRAFIA"  name="AreaTributavelCartografia" />   
+    <property column="FRACAO_IDEAL_CARTOGRAFIA"  name="FracaoIdealCartografia" />
+    <property column="PADRAO_ACABAMENTO"  name="PadraoAcabamento" />
+    <property column="OCUPACAO"  name="Ocupacao"/>
+    <property column="PAV_NUMERO_TOTAL"  name="PavNumeroTotal"/>
+    <property column="PAV_NUMERO_UNIDADE"  name="PavNumeroUnidade"/>
+    <property column="PAV_LOCALIZACAO_UNID"  name="PavNumeroLocalizacaoUnid"/>
+    <property column="ANO_CONSTRUCAO"  name="AnoConstrucao"/>
+    <property column="NUMERO_PROJETO"  name="NumeroProjeto"/>
+    <property column="AREA_REAL"  name="AreaReal"/>
+    <property column="FRACAO_IDEAL"  name="FracaoIdeal"/>
+    <property column="PONTUACAO"  name="Pontuacao"/>
+    <property column="NUMERO_HIDROMETRO_SAMAE"  name="NumeroHidrometroSAMAE"/>
+    <property column="NUMERO_CONTADOR_CELESC"  name="NumeroContadorCELESC"/>
+    <property column="STATUS_RECADASTRAMENTO"  name="StatusRecadastramento"/>
+    <property column="NUMERO_CADASTRO_ANTERIOR"  name="NumeroCadastroAnterior"/>
+    <property column="LOCALIZACAO"  name="Localizacao"/>
+    <property column="REGIME_UTILIZACAO"  name="RegimeUtilizacao"/>
+    <property column="LOCALIZACAO_UNIDADE_LOTE"  name="LocalizacaoUnidadeLote"/>
+    <property column="DISPOSICAO"  name="Disposicao"/>
+    <property column="ESTADO_CONSERVACAO"  name="EstadoConservacao"/>
+    <property column="SITUACAO_AVALIACAO"  name="SituacaoAvaliacao"/>
+    <many-to-one name="Imovel" class="ViImovelCDL" column="ID_IMOVEL"/>
+    <many-to-one name="EnderecoFisico" class="ViEnderecoCDL" column="ID_ENDERECO_FISICO"/>
+  </class>  
+</hibernate-mapping>

@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Relatorio" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaRestricoesZoneamentoCDL" table="FEESC.CA_RESTRICOES_ZONEAMENTO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_RESTRICOES_ZONEAMENTO</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Codigo" column="CODIGO" type="System.Int32" />
+    <property name="Especifica" column="ESPECIFICA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one name="TipoConsulta" column="ID_TIPO_CONSULTA_IMOB" class="FEESC.Model.CDL.Cartografia.Consultas.CaTipoConsultaImobCDL"></many-to-one>
+    <many-to-one name="Secretaria" column="ID_SECRETARIA" class="FEESC.Model.CDL.Integracao.GnSecretariaCDL"></many-to-one>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,41 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Visa.ViProcessoERPCDL" table="FEESC.VI_PROCESSO_ERP" lazy="false" mutable="false">
+    <id name="Id" column="CHAVE_UNICA" type="System.Int32">
+		<generator class="assigned"/>
+	</id>
+	  <property name="ChaveUnica" column="CHAVE_UNICA" type="System.Int32" />
+	  <property name="Numero" column="NUMERO" type="System.Int32" />
+	  <property name="Exercicio" column="EXERCICIO" type="System.String" />
+	  <property name="TipoProtocolo" column="TIPO_PROTOCOLO" />
+	  <property name="Sintese" column="SINTESE" type="System.String" />
+	  <property name="UltimaSequencia" column="ULTIMA_SEQUENCIA" type="System.Int32" />
+	  <property name="Pendente" column="PENDENTE" type="System.String" />
+	  <property name="CodigoGrupo" column="CODIGO_GRUPO" type="System.Int32"/>
+	  <property name="DescricaoGrupo" column="DESCRICAO_GRUPO" type="System.String"/>
+	  <property name="CodigoAssunto" column="CODIGO_ASSUNTO" type="System.Int32"/>
+	  <property name="NomeAssunto" column="NOME_ASSUNTO" type="System.String"/>
+
+	  <property name="Logradouro" column="LOGRADOURO" type="System.String" />
+	  <property name="Numeroimovel" column="NUMEROIMOVEL" type="System.String" />
+	  <property name="Complementoimovel" column="COMPLEMENTOIMOVEL" type="System.String" />
+	  <property name="Bairro" column="BAIRRO" type="System.String" />
+	  <property name="Cepimovel" column="CEPIMOVEL" type="System.String" />
+	  <property name="Localizacao" column="LOCALIZACAO" type="System.String" />
+	  <property name="Referencia" column="REFERENCIA" type="System.String" />
+
+	  <property name="Anonimo" column="ANONIMO" type="System.String" />
+	  <property name="NomeReq" column="NOME_REQ" type="System.String" />
+	  <property name="EnderecoReq" column="ENDERECO_REQ" type="System.String" />
+	  <property name="NumeroReq" column="NUMERO_REQ" type="System.String" />
+	  <property name="BairroReq" column="BAIRRO_REQ" type="System.String" />
+	  <property name="ComplementoReq" column="COMPLEMENTO_REQ" type="System.String" />
+	  <property name="CepReq" column="CEP_REQ" type="System.String" />
+	  <property name="TelefoneReq" column="TELEFONE_REQ" type="System.String" />
+	  <property name="CelularReq" column="CELULAR_REQ" type="System.String" />
+
+    <property name="DepartamentoOrigem" column="DEPARTAMENTO_ORIGEM" type="System.String" />
+    <property name="DepartamentoDestino" column="DEPARTAMENTO_DESTINO" type="System.String" />
+    <property name="NomeDepartamentoOrigem" column="NOME_DEPARTAMENTO_ORIGEM" type="System.String" />
+    <property name="NomeDepartamentoDestino" column="NOME_DEPARTAMENTO_DESTINO" type="System.String" />
+  </class>
+</hibernate-mapping>

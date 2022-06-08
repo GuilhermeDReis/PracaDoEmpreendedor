@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfSimplesNacLogRetornoCDL" table="SIATUBLU.IF_SIMPLES_NAC_LOG_RETORNO" lazy="false">
+    <id name="Id" column="ID_IF_SIMPLES_NAC_LOG_RETORNO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_SIMPLES_NAC_LOG_RETORNO</param>
+      </generator>
+    </id>
+    <property name="Cmc" column="CMC" type="System.String" />
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="ValorBaseCalc" column="VLR_BASE_CALC" type="System.Decimal" />
+    <property name="Incidencia" column="INCIDENCIA" type="System.Int32" />
+    <property name="ValorEsperadoNotaBlu" column="VLR_ESPERADO_NOTABLU" type="System.Decimal" />    
+    <many-to-one name="Pessoa" class="FEESC.Model.CDL.Siatu.ViPessoaTodasCDL" column="ID_PESSOA" />
+    <many-to-one name="IfTabRetornoErro" class="FEESC.Model.CDL.IFe.IfTabRetornoErroCDL" column="ID_IF_TAB_RETORNO_ERRO" />    
+  </class>
+</hibernate-mapping>

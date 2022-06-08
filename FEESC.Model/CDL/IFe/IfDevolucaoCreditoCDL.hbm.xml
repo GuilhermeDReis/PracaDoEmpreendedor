@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfDevolucaoCreditoCDL" table="SIATUBLU.IF_DEVOLUCAO_CREDITO" lazy="false">
+    <id name="Id" column="ID_IF_DEVOLUCAO_CREDITO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_DEVOLUCAO_CREDITO</param>
+      </generator>
+    </id>    
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="NumeroCadastro" column="NUMERO_CADASTRO" type="System.Int64" />
+    <property name="Cmc" column="CMC" type="System.String" />    
+    <property name="ValorDevolucao" column="VALOR_DEVOLUCAO" type="System.Decimal" />
+    <property name="Enviado" column="ENVIADO" type="System.String" />
+    <many-to-one name="Pessoa" class="FEESC.Model.CDL.Siatu.ViPessoaTodasCDL" column="ID_PESSOA" />
+    <many-to-one name="Imovel" class="FEESC.Model.CDL.Siatu.ViImovelCDL" column="ID_IMOVEL" />
+    <many-to-one name="Lancamento" class="FEESC.Model.CDL.Siatu.LancamentoCDL" column="ID_LANCAMENTO" />
+    <many-to-one name="IfIndicacaoCredito" class="FEESC.Model.CDL.IFe.IfIndicacaoCreditoCDL" column="ID_IF_INDICACAO_CREDITO" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.SiatuWeb" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwDaCdaPeticaoCDL" table="SW_DA_CDA_PETICAO" lazy="false">
+    <id name="Id" column="ID_DA_CDA_PETICAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SWDCPE</param>
+      </generator>
+    </id>
+    <many-to-one class="SwExecFiscPeticaoCDL" name="ExecFiscPeticao" column="ID_EXEC_FISC_PETICAO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ExecucaoFiscalCDL, FEESC.Model.CDL" name="ExecucaoFiscal" column="ID_EXECUCAO_FICAL" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfCompensacaoCreditoCDL" table="SIATUBLU.IF_COMPENSACAO_CREDITO" lazy="false">
+    <id name="Id" column="ID_IF_COMPESACAO_CREDITO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_IF_COMPENSACAO_CREDITO</param>
+      </generator>
+    </id>
+    <many-to-one class="IfDemonsIssqnRecolherCDL" name="IfDemonsIssqnRecolher" column="ID_IF_DEMONS_ISSQN_RECOLHER" />
+    <property name="OrigCredACmpn" column="ORIG_CRED_A_CMPN" type="System.String" />
+    <property name="CmpeOrigCred" column="CMPE_ORIG_CRED" type="System.String" />
+    <property name="ValrOrigCred" column="VALR_ORIG_CRED" type="System.Int32" />
+  </class>
+</hibernate-mapping>

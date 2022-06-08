@@ -1,0 +1,623 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{90320716-BB32-4D7A-98E5-881E235A712F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FEESC.Report</RootNamespace>
+    <AssemblyName>FEESC.Report</AssemblyName>
+    <TargetFrameworkVersion>v4.5.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BICIM\CertidaoDeBaixaDeInscMunicipal.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="BICIM\CertidaoDeBaixaDeInscMunicipal.Designer.cs">
+      <DependentUpon>CertidaoDeBaixaDeInscMunicipal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BICIM\RelatorioComprovacaoBicim.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="BICIM\RelatorioComprovacaoBicim.Designer.cs">
+      <DependentUpon>RelatorioComprovacaoBicim.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BICIM\SubRelatorioSocios.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="BICIM\SubRelatorioSocios.Designer.cs">
+      <DependentUpon>SubRelatorioSocios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Alvara\AlvaraLocalizFunc.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Alvara\AlvaraLocalizFunc.Designer.cs">
+      <DependentUpon>AlvaraLocalizFunc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Alvara\AlvaraLocalizFuncNovo.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Alvara\AlvaraLocalizFuncNovo.Designer.cs">
+      <DependentUpon>AlvaraLocalizFuncNovo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Alvara\AlvaraPreVisualizacaoBicim.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Alvara\AlvaraPreVisualizacaoBicim.Designer.cs">
+      <DependentUpon>AlvaraPreVisualizacaoBicim.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\Boleto.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\Boleto.Designer.cs">
+      <DependentUpon>Boleto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\Boleto2016.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\Boleto2016.Designer.cs">
+      <DependentUpon>Boleto2016.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\BoletoBicim.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\BoletoBicim.Designer.cs">
+      <DependentUpon>BoletoBicim.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\BoletoContribuicaoBatalhao.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\BoletoContribuicaoBatalhao.Designer.cs">
+      <DependentUpon>BoletoContribuicaoBatalhao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\BoletoFAEMA.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\BoletoFAEMA.Designer.cs">
+      <DependentUpon>BoletoFAEMA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\BoletoHabitacao.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\BoletoHabitacao.Designer.cs">
+      <DependentUpon>BoletoHabitacao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\BoletoNovo.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\BoletoNovo.Designer.cs">
+      <DependentUpon>BoletoNovo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\CarneHabitacao.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\CarneHabitacao.Designer.cs">
+      <DependentUpon>CarneHabitacao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\CarneProcon.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\CarneProcon.Designer.cs">
+      <DependentUpon>CarneProcon.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\ContribuicaoBatalhao.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\ContribuicaoBatalhao.Designer.cs">
+      <DependentUpon>ContribuicaoBatalhao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DemonstrativoParcelas.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DemonstrativoParcelas.Designer.cs">
+      <DependentUpon>DemonstrativoParcelas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DividasAtivas\AnexoTermoDA.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DividasAtivas\AnexoTermoDA.Designer.cs">
+      <DependentUpon>AnexoTermoDA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DividasAtivas\GuiaRecolhimentoDA.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DividasAtivas\GuiaRecolhimentoDA.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoDA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DividasAtivas\SimulacaoParcDA.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DividasAtivas\SimulacaoParcDA.Designer.cs">
+      <DependentUpon>SimulacaoParcDA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DividasAtivas\TermoConfissaoDA.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DividasAtivas\TermoConfissaoDA.Designer.cs">
+      <DependentUpon>TermoConfissaoDA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DividasAtivas\TermoEAnexo.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\DividasAtivas\TermoEAnexo.Designer.cs">
+      <DependentUpon>TermoEAnexo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimento.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimento.Designer.cs">
+      <DependentUpon>GuiaRecolhimento.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoFAEMA.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoFAEMA.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoFAEMA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoGuia.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoGuia.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoGuia.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoHabitacao.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoHabitacao.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoHabitacao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoISSHomolog.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoISSHomolog.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoISSHomolog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelas.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelas.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoParcelas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasCadastro.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasCadastro.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoParcelasCadastro.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasContribuinte.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasContribuinte.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoParcelasContribuinte.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasFAEMA.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasFAEMA.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoParcelasFAEMA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasFAEMAParcelas.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasFAEMAParcelas.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoParcelasFAEMAParcelas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasGuia.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasGuia.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoParcelasGuia.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasGuiaContribBatalhao.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasGuiaContribBatalhao.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoParcelasGuiaContribBatalhao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasHabitacao.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasHabitacao.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoParcelasHabitacao.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasHabitacaoParcelas.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasHabitacaoParcelas.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoParcelasHabitacaoParcelas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasParcela.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasParcela.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoParcelasParcela.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasParcelaGuia.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\GuiaRecolhimentoParcelasParcelaGuia.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoParcelasParcelaGuia.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\IBoletoFEESC.cs" />
+    <Compile Include="Siatu\Boleto\InformacoesBoleto.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\InformacoesBoleto.Designer.cs">
+      <DependentUpon>InformacoesBoleto.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\ISSHomologado\AnexoTermoDividaISSHomolog.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\ISSHomologado\AnexoTermoDividaISSHomolog.Designer.cs">
+      <DependentUpon>AnexoTermoDividaISSHomolog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\ISSHomologado\GuiaRecolhimentoISSHomologado.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\ISSHomologado\GuiaRecolhimentoISSHomologado.Designer.cs">
+      <DependentUpon>GuiaRecolhimentoISSHomologado.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\ISSHomologado\TermoConfissaoDividaISSHomolog.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\ISSHomologado\TermoConfissaoDividaISSHomolog.Designer.cs">
+      <DependentUpon>TermoConfissaoDividaISSHomolog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\PeriodoRefParcRefis.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\PeriodoRefParcRefis.Designer.cs">
+      <DependentUpon>PeriodoRefParcRefis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\PeriodoRefParcRefisIssHomolog.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\PeriodoRefParcRefisIssHomolog.Designer.cs">
+      <DependentUpon>PeriodoRefParcRefisIssHomolog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\SimulacaoParc.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\SimulacaoParc.Designer.cs">
+      <DependentUpon>SimulacaoParc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\SimulacaoParcISSHomolog.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\SimulacaoParcISSHomolog.Designer.cs">
+      <DependentUpon>SimulacaoParcISSHomolog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Boleto\TermoConfissaoDARefis2013.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Boleto\TermoConfissaoDARefis2013.Designer.cs">
+      <DependentUpon>TermoConfissaoDARefis2013.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Siatu\Imovel\ProprietariosImovel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Siatu\Imovel\ProprietariosImovel.Designer.cs">
+      <DependentUpon>ProprietariosImovel.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="BICIM\CertidaoDeBaixaDeInscMunicipal.resx">
+      <DependentUpon>CertidaoDeBaixaDeInscMunicipal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BICIM\RelatorioComprovacaoBicim.resx">
+      <DependentUpon>RelatorioComprovacaoBicim.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BICIM\SubRelatorioSocios.resx">
+      <DependentUpon>SubRelatorioSocios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Alvara\AlvaraLocalizFunc.resx">
+      <DependentUpon>AlvaraLocalizFunc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Alvara\AlvaraLocalizFuncNovo.resx">
+      <DependentUpon>AlvaraLocalizFuncNovo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Alvara\AlvaraPreVisualizacaoBicim.resx">
+      <DependentUpon>AlvaraPreVisualizacaoBicim.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\Boleto.resx">
+      <DependentUpon>Boleto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\Boleto2016.resx">
+      <DependentUpon>Boleto2016.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\BoletoBicim.resx">
+      <DependentUpon>BoletoBicim.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\BoletoContribuicaoBatalhao.resx">
+      <DependentUpon>BoletoContribuicaoBatalhao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\BoletoFAEMA.resx">
+      <DependentUpon>BoletoFAEMA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\BoletoHabitacao.resx">
+      <DependentUpon>BoletoHabitacao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\BoletoNovo.resx">
+      <DependentUpon>BoletoNovo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\CarneHabitacao.resx">
+      <DependentUpon>CarneHabitacao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\CarneProcon.resx">
+      <DependentUpon>CarneProcon.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\ContribuicaoBatalhao.resx">
+      <DependentUpon>ContribuicaoBatalhao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\DemonstrativoParcelas.resx">
+      <DependentUpon>DemonstrativoParcelas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\DividasAtivas\AnexoTermoDA.resx">
+      <DependentUpon>AnexoTermoDA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\DividasAtivas\GuiaRecolhimentoDA.resx">
+      <DependentUpon>GuiaRecolhimentoDA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\DividasAtivas\SimulacaoParcDA.resx">
+      <DependentUpon>SimulacaoParcDA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\DividasAtivas\TermoConfissaoDA.resx">
+      <DependentUpon>TermoConfissaoDA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\DividasAtivas\TermoEAnexo.resx">
+      <DependentUpon>TermoEAnexo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimento.resx">
+      <DependentUpon>GuiaRecolhimento.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoFAEMA.resx">
+      <DependentUpon>GuiaRecolhimentoFAEMA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoGuia.resx">
+      <DependentUpon>GuiaRecolhimentoGuia.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoHabitacao.resx">
+      <DependentUpon>GuiaRecolhimentoHabitacao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoISSHomolog.resx">
+      <DependentUpon>GuiaRecolhimentoISSHomolog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoParcelas.resx">
+      <DependentUpon>GuiaRecolhimentoParcelas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoParcelasCadastro.resx">
+      <DependentUpon>GuiaRecolhimentoParcelasCadastro.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoParcelasContribuinte.resx">
+      <DependentUpon>GuiaRecolhimentoParcelasContribuinte.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoParcelasFAEMA.resx">
+      <DependentUpon>GuiaRecolhimentoParcelasFAEMA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoParcelasFAEMAParcelas.resx">
+      <DependentUpon>GuiaRecolhimentoParcelasFAEMAParcelas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoParcelasGuia.resx">
+      <DependentUpon>GuiaRecolhimentoParcelasGuia.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoParcelasGuiaContribBatalhao.resx">
+      <DependentUpon>GuiaRecolhimentoParcelasGuiaContribBatalhao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoParcelasHabitacao.resx">
+      <DependentUpon>GuiaRecolhimentoParcelasHabitacao.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoParcelasHabitacaoParcelas.resx">
+      <DependentUpon>GuiaRecolhimentoParcelasHabitacaoParcelas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoParcelasParcela.resx">
+      <DependentUpon>GuiaRecolhimentoParcelasParcela.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\GuiaRecolhimentoParcelasParcelaGuia.resx">
+      <DependentUpon>GuiaRecolhimentoParcelasParcelaGuia.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\InformacoesBoleto.resx">
+      <DependentUpon>InformacoesBoleto.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\ISSHomologado\AnexoTermoDividaISSHomolog.resx">
+      <DependentUpon>AnexoTermoDividaISSHomolog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\ISSHomologado\GuiaRecolhimentoISSHomologado.resx">
+      <DependentUpon>GuiaRecolhimentoISSHomologado.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\ISSHomologado\TermoConfissaoDividaISSHomolog.resx">
+      <DependentUpon>TermoConfissaoDividaISSHomolog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\PeriodoRefParcRefis.resx">
+      <DependentUpon>PeriodoRefParcRefis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\PeriodoRefParcRefisIssHomolog.resx">
+      <DependentUpon>PeriodoRefParcRefisIssHomolog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\SimulacaoParc.resx">
+      <DependentUpon>SimulacaoParc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\SimulacaoParcISSHomolog.resx">
+      <DependentUpon>SimulacaoParcISSHomolog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Boleto\TermoConfissaoDARefis2013.resx">
+      <DependentUpon>TermoConfissaoDARefis2013.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Siatu\Imovel\ProprietariosImovel.resx">
+      <DependentUpon>ProprietariosImovel.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Aquarium">
+      <HintPath>..\..\..\framework\releases_oficiais\Aquarium.dll</HintPath>
+    </Reference>
+    <Reference Include="CodigoDeBarras">
+      <HintPath>..\..\..\framework\releases_oficiais\CodigoDeBarras.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Charts.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Data.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Office.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.PivotGrid.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.RichEdit.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.Sparkline.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraGauges.v15.2.Core, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="FEESC.Componentes">
+      <HintPath>..\..\..\framework\releases_oficiais\FEESC.Componentes.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework">
+      <HintPath>..\framework\FEESC.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.BLL">
+      <HintPath>..\framework\FEESC.Framework.BLL.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.BLL.XmlSerializers">
+      <HintPath>..\framework\FEESC.Framework.BLL.XmlSerializers.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.Cartografia">
+      <HintPath>..\framework\FEESC.Framework.Cartografia.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.CDL">
+      <HintPath>..\framework\FEESC.Framework.CDL.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.CooliteTool">
+      <HintPath>..\framework\FEESC.Framework.CooliteTool.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.DAL">
+      <HintPath>..\framework\FEESC.Framework.DAL.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.DynamicFactory">
+      <HintPath>..\framework\FEESC.Framework.DynamicFactory.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.Framework.Web">
+      <HintPath>..\framework\FEESC.Framework.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="FEESC.PadroesProjeto">
+      <HintPath>..\framework\FEESC.PadroesProjeto.dll</HintPath>
+    </Reference>
+    <Reference Include="Iesi.Collections">
+      <HintPath>..\framework\Iesi.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp">
+      <HintPath>..\framework\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="LinFu.DynamicProxy">
+      <HintPath>..\framework\LinFu.DynamicProxy.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\framework\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PracaDoEmpreendedor\lib\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate">
+      <HintPath>..\framework\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.ByteCode.LinFu">
+      <HintPath>..\framework\NHibernate.ByteCode.LinFu.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Resources\ImagemAlvaraProvisorio.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ImagemAlvaraProvisorio1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FEESC.Model\FEESC.Model.csproj">
+      <Project>{1c1eba6b-cdcf-463a-8059-3761f35906c0}</Project>
+      <Name>FEESC.Model</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,33 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="DaParcelamentoCDL" table="SIATUBLU.DA_PARCELAMENTO" lazy="false">
+    <id name="Id" column="ID_DA_PARCELAMENTO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_DA_PARCELAMENTO</param>
+      </generator>
+    </id>
+    <property name="Exercicio" column="EXERCICIO"  />
+    <property name="DataGeracao" column="DATA_GERACAO" />
+    <property name="Numero" column="NUMERO" />
+    <property name="QtdParcelas" column="QTD_PARCELAS" />
+    <property name="VlrTotal" column="VLR_TOTAL" />
+    <property name="DataVenc1aParcela" column="DATA_VENC_1A_PARCELA"/>
+    <property name="NumeroDam" column="NUMERO_DAM"  />
+    <property name="IdPessoaRequerente" column="ID_PESSOA_REQUERENTE" />    
+    <property name="EhReparcelamento" column="EH_REPARCELAMENTO"/>
+    <property name="IdCobranca" column="ID_COBRANCA" />
+    <many-to-one class="DaParcSituacaoMotivoCDL" name="DaParcSituacaoMotivo" column="ID_DA_PARC_SITUACAO_MOTIVO" />
+    <many-to-one class="DaParcSituacaoCDL" name="DaParcSituacao" column="ID_DA_PARC_SITUACAO" />   
+    <property name="IdEnderecoCorrespondencia" column="ID_ENDERECO_CORRESPONDENCIA" />
+    <property name="IdUsuario" column="ID_USUARIO" />
+    <property name="IdTributo" column="ID_TRIBUTO" />
+    <property name="Observacoes" column="OBSERVACOES"/>
+    <property name="VlrAbatimento" column="VLR_ABATIMENTO" />
+    <property name="VlrPago" column="VLR_PAGO"  />
+    <property name="EhParcEspSimNacional" column="EH_PARC_ESP_SIM_NACIONAL" />
+    <property name="MotivSimNacional" column="MOTIV_SIM_NACIONAL"/>
+    <property name="IdTipoParcelamento" column="ID_TIPO_PARCELAMENTO"/>
+    <property name="VlrDescJuros" column="VLR_DESC_JUROS" />
+    <property name="VlrDescMulta" column="VLR_DESC_MULTA" />
+    <property name="VlrCustasCartorio" column="VLR_CUSTAS_CARTORIO"/>
+  </class>
+</hibernate-mapping>

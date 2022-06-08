@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfCosifCDL" table="SIATUBLU.IF_COSIF" lazy="false">
+    <id name="Id" column="ID_IF_COSIF" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_COSIF</param>
+      </generator>
+    </id>
+    <property name="NomeConta" column="NOME_CONTA" type="System.String" />
+    <property name="DescricaoFuncaoConta" column="DESCRICAO_FUNCAO_CONTA" type="System.String" />
+    <property name="NumeroConta" column="NUMERO_CONTA" type="System.String" />
+    <property name="DataCriacaoConta" column="DATA_CRIACAO_CONTA" type="System.DateTime" />
+    <property name="DataExtincaoConta" column="DATA_EXTINCAO_CONTA" type="System.DateTime" />
+    <property name="NumeroContaSuperior" column="NUMERO_CONTA_SUPERIOR" type="System.String" />
+  </class>
+</hibernate-mapping>

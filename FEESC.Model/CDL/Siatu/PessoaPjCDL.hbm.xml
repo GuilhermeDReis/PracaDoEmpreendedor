@@ -1,0 +1,33 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PessoaPjCDL" table="SIATUBLU.PESSOA_PJ" lazy="false">
+    <id name="Id" column="ID_PESSOA_PJ" type="System.Int32">
+      <generator class="assigned">
+        <param name="sequence">SIATUBLU.SQ_PESSOA_PJ</param>
+      </generator>
+    </id>
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="NomeFantasia" column="NOME_FANTASIA" type="System.String" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+    <property name="Fax" column="FAX" type="System.String" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="NomeResponsavel" column="NOME_RESPONSAVEL" type="System.String" />
+    <property name="CpfCnpjResponsavel" column="CPF_CNPJ_RESPONSAVEL" type="System.String" />
+    <property name="EmailResponsavel" column="EMAIL_RESPONSAVEL" type="System.String" />
+    <property name="TelefoneResponsavel" column="TELEFONE_RESPONSAVEL" type="System.String" />
+    <property name="FaxResponsavel" column="FAX_RESPONSAVEL" type="System.String" />
+    <property name="NomeProfLiberal" column="NOME_PROF_LIBERAL" type="System.String" />
+    <property name="MatriculaProfLiberal" column="MATRICULA_PROF_LIBERAL" type="System.String" />
+    <property name="Tipo" column="TIPO" type="System.Int32" />
+    <property name="NumeroCadastro" column="NUMERO_CADASTRO" type="System.Int32" />
+    <property name="NcOld" column="NC_OLD" type="System.Int32" />
+    <property name="Cmc" column="ID_CMC" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="InscricaoEstadual" column="INSCRICAO_ESTADUAL" type="System.String" />
+    <property name="SituacaoEstado" column="SITUACAO_ESTADO" type="System.String" />
+    <many-to-one class="AtividadeEconomicaCNAECDL" name="AtivEconCnaePrincipal" column="ID_ATIV_ECON_CNAE_PRINCIPAL" />
+    <many-to-one class="AtividadeEconomicaCNAECDL" name="AtivEconCnaeSecundaria1" column="ID_ATIV_ECON_CNAE_SECUNDARIA1" />
+    <many-to-one class="AtividadeEconomicaCNAECDL" name="AtivEconCnaeSecundaria2" column="ID_ATIV_ECON_CNAE_SECUNDARIA2" />
+    <property name="DataAbertura" column="DATA_ABERTURA" type="System.DateTime" />
+    <property name="DataEncerramento" column="DATA_ENCERRAMENTO" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

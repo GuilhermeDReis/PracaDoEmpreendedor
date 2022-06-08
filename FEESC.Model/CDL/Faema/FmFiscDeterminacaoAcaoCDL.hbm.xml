@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmFiscDeterminacaoAcaoCDL" table="FEESC.FM_FISC_DETERMINACAO_ACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_FISC_DETERMINACAO_ACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="FmAcaoFiscalizacaoCDL" name="FmAcaoFiscalizacao" column="ID_FM_ACAO_FISCALIZACAO" />
+    <property name="Descricao" column="DESCRICAO" />
+    <property name="PrazoDias" column="PRAZO_DIAS" />
+    <property name="DataRetorno" column="DATA_RETORNO"/>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ReceitaTipoCDL" table="VS_RECEITA_TIPO" lazy="false" 
+         dynamic-update="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSRETI</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="FolhasBloco" column="FOLHAS_BLOCO" type="System.Int32" />
+    <property name="Periodicidade" column="PERIODICIDADE" type="System.Int32" />
+    <property name="NumFolhasPj" column="NUM_FOLHAS_PJ" type="System.Int32" />
+    <property name="NumFolhasPf" column="NUM_FOLHAS_PF" type="System.Int32" />
+    <many-to-one class="ReceitaParametroCDL" name="ReceitaParametro" column="ID_RECEITA_PARAMETRO" />
+  </class>
+</hibernate-mapping>

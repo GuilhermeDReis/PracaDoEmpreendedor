@@ -1,0 +1,18 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfBalanceteAnaliticoMesCDL" table="SIATUBLU.IF_BALANCETE_ANALITICO_MES" lazy="false">
+    <id name="Id" column="ID_IF_BALANCETE_ANALITICO_MES" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_BALANCETE_ANALITICO_MES</param>
+      </generator>
+    </id>
+    <property name="CodDepe" column="COD_DEPE" type="System.String" />
+    <property name="AnoMesCmpe" column="ANO_MES_CMPE" type="System.String" />
+    <property name="SaldInic" column="SALD_INIC" type="System.Int32" />
+    <property name="ValrDebt" column="VALR_DEBT" type="System.Int32" />
+    <property name="ValrCred" column="VALR_CRED" type="System.Int32" />
+    <property name="SaldFinal" column="SALD_FINAL" type="System.Int32" />
+    <many-to-one class="IfPgccCDL" name="IfPgcc" column="ID_IF_PGCC" />
+    <property name="DataHoraInclusao" column="DATA_HORA_INCLUSAO" type="System.DateTime" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.PessoaPjContribuinteCDL" name="PessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" />
+  </class>
+</hibernate-mapping>

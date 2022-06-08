@@ -1,0 +1,21 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ParcelaDocArrecadacaoCDL" table="SIATUBLU.PARCELA_DOC_ARRECADACAO" lazy="false">
+    <id name="Id" column="ID_PARCELA_DOC_ARRECADACAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_PARCELA_DOC_ARRECADACAO</param>
+      </generator>
+    </id>
+    <property name="Percentual" column="PERCENTUAL" type="System.Double" />
+    <property name="JurosPre" column="JUROS_PRE" type="System.Double" />
+    <property name="MultaPre" column="MULTA_PRE" type="System.Double" />
+    <property name="CorrecaoPre" column="CORRECAO_PRE" type="System.Double" />
+    <property name="VlrPrincipal" column="VLR_PRINCIPAL" type="System.Double" />
+    <property name="Desconto" column="DESCONTO" type="System.Double" />
+    <many-to-one class="ParcelaCDL" name="Parcela" column="ID_PARCELA" />
+    <property name="VlrTotal" column="VLR_TOTAL" type="System.Double" />
+    <many-to-one class="DocArrecadacaoCDL" name="DocArrecadacao" column="ID_DOC_ARRECADACAO" />
+    <property name="VlrTarifas" column="VLR_TARIFAS" type="System.Double" />
+    <property name="VlrPrecoPublico" column="VLR_PRECO_PUBLICO" type="System.Double" />
+    <property name="VlrTaxaExpediente" column="VLR_TAXA_EXPEDIENTE" type="System.Double" />
+  </class>
+</hibernate-mapping>

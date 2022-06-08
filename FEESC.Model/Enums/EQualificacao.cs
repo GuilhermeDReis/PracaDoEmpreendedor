@@ -1,0 +1,218 @@
+﻿using FEESC.Model.Utils;
+using NHibernate.Type;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace FEESC.Model.Enums
+{
+    public enum EQualificacao
+    {
+        [StringValue("ACIONISTA")]
+        ACIONISTA = 1,
+
+        [StringValue("ACIONISTA CONTROLADOR")]
+        ACIONISTA_CONTROLADOR = 2,
+
+        [StringValue("ACIONISTA DIRETOR")]
+        ACIONISTA_DIRETOR = 3,
+
+        [StringValue("ACIONISTA PRESIDENTE")]
+        ACIONISTA_PRESIDENTE = 4,
+
+        [StringValue("ADMINISTRADOR")]
+        ADMINISTRADOR = 5,
+
+        [StringValue("ADMINISTRADORA DE CONSORCIO DE EMPRESAS OU GRUPO DE EMPRESAS")]
+        ADMINISTRADORA_DE_CONSORCIO_DE_EMPRESAS_OU_GRUPO_DE_EMPRESAS = 6,
+
+        [StringValue("COMISSARIO")]
+        COMISSARIO = 7,
+
+        [StringValue("CONSELHEIRO DE ADMINISTRACAO")]
+        CONSELHEIRO_DE_ADMINISTRACAO = 8,
+
+        [StringValue("CURADOR")]
+        CURADOR = 9,
+
+        [StringValue("DIRETOR")]
+        DIRETOR = 10,
+
+        [StringValue("GERENTE DELEGADO")]
+        GERENTE_DELEGADO = 36,
+
+        [StringValue("INTERVENTOR")]
+        INTERVENTOR = 11,
+
+        [StringValue("INVENTARIANTE")]
+        INVENTARIANTE = 12,
+
+        [StringValue("LIQUIDANTE")]
+        LIQUIDANTE = 13,
+
+        [StringValue("PRESIDENTE")]
+        PRESIDENTE = 16,
+
+        [StringValue("PROCURADOR")]
+        PROCURADOR = 17,
+
+        [StringValue("SECRETARIO")]
+        SECRETARIO = 18,
+
+        [StringValue("SINDICO")]
+        SINDICO = 19,
+
+        [StringValue("SOCIEDADE CONSORCIADA")]
+        SOCIEDADE_CONSORCIADA = 20,
+
+        [StringValue("SOCIEDADE FILIADA")]
+        SOCIEDADE_FILIADA = 21,
+
+        [StringValue("SOCIO")]
+        SOCIO = 22,
+
+        [StringValue("SOCIO CAPITALISTA")]
+        SOCIO_CAPITALISTA = 23,
+
+        [StringValue("SOCIO COMANDITADO")]
+        SOCIO_COMANDITADO = 24,
+
+        [StringValue("SOCIO COMANDITARIO")]
+        SOCIO_COMANDITARIO = 25,
+
+        [StringValue("SOCIO DE INDÚSTRIA")]
+        SOCIO_DE_INDÚSTRIA = 26,
+
+        [StringValue("SOCIO GERENTE")]
+        SOCIO_GERENTE = 28,
+
+        [StringValue("SOCIO INCAPAZ OU RELATIVAMENTE")]
+        SOCIO_INCAPAZ_OU_RELATIVAMENTE = 29,
+
+        [StringValue("SOCIO MENOR (ASSISTIDO / REPRESENTADO)")]
+        SOCIO_MENOR_ASSISTIDO_REPRESENTADO = 30,
+
+        [StringValue("SOCIO OSTENSIVO")]
+        SOCIO_OSTENSIVO = 31,
+
+        [StringValue("SOCIO RESIDENTE OU DOMICILIADO NO EXTERIOR")]
+        SOCIO_RESIDENTE_OU_DOMICILIADO_NO_EXTERIOR = 27,
+
+        [StringValue("TABELIAO")]
+        TABELIAO = 32,
+
+        [StringValue("TESOUREIRO")]
+        TESOUREIRO = 33,
+
+        [StringValue("TITULAR DE EMPRESA INDIVIDUAL / EQUIPARADA")]
+        TITULAR_DE_EMPRESA_INDIVIDUAL_EQUIPARADA = 34,
+
+        [StringValue("TUTOR")]
+        TUTOR = 35,
+
+        [StringValue("DIRETOR")]
+        DIRETOR_PRESIDENTE = 99999,
+
+        [StringValue("DIRETOR")]
+        DIRETOR_FINANCEIRO = 99998,
+
+        [StringValue("SOCIO DE")]
+        SOCIO_DE_SERVICO = 99997,
+
+        [StringValue("REPRESENTANTE")]
+        REPRESENTANTE_LEGAL = 99996,
+
+        [StringValue("SOCIO PESSOA JURIDICA DOMICILIADO NO EXTERIOR")]
+        SOCIO_PESSOA_JURIDICA_DOMICILIADO_NO_EXTERIOR = 37,
+
+        [StringValue("SOCIO PESSOA FISICA RESIDENTE OU DOMICILIADO NO EXTERIOR")]
+        SOCIO_PESSOA_FISICA_RESIDENTE_OU_DOMICILIADO_NO_EXTERIOR = 38,
+
+        [StringValue("DIPLOMATA")]
+        DIPLOMATA = 39,
+
+        [StringValue("CONSUL")]
+        CONSUL = 40,
+
+        [StringValue("REPRESENTANTE DE ORGAO INTERNACIONAL")]
+        REPRESENTANTE_DE_ORGAO_INTERNACIONAL = 41,
+
+        [StringValue("OFICIAL DE REGISTRO")]
+        OFICIAL_DE_REGISTRO = 42,
+
+        [StringValue("RESPONSAVEL")]
+        RESPONSAVEL = 43,
+
+        [StringValue("SOCIO PARTICIPANTE")]
+        SOCIO_PARTICIPANTE = 44,
+
+        [StringValue("SOCIO INVESTIDOR")]
+        SOCIO_INVESTIDOR = 45,
+
+        [StringValue("MINISTRO DE ESTADO DAS RELACOES EXTERIORES")]
+        MINISTRO_DE_ESTADO_DAS_RELACOES_EXTERIORES = 46,
+
+        [StringValue("SOCIO PESSOA FISICA RESIDENTE NO BRASIL")]
+        SOCIO_PESSOA_FISICA_RESIDENTE_NO_BRASIL = 47,
+
+        [StringValue("SOCIO PESSOA JURIDICA DOMICILIADO NO BRASIL")]
+        SOCIO_PESSOA_JURIDICA_DOMICILIADO_NO_BRASIL = 48,
+
+        [StringValue("SOCIO ADMINISTRADOR")]
+        SOCIO_ADMINISTRADOR = 49,
+
+        [StringValue("EMPRESARIO")]
+        EMPRESARIO = 50,
+
+        [StringValue("CANDIDATO A CARGO POLITICO ELETIVO")]
+        CANDIDATO_A_CARGO_POLITICO_ELETIVO = 51,
+
+        [StringValue("SOCIO COM CAPITAL")]
+        SOCIO_COM_CAPITAL = 52,
+
+        [StringValue("SOCIO SEM CAPITAL")]
+        SOCIO_SEM_CAPITAL = 53,
+
+        [StringValue("FUNDADOR")]
+        FUNDADOR = 54,
+
+        [StringValue("SOCIO COMANDITADO RESIDENTE NO EXTERIOR")]
+        SOCIO_COMANDITADO_RESIDENTE_NO_EXTERIOR = 55,
+
+        [StringValue("SOCIO COMANDITARIO PESSOA FISICA RESIDENTE NO EXTERIOR")]
+        SOCIO_COMANDITARIO_PESSOA_FISICA_RESIDENTE_NO_EXTERIOR = 56,
+
+        [StringValue("SOCIO COMANDITARIO PESSOA JURIDICA DOMICILIADO NO EXTERIOR")]
+        SOCIO_COMANDITARIO_PESSOA_JURIDICA_DOMICILIADO_NO_EXTERIOR = 57,
+
+        [StringValue("SOCIO COMANDITARIO INCAPAZ")]
+        SOCIO_COMANDITARIO_INCAPAZ = 58,
+
+        [StringValue("PRODUTOR RURAL")]
+        PRODUTOR_RURAL = 59,
+
+        [StringValue("TITULAR PESSOA FISICA RESIDENTE OU DOMICILIADO NO BRASIL")]
+        TITULAR_PESSOA_FISICA_RESIDENTE_OU_DOMICILIADO_NO_BRASIL = 65,
+
+        [StringValue("TITULAR PESSOA FISICA RESIDENTE OU DOMICILIADO NO EXTERIOR")]
+        TITULAR_PESSOA_FISICA_RESIDENTE_OU_DOMICILIADO_NO_EXTERIOR = 66,
+
+        [StringValue("TITULAR PESSOA FISICA INCAPAZ OU RELATIVAMENTE INCAPAZ (EXCETO MENOR)")]
+        TITULAR_PESSOA_FISICA_INCAPAZ_OU_RELATIVAMENTE_INCAPAZ_EXCETO_MENOR = 67,
+
+        [StringValue("TITULAR PESSOA FISICA MENOR (ASSISTIDO/REPRESENTADO)")]
+        TITULAR_PESSOA_FISICA_MENOR_ASSISTID_REPRESENTAD = 68,
+
+        [StringValue("MAE")]
+        MAE = 14,
+
+        [StringValue("PAI")]
+        PAI = 15,
+
+
+
+    }
+
+}

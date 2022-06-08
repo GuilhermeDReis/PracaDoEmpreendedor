@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsAutorizacaoVacinacaoDataCDL" table="FEESC.VS_AUTORIZACAO_VACINACAO_DATA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_AUTOR_VACINACAO_DATA</param>
+      </generator>
+    </id>
+    <many-to-one class="VsAutorizacaoVacinacaoCDL" name="Autorizacao" column="ID_AUTORIZACAO" />
+    <property name="Data" column="DATA" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

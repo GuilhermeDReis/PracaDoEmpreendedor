@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViCdaAssinadaNaoAjuizadaCDL" table="siatublu.VI_CDA_ASSINADA_NAO_AJUIZADA" lazy="false" mutable="false">
+    <id name="Id" column="ID_DA_CDA">
+      <generator class="assigned"/>
+    </id>
+    <property name="Numero" column="NUMERO" />
+    <property name="Exercicio" column="EXERCICIO" />
+    <property name="DataEmissao" column="DATA_EMISSAO" />
+    <property name="Nome" column="NOME" />
+    <property name="IdDaCdaSituacao" column="ID_DA_CDA_SITUACAO" />
+    <property name="Situacao" column="SITUACAO" />
+    <property name="IdDaCdaSituacaoMotivo" column="ID_DA_CDA_SITUACAO_MOTIVO" />
+    <property name="Motivo" column="MOTIVO" />
+  </class>
+</hibernate-mapping>

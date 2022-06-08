@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.EdicaoWeb" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaEdicaoUsuLayerOpeCDL" table="FEESC.CA_EDICAO_USU_LAYER_OPE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_EDICAO_USU_LAYER_OPE</param>
+      </generator>
+    </id>
+    <many-to-one class="CaEdicaoUsuarioLayerCDL" name="UsuarioLayer" column="ID_USUARIO_LAYER" />
+    <many-to-one class="CaEdicaoTipoOperacaoCDL" name="Operacao" column="ID_OPERACAO" />
+  </class>
+</hibernate-mapping>

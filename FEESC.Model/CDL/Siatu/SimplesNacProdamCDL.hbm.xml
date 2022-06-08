@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SimplesNacProdamCDL" table="SIATUBLU.SIMPLES_NAC_PRODAM" lazy="false">
+    <id name="Id" column="ID_SIMPLES_NAC_PRODAM" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_SIMPLES_NAC_PRODAM</param>
+      </generator>
+    </id>
+    <property name="DataEnvio" column="DATA_ENVIO" type="System.DateTime" />
+    <property name="CpfCnpj" column="CPF_CNPJ"  type="System.String" />
+    <property name="Incidencia" column="INCIDENCIA"  type="System.String" />
+ </class>
+</hibernate-mapping>

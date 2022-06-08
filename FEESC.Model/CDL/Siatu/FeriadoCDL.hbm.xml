@@ -1,0 +1,9 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Siatu.FeriadoCDL" table="SIATUBLU.FERIADO" lazy="false">
+    <id name="Id" column="ID_FERIADO" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <property name="DataFeriado" column="DATA_FERIADO" type="System.DateTime" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,29 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Faema"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnTramitaDocFisicaProcCDL" table="FEESC.GN_TRAMITA_DOC_FISICA_PROC" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_TRAMITA_DOC_FISICA_PROC</param>
+      </generator>
+    </id>
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <many-to-one class="GnProcessoSetorCDL" name="GnProcessoSetor" column="ID_GN_PROCESSO_SETOR" />
+    <many-to-one class="GnProcessoSetorCDL" name="GnProcessoSetorDestino" column="ID_GN_PROCESSO_SETOR_DESTINO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorOrigem" column="ID_SETOR_ORIGEM" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="SetorDestino" column="ID_SETOR_DESTINO" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="UsuarioOrigem" column="ID_USUARIO_ORIGEM" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="UsuarioDestino" column="ID_USUARIO_DESTINO" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="UsuarioRecPraca" column="ID_USUARIO_REC_PRACA" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="UsuarioEnvioPraca" column="ID_USUARIO_ENVIO_PRACA" />
+    <property name="DataEnvioOrigem" column="DATA_ENVIO_ORIGEM" type="System.DateTime" />
+    <property name="DataRecebimentoDestino" column="DATA_RECEBIMENTO_DESTINO" type="System.DateTime" />
+    <property name="DataRecebimentoPraca" column="DATA_RECEBIMENTO_PRACA" type="System.DateTime" />
+    <property name="DataEnvioPraca" column="DATA_ENVIO_PRACA" type="System.DateTime" />
+    <property name="TramitaViaPraça" column="TRAMITA_VIA_PRAÇA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="TipoTramite" column="TIPO_TRAMITE" type="System.String"/>
+    <property name="IdTramitaDocEnvio" column="ID_TRAMITA_DOC_ENVIO"/>
+    <property name="IdStatusEnvio" column="ID_STATUS_ENVIO"/>
+  </class>
+</hibernate-mapping>
+

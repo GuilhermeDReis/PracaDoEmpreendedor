@@ -1,0 +1,29 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViItbiPessoaTransmitenteCDL" table="SIATUBLU.VI_ITBI_PESSOA_TRANSMITENTE" lazy="false">
+    <id name="Id" column="ID_ITBI_TRANSMITENTE" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <property name="IdItbiTransmitente" column="ID_ITBI_TRANSMITENTE" type="System.Double" />
+    <property name="IdItbi" column="ID_ITBI" type="System.Double" />
+    <property name="PercentualProp" column="PERCENTUAL_PROP" type="System.Double" />
+    <property name="PrincipalString" column="PRINCIPAL" type="System.String" />
+    <property name="IdPessoa" column="ID_PESSOA" type="System.Double" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="NomeFantasia" column="NOME_FANTASIA" type="System.String" />
+    <property name="NomeMae" column="NOME_MAE" type="System.String" />
+    <property name="DataNascimento" column="DATA_NASCIMENTO" type="System.DateTime" />
+    <property name="PessoaTipo" column="PESSOA_TIPO" type="System.Double" />
+    <property name="IdEnderecoFisico" column="ID_ENDERECO_FISICO" type="System.Double" />
+    <property name="IdEnderecoCorrespondencia" column="ID_ENDERECO_CORRESPONDENCIA" type="System.Double" />
+    <property name="Rg" column="RG" type="System.String" />
+    <property name="OrgaoEmissor" column="ORGAO_EMISSOR" type="System.String" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+    <property name="Fax" column="FAX" type="System.String" />
+    <property name="TituloEleitor" column="TITULO_ELEITOR" type="System.String" />
+    <property name="Zona" column="ZONA" type="System.String" />
+    <property name="Secao" column="SECAO" type="System.String" />
+    <property name="InscricaoEstadual" column="INSCRICAO_ESTADUAL" type="System.String" />
+  </class>
+</hibernate-mapping>

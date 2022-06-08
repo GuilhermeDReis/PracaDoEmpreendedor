@@ -1,0 +1,10 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Siatu.MunicipioCDL" table="FEESC.VI_SIATU_MUNICIPIOS" lazy="false" mutable="false">
+    <id name="Id" column="ID_MUNICIPIO">
+      <generator class="assigned"/>
+    </id>
+    <property name="Descricao" column="DESCRICAO" />
+    <property name="Codigo" column="CODIGO" />
+    <!--<property name="Ordenacao" column="ORDENACAO" />-->
+  </class>
+</hibernate-mapping>

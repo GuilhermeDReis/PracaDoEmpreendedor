@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Faema" 
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscAssuntoErpSetorCDL" table="FEESC.SW_FISC_ASSUNTO_ERP_SETOR" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_FISC_ASSUNTO_ERP_SETOR</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL, FEESC.Model.CDL" name="Setor" column="ID_SETOR" />
+    <property name="CodigoAssunto" column="CODIGO_ASSUNTO" type="System.Int32" />
+  </class>
+</hibernate-mapping>

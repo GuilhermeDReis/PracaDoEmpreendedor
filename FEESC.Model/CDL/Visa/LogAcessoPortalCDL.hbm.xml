@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LogAcessoPortalCDL" table="FEESC.LOG_ACESSO_PORTAL" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_LOG_ACESSO_PORTAL</param>
+      </generator>
+    </id>
+    <property name="DataHora" column="DATA_HORA" type="System.DateTime" />
+    <property name="ID_LOG_USUARIO" column="ID_LOG_PORTAL" type="System.String" />
+  </class>
+</hibernate-mapping>

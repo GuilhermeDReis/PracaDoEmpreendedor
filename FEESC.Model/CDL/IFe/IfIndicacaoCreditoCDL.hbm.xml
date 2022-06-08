@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfIndicacaoCreditoCDL" table="SIATUBLU.IF_INDICACAO_CREDITO" lazy="false">
+    <id name="Id" column="ID_IF_INDICACAO_CREDITO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_INDICACAO_CREDITO</param>
+      </generator>
+    </id>    
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="NumeroCadastro" column="NUMERO_CADASTRO" type="System.Int64" />
+    <property name="Cmc" column="CMC" type="System.Int64" />
+    <property name="Valor" column="VALOR" type="System.Decimal" />
+    <property name="DataHoraInclusao" column="DATA_HORA_INCLUSAO" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

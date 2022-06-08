@@ -1,0 +1,30 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ExecucaoPeticaoCDL" table="SIATUBLU.EXECUCAO_PETICAO" lazy="false">
+    <id name="Id" column="ID_EXECUCAO_PETICAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_EXECUCAO_PETICAO</param>
+      </generator>
+    </id>
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <property name="NomeArquivo" column="NOME_ARQUIVO" type="System.String" />
+    <property name="Observacoes" column="OBSERVACOES" type="System.String" />    
+    <property name="IDUsuario" column="ID_USUARIO" type="System.Int32" />
+    <property name="Prazo" column="PRAZO" type="System.Int32" />
+    <property name="Periodo" column="PERIODO" type="System.Int32" />    
+    <property name="NroProtocolo" column="NRO_PROTOCOLO" type="System.String" />
+    <property name="AssinadoPmb" column="ASSINADO_PMB" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="AssinadoTj" column="ASSINADO_TJ" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one name="Arquivo" column="ID_ARQUIVO" class="FEESC.Model.CDL.Siatu.ArquivoCDL, FEESC.Model.CDL"/>
+    <many-to-one class="ExecucaoFiscalCDL" name="ExecucaoFiscal" column="ID_EXECUCAO_FISCAL"></many-to-one>    
+    <many-to-one class="ExecucaoPeticaoTipoCDL" name="ExecucaoPeticaoTipo" column="ID_EXECUCAO_PETICAO_TIPO"></many-to-one>
+    <many-to-one class="ExecucaoPeticaoMotivoCDL" name="ExecucaoPeticaoMotivo" column="ID_EXECUCAO_PETICAO_MOTIVO"></many-to-one>
+    <bag name="ExecucaoPeticaoArquivo" table="SIATU.Execucao_Peticao_Arquivo" fetch="select">
+      <key column="ID_EXECUCAO_PETICAO" foreign-key="ID_EXECUCAO_PETICAO" />
+      <one-to-many class="FEESC.Model.CDL.Siatu.ExecucaoPeticaoArquivoCDL " />
+    </bag>
+    <bag name="ExecucaoCdaExcSubst" table="SIATU.Execucao_Cda_Exc_Subst" fetch="select">
+      <key column="ID_EXECUCAO_PETICAO" foreign-key="ID_EXECUCAO_PETICAO" />
+      <one-to-many class="FEESC.Model.CDL.Siatu.ExecucaoCdaExcSubstCDL " />
+    </bag>
+  </class>  
+</hibernate-mapping>

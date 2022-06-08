@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViLogradouroBairroCDL" table="SIATUBLU.VI_LOGRADOURO_BAIRRO" lazy="false" mutable="false">
+    <id name="Id" column="ID_LOGRADOURO">
+      <generator class="native">
+        <param name="sequence">SQ_SIATUBLU.VI_LOGRADOURO_BAIRRO</param>
+      </generator>
+    </id>
+    <property name="DescricaoLogradouro" column="DESCRICAO_LOGRADOURO" />
+    <property name="Cep" column="CEP" />
+    <property name="IdBairro" column="ID_BAIRRO" />
+    <property name="CodigoBairro" column="CODIGO_BAIRRO" />
+    <property name="DescricaoBairro" column="DESCRICAO_BAIRRO" />
+    <property name="CodigoLogradouro" column="CODIGO_LOGRADOURO" />
+    <property name="IdLogradouro" column="ID_LOGRADOURO" />
+  </class>
+</hibernate-mapping>

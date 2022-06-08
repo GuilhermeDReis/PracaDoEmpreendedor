@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfDemonsIssqnRecolherCDL" table="SIATUBLU.IF_DEMONS_ISSQN_RECOLHER" lazy="false">
+    <id name="Id" column="ID_IF_DEMONS_ISSQN_RECOLHER" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_IF_DEMONS_ISSQN_RECOLHER</param>
+      </generator>
+    </id>
+    <property name="Cnpj" column="CNPJ" type="System.String" />
+    <property name="CodTribDesIf" column="COD_TRIB_DES_IF" type="System.String" />
+    <property name="ReceDeclCnso" column="RECE_DECL_CNSO" type="System.Int32" />   
+    <property name="ValrACmpn" column="VALR_A_CMPN" type="System.Int32" />
+    <property name="ValrIssqnRclh" column="VALR_ISSQN_RCLH" type="System.Int32" />
+    <property name="ProcMotvNaoExig" column="PROC_MOTV_NAO_EXIG" type="System.Int32" />   
+    <many-to-one class="IfTributacaoDesDifCDL" name="IfTributacaoDesDif" column="ID_IF_TRIBUTACAO_DES_DIF" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.PessoaPjContribuinteCDL" name="PessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" />
+    <many-to-one class="IfTipoMotivoCDL" name="IfTipoMotivo" column="ID_IF_TIPO_MOTIVO" />
+    <property name="CodDepe" column="COD_DEPE" type="System.String" />
+  </class>
+</hibernate-mapping>

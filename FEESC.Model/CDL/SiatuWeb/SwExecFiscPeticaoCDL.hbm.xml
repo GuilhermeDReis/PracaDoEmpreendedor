@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.SiatuWeb" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwExecFiscPeticaoCDL" table="SW_EXEC_FISC_PETICAO" lazy="false">
+    <id name="Id" column="ID_EXEC_FISC_PETICAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SWEFPE</param>
+      </generator>
+    </id>
+    <property name="NumeroProtocolo" column="NUMERO_PROTOCOLO" type="System.String" />
+    <property name="DataProtocolo" column="DATA_PROTOCOLO" type="System.DateTime" />
+    <property name="ArquivoXml" column="ARQUIVO_XML" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.DaCdaArquivoLoteCDL, FEESC.Model.CDL" column="ID_DA_CDA_ARQUIVO_LOTE" name="Lote" />
+    <many-to-one class="SwExecFiscLogonCDL" name="LogonCDL" column="ID_SW_EXEC_FISC_LOGON"></many-to-one>
+    <property name="CodigoEnvio" column="CODIGO_ENVIO" type="System.String" />
+  </class>
+</hibernate-mapping>

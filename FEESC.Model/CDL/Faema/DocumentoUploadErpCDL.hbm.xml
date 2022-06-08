@@ -1,0 +1,9 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="DocumentoUploadErpCDL" table="ERP.DOC$_DOCUMENTO_UPLOAD_E" lazy="false">
+    <id name="Documentid" column="DOCUMENTID" type="System.Int32">
+    </id>
+    <property name="Documentid" column="DOCUMENTID" type="System.Int32" />
+    <property name="Content" column="CONTENT" />
+    <property name="Sequencia" column="SEQUENCIA" type="System.Int32" />
+  </class>
+</hibernate-mapping>

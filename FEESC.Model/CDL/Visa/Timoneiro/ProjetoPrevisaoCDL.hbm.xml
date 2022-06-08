@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa.Timoneiro" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProjetoPrevisaoCDL" table="TIMONEIRO.PROJETO_PREVISAO" lazy="false">
+    <id name="Id" column="ID_PROJETO_PREVISAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_PROJETO_PREVISAO</param>
+      </generator>
+    </id>
+    <many-to-one class="ProjetoCDL" name="Projeto" column="ID_PROJETO" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Double" />
+    <property name="ValorProducao" column="VALOR_PRODUCAO" type="System.Double" />
+    <property name="ValorReceita" column="VALOR_RECEITA" type="System.Double" />
+  </class>
+</hibernate-mapping>

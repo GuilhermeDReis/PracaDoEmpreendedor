@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="DispositivoLegalCDL" table="VS_DISPOSITIVO_LEGAL" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VSDILE</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Sigla" column="SIGLA" type="System.String" />
+    <many-to-one class="FEESC.Model.CDL.Visa.GrupoDispLegalCDL" name="GrupoDispLegal" column="ID_GRUPO_DISP_LEGAL"/>    
+  </class>
+</hibernate-mapping>

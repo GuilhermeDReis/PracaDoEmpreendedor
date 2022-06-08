@@ -1,0 +1,34 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViItbiImovelCDL" table="siatublu.VI_ITBI_IMOVEL" lazy="false" mutable="false">
+    <id name="Id" column="ID_IMOVEL">
+      <generator class="assigned"/>
+    </id>
+    <property name="IdImovel" column="ID_IMOVEL" type="System.Int32" />
+    <property name="NumeroCadastro" column="NUMERO_CADASTRO" type="System.Int32" />
+    <property name="MatriculaCartorio" column="MATRICULA_CARTORIO" type="System.String" />
+    <property name="InscricaoCadastral" column="INSCRICAO_CADASTRAL" type="System.String" />
+    <property name="NomeProprietario" column="NOME_PROPRIETARIO" type="System.String" />
+    <property name="IdLogradouro" column="ID_LOGRADOURO" type="System.Int32" />
+    <property name="Logradouro" column="LOGRADOURO" type="System.String" />
+    <property name="Numero" column="NUMERO" type="System.String" />
+    <property name="Complemento" column="COMPLEMENTO" type="System.String" />
+    <property name="IdBairro" column="ID_BAIRRO" type="System.Int32" />
+    <property name="Bairro" column="BAIRRO" type="System.String" />
+    <property name="AreaTerreno" column="AREA_TERRENO" />
+    <property name="TestadaPrincipal" column="TESTADA_PRINCIPAL" />
+    <property name="IdLoteamento" column="ID_LOTEAMENTO" type="System.Int32" />
+    <property name="Loteamento" column="LOTEAMENTO" type="System.String" />
+    <property name="NomeCondominio" column="NOME_CONDOMINIO" type="System.String" />
+    <property name="IdSituacao" column="ID_SITUACAO" type="System.Int32" />
+    <property name="Situacao" column="SITUACAO" type="System.String" />
+    <property name="IdPedologia" column="ID_PEDOLOGIA" type="System.Int32" />
+    <property name="Pedologia" column="PEDOLOGIA" type="System.String" />
+    <property name="IdTopografia" column="ID_TOPOGRAFIA" type="System.Int32" />
+    <property name="Topografia" column="TOPOGRAFIA" type="System.String" />
+    <property name="IdGeometria" column="ID_GEOMETRIA" type="System.Int32" />
+    <property name="Geometria" column="GEOMETRIA" type="System.String" />
+    <property name="IdQuotaInundacao" column="ID_QUOTA_INUNDACAO" type="System.Int32" />
+    <property name="QuotaInundacao" column="QUOTA_INUNDACAO" type="System.String" />
+    <property name="ProcessoErp" column="PROCESSO_ERP" type="System.String" />
+  </class>
+</hibernate-mapping>

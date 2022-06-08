@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfAgrupaDeclaraItemCDL" table="SIATUBLU.IF_AGRUPA_DECLARA_ITEM" lazy="false">
+    <id name="Id" column="ID_IF_AGRUPA_DECLARA_ITEM" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_AGRUPA_DECLARA_ITEM</param>
+      </generator>
+    </id>
+    <property name="IdIfAgrupaDeclaracao" column="ID_IF_AGRUPA_DECLARACAO" type="System.Int32" />    
+    <many-to-one class="IfPgccCDL" name="IfPgcc" column="ID_IF_PGCC" />
+    <many-to-one class="IfTarifaServicoCDL" name="IfTarifaServico" column="ID_IF_TARIFA_SERVICO" />
+    <many-to-one class="IfIdentServRemunVarCDL" name="IfIdentServRemunVar" column="ID_IF_IDENT_SERV_REMUN_VAR" />
+    <many-to-one class="IfIdentifDependenciaCDL" name="IfIdentifDependencia" column="ID_IF_IDENTIF_DEPENDENCIA" />
+    <many-to-one class="IfBalanceteAnaliticoMesCDL" name="IfBalanceteAnaliticoMes" column="ID_IF_BALANCETE_ANALITICO_MES" />
+    <many-to-one class="IfDemRatResultInternoCDL" name="IfDemRatResultInterno" column="ID_IF_DEM_RAT_RESULT_INTERNO" />
+    <many-to-one class="IfDemApuRecTribCDL" name="IfDemApuRecTrib" column="ID_IF_DEM_APU_REC_TRIB" />
+    <many-to-one class="IfDemonsIssqnRecolherCDL" name="IfDemonsIssqnRecolher" column="ID_IF_DEMONS_ISSQN_RECOLHER" />
+    <many-to-one class="IfDemParLancContabCDL" name="IfDemParLancContab" column="ID_IF_DEM_PAR_LANC_CONTAB" />           
+  </class>
+</hibernate-mapping>

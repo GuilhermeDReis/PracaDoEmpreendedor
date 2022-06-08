@@ -1,0 +1,97 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LicencaTransporteCDL" table="VS_LICENCA_TRANSPORTE" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSLITR</param>
+      </generator>
+    </id>
+    <property name="DataValidade" column="DATA_VALIDADE" />
+    <property name="DataPeticao" column="DATA_PETICAO" />
+    <property name="NumeroLicenca" column="NUMERO_LICENCA"/>
+    <property name="Placa" column="PLACA" />
+    <property name="Observacao" column="OBSERVACAO" />
+    <property name="Ativo" column="ATIVO" />
+    <property name="EhCovs" column="EH_COVS" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ViPessoaTodasCDL" name="Pessoa" column="ID_PESSOA" fetch="select" />
+    <property name="Modelo" column="MODELO" />
+    <property name="NomeProprietario" column="NOME_PROPRIETARIO" />
+    <property name="RazaoSocial" column="RAZAO_SOCIAL" />
+    <property name="Exercicio" column="EXERCICIO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL" name="Processo" column="ID_PROCESSO" fetch="select"/>
+    <property name="DataEmissao" column="DATA_EMISSAO" />
+    <property name="Renavam" column="RENAVAM" />
+    <many-to-one class="FEESC.Model.CDL.Visa.TipoProcessoCDL" name="TipoProcesso" column="ID_TIPO_PROCESSO" fetch="select" />
+    <property name="Status" type="PersistentEnumStatusAlvara" column="STATUS" />
+    <property name="DocumentacaoEntregue" column="DOCUMENTACAO_ENTREGUE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Visa.LicencaTransporteCDL" name="LicencaAnterior" column="ID_LICENCA_TRANSPORTE_ANTERIOR" fetch="select" />
+    <property name="LicencaAtual" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" column="LICENCA_TRANSPORTE_ATUAL" />
+    <bag name="Atos" table="VS_LICENCA_TRANSPORTE_ATO" inverse="true" fetch="select">
+      <key column="ID_LICENCA_TRANSPORTE" />
+      <many-to-many column="ID_ATO" class="AtoCDL"/>
+    </bag>
+  </class>
+  <sql-query name="SQNumLicencaTrasnsNextval">
+    <return-scalar column="NUMERO_LICENCA" type="Int64"/>
+    SELECT SQ_NUMERO_LICENCA.NEXTVAL AS NUMERO_LICENCA FROM DUAL
+  </sql-query>
+  <sql-query name="select_ultima_licenca">
+    <return alias="licenca"  class="LicencaTransporteCDL"></return>
+    SELECT
+    id as {licenca.Id},
+    id_pessoa as {licenca.Pessoa},
+    exercicio as {licenca.Exercicio},
+    data_emissao as {licenca.DataEmissao},
+    data_validade as {licenca.DataValidade},
+    data_peticao as {licenca.DataPeticao},
+    placa as {licenca.Placa},
+    modelo as {licenca.Modelo},
+    nome_proprietario as {licenca.NomeProprietario},
+    renavam as {licenca.Renavam},
+    id_tipo_processo as {licenca.TipoProcesso},
+    id_processo as {licenca.Processo},
+    documentacao_entregue as {licenca.DocumentacaoEntregue},
+    NUMERO_LICENCA as {licenca.NumeroLicenca},
+    ativo as {licenca.Ativo},
+    razao_social as {licenca.RazaoSocial},
+    eh_covs as {licenca.EhCovs},
+    status as {licenca.Status}
+    FROM vi_licenca_transporte_pessoa lt
+    WHERE lt.id_pessoa = ?
+    order by id_processo desc, data_emissao desc
+  </sql-query>
+<sql-query name="select_ultima_licenca_Visa">
+    <return alias="licenca"  class="LicencaTransporteCDL"></return>
+  SELECT
+  id as {licenca.Id},
+  id_pessoa as {licenca.Pessoa},
+  exercicio as {licenca.Exercicio},
+  data_emissao as {licenca.DataEmissao},
+  data_validade as {licenca.DataValidade},
+  data_peticao as {licenca.DataPeticao},
+  placa as {licenca.Placa},
+  modelo as {licenca.Modelo},
+  nome_proprietario as {licenca.NomeProprietario},
+  renavam as {licenca.Renavam},
+  id_tipo_processo as {licenca.TipoProcesso},
+  id_processo as {licenca.Processo},
+  documentacao_entregue as {licenca.DocumentacaoEntregue},
+  NUMERO_LICENCA as {licenca.NumeroLicenca},
+  ativo as {licenca.Ativo},
+  razao_social as {licenca.RazaoSocial},
+  eh_covs as {licenca.EhCovs},
+  status as {licenca.Status}
+  FROM VS_licenca_transporte lt
+  WHERE lt.id_pessoa = ?
+  AND lt.placa = ?
+  AND LT.ID IN (SELECT MAX(lt1.id)
+  FROM VS_licenca_transporte lt1
+  WHERE LT1.EXERCICIO =(SELECT MAX(LT2.EXERCICIO)
+  FROM VS_LICENCA_TRANSPORTE LT2
+  WHERE LT2.RENAVAM = LT.RENAVAM
+  AND lt2.ativo = 'S')
+  AND lt1.ativo = 'S'
+  GROUP BY lT1.Renavam)
+  AND lt.ativo = 'S'
+  order by id_processo desc, data_emissao desc
+</sql-query>
+</hibernate-mapping>

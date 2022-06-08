@@ -1,0 +1,13 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.PracaEmpreendedor" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="JsonTableFeescCDL" table="FEESC.json_TABLE_FEESC" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_json_TABLE_FEESC</param>
+      </generator>
+    </id>
+    <property name="json" column="json"  type="AnsiString"/>
+    <property name="Status" column="STATUS"/>
+    <property name="DataEnvio" column="DATA_ENVIO"/>
+    <property name="MensagemErro" column="MENSAGEM_ERRO"  type="AnsiString"/>
+  </class>
+</hibernate-mapping>

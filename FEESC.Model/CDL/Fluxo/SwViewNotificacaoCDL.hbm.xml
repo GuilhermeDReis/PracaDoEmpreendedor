@@ -1,0 +1,21 @@
+﻿<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Fluxo"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwViewNotificacaoCDL" table="FEESC.VI_NOTIFICACAO" lazy="false" mutable="false">
+    <id name="Id" column="ID_SW_FISC_NOTIFICACAO">
+      <generator class="assigned"/>
+    </id>
+    <property name="Processo" column="PROCESSO"/>
+    <property name="Grupo" column="GRUPO" />
+    <property name="Assunto" column="ASSUNTO"/>
+    <property name="Descricao" column="DESCRICAO" />
+    <property name="Notif_Entregue" column="NOTIF_ENTREGUE"/>
+    <property name="Tipo_Notificacao" column="TIPO_NOTIFICACAO" />
+    <property name="Situacao" column="SITUACAO"  />
+    <property name="Cadastro_Imovel" column="CADASTRO_IMOVEL" />
+    <property name="Data_Notificacao" column="DATA_NOTIFICACAO"/>
+    <property name="Data_Retorno" column="DATA_RETORNO"/>
+    <property name="IdTipo_Notificacao" column="ID_TIPO_NOTIFICACAO"/>
+    <property name="IdSituacao" column="ID_SITUACAO_NOTIFICACAO"/>
+  </class>
+</hibernate-mapping>

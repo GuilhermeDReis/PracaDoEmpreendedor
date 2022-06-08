@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnProcessoImovelUnidadeCDL" table="FEESC.GN_PROCESSO_IMOVEL_UNIDADE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_PROCESSO_IMOVEL_UNIDADE</param>
+      </generator>
+    </id>
+    <many-to-one class="GnProcessoImovelCDL" name="GnProcessoImovel" column="ID_GN_PROCESSO_IMOVEL" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ViImovelUnidadeCDL, FEESC.Model.CDL" name="ImovelUnidade" column="ID_IMOVEL_UNIDADE" />
+  </class>
+</hibernate-mapping>

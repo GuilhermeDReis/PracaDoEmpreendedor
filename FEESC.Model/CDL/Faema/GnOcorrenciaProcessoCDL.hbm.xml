@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnOcorrenciaProcessoCDL" table="FEESC.GN_OCORRENCIA_PROCESSO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_OCORRENCIA_PROCESSO</param>
+      </generator>
+    </id>
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscStatusFiscalizacaoCDL, FEESC.Model.CDL" name="FiscStatusFicalizacao" column="ID_FISC_STATUS_FICALIZACAO" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="Usuario" column="ID_USUARIO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ViPessoaTodasCDL, FEESC.Model.CDL" name="UsuarioPortal" column="ID_USUARIO_PORTAL" />
+    <property name="DataHoraInicio" column="DATA_HORA_INICIO" type="System.DateTime" />
+    <property name="DataHoraFim" column="DATA_HORA_FIM" type="System.DateTime" />
+    <property name="Observacao" column="OBSERVACAO" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="UsuarioDestino" column="ID_USUARIO_DESTINO" />
+    <many-to-one class="FEESC.Model.CDL.Integracao.GnSecretariaCDL, FEESC.Model.CDL" name="Secretaria" column="ID_SECRETARIA" />
+    <property name="HorasDecorridas" column="HORAS_DECORRIDAS" type="System.Int32" />
+  </class>
+</hibernate-mapping>

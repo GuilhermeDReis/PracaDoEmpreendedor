@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaCnaeProibidoCDL" table="FEESC.CA_CNAE_PROIBIDO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_CNAE_PROIBIDO</param>
+      </generator>
+    </id>
+    <property name="IdCnae" column="ID_CNAE" type="System.Int32" />
+    <property name="Motivo" column="MOTIVO" type="System.String" />
+  </class>
+</hibernate-mapping>

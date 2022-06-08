@@ -1,0 +1,39 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="QuadraFaceCDL" table="SIATUBLU.QUADRA_FACE" lazy="false" mutable="false">
+    <id name="Id" column="ID_QUADRA_FACE">
+      <generator class="assigned"/>
+    </id>
+    <many-to-one class="LogradouroCDL" name="Logradouro" column="ID_LOGRADOURO" />    
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="Lado" column="LADO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />    
+    <property name="StatusRecadastramento" column="STATUS_RECADASTRAMENTO" type="System.String" />
+    <property name="Cep" column="CEP" type="System.String" />
+    <property name="AcumuloMetrico" column="ACUMULO_METRICO" type="System.Int32" />
+    <property name="LarguraPasseio" column="LARGURA_PASSEIO" type="System.Int32" />
+    <property name="LarguraPistaRodagem" column="LARGURA_PISTA_RODAGEM" type="System.Int32" />
+    <property name="SentidoArco" column="SENTIDO_ARCO" type="System.Int32" />
+    <property name="LarguraVia" column="LARGURA_VIA" type="System.Int32" />
+    <property name="SentidoVia" column="SENTIDO_VIA" type="System.String" />
+    <property name="LarguraCanteiro" column="LARGURA_CANTEIRO" type="System.Int32" />
+    <property name="VlrPlanta" column="VLR_PLANTA" type="System.Int32" />
+    <property name="HierarquiaVias" column="HIERARQUIA_VIAS" type="System.Int32" />
+    <many-to-one class="BairroCDL" name="BairroEsquerda" column="ID_BAIRRO_ESQUERDA" />
+    <many-to-one class="BairroCDL" name="BairroDireita" column="ID_BAIRRO_DIREITA" />
+    <property name="CepDireita" column="CEP_DIREITA" type="System.Int32" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <property name="CepEsquerda" column="CEP_ESQUERDA" type="System.Int32" />
+    <property name="LarguraPasseioEsquerda" column="LARGURA_PASSEIO_ESQUERDA" type="System.Int32" />
+    <property name="LarguraPasseioDireita" column="LARGURA_PASSEIO_DIREITA" type="System.Int32" />        
+    <property name="SetorCalculo" column="SETOR_CALCULO" type="System.String" />
+    <property name="NumeroFace" column="NUMERO_FACE" type="System.Int32" />
+    <property name="LogMetrica" column="LOG_METRICA" type="System.String" />
+    <property name="NumeroInicio" column="NUMERO_INICIO" type="System.Int32" />
+    <property name="NumeroFim" column="NUMERO_FIM" type="System.Int32" />
+    <property name="Localizacao" column="LOCALIZACAO" type="System.String" />
+    <property name="Assimetria" column="ASSIMETRIA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="IdUsuarioAlteracao" column="ID_USUARIO_ALTERACAO" type="System.Int32" />
+    <property name="DataAlteracao" column="DATA_ALTERACAO" type="System.DateTime" />
+    <property name="ObservacaoInterna" column="OBSERVACAO_INTERNA" type="System.String" />
+    <property name="VariavelConformeProjeto" column="VARIAVEL_CONFORME_PROJETO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

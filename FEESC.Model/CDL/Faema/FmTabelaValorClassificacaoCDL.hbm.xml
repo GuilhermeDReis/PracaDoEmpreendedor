@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmTabelaValorClassificacaoCDL" table="FEESC.FM_TABELA_VALOR_CLASSIFICACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_TABELA_VALOR_CLASSIF</param>
+      </generator>
+    </id>
+    <many-to-one class="GnClassificacaoCDL" name="Classificacao" column="ID_CLASSIFICACAO" />
+    <property name="ValorBase" column="VALOR_BASE" type="System.Double" />
+    <property name="ValorUnitario" column="VALOR_UNITARIO" type="System.Double" />
+    <property name="ValorInicialUnidade" column="VALOR_INICIAL_UNIDADE" type="System.Int32" />
+    <property name="ValorFinalUnidade" column="VALOR_FINAL_UNIDADE" type="System.Int32" />
+  </class>
+</hibernate-mapping>

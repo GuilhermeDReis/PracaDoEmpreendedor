@@ -1,0 +1,18 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsDocProcessoUploadSemArquivoCDL" table="FEESC.VS_DOC_PROCESSO_UPLOAD" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_DOC_PROCESSO_UPLOAD</param>
+      </generator>
+    </id>
+    <property name="Id_doc_processo" column="ID_DOC_PROCESSO" type="System.Int32" />
+    <property name="Deferido" column="DEFERIDO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Id_usuario_upload" column="ID_USUARIO_UPLOAD" type="System.Int32" />
+    <property name="Id_usuario_deferimento" column="ID_USUARIO_DEFERIMENTO" type="System.Int32" />
+    <property name="Id_arquivoCmsdk" column="ID_ARQUIVO_CMSDK" type="System.Int32" not-null="false" />
+    <property name="Id_pessoa_upload" column="ID_PESSOA_UPLOAD" type="System.Int32" />
+    <property name="Descricao_deferido" column="DESCRICAO_DEFERIDO" type="System.String" />
+    <property name="Data_deferimento" column="DATA_DEFERIMENTO" type="System.DateTime" />
+    <property name="Data_recebimento" column="DATA_RECEBIMENTO" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

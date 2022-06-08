@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaCriterioCondicaoCDL" table="FEESC.CA_CRITERIO_CONDICAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CACRICO</param>
+      </generator>
+    </id>
+    <many-to-one class="CaCriterioCDL" name="Criterio" column="ID_CRITERIO" />
+    <many-to-one class="CaCondicaoCDL" name="Condicao" column="ID_CONDICAO" />    
+  </class>
+</hibernate-mapping>

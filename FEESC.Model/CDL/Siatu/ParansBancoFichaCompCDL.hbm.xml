@@ -1,0 +1,22 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ParansBancoFichaCompCDL" table="SIATUBLU.PARANS_BANCO_FICHA_COMP" lazy="false">
+    <id name="Id" column="ID_PARANS_BANCO_FICHA_COMP" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <many-to-one class="TributoCDL" name="Tributo" column="ID_TRIBUTO" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <many-to-one class="BancoCDL" name="Banco" column="ID_BANCO" />
+    <property name="CodCedente" column="COD_CEDENTE" type="System.Int32" />
+    <property name="Agencia" column="AGENCIA" type="System.Int32" />
+    <property name="InstrucaoGuia" column="INSTRUCAO_GUIA" type="System.String" />
+    <property name="ObservacaoGuia" column="OBSERVACAO_GUIA" type="System.String" />
+    <property name="TipoCobranca" column="TIPO_COBRANCA" type="System.Int32" />
+    <property name="DescricaoCedente" column="DESCRICAO_CEDENTE" type="System.String" />
+    <property name="SiglaTipoCobranca" column="SIGLA_TIPO_COBRANCA" type="System.String" />
+    <property name="CodMoeda" column="COD_MOEDA" type="System.Int32" />
+    <property name="DescricaoMoeda" column="DESCRICAO_MOEDA" type="System.String" />
+    <property name="AgenciaCodCedente" column="AGENCIA_COD_CEDENTE" type="System.String" />
+    <property name="EspecieDoc" column="ESPECIE_DOC" type="System.String" />
+    <property name="LocalPagamento" column="LOCAL_PAGAMENTO" type="System.String" />
+  </class>
+</hibernate-mapping>

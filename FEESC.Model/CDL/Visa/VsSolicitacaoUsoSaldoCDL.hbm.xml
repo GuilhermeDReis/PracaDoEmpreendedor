@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsSolicitacaoUsoSaldoCDL" table="FEESC.VS_SOLICITACAO_USO_SALDO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_SOLICITACAO_USO_SALDO</param>
+      </generator>
+    </id>
+    <many-to-one class="AlvaraSanitarioCDL" name="AlvaraSanitario" column="ID_ALVARA_SANITARIO" />
+    <many-to-one class="LicencaTransporteCDL" name="LicencaTransporte" column="ID_LICENCA_TRANSPORTE" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework" name="Usuario" column="ID_USUARIO" />
+    <property name="Parecer" column="PARECER" type="System.String" />
+    <property name="DataParecer" column="DATA_PARECER" type="System.DateTime" />
+    <property name="Status" column="STATUS" type="PersistentEnumStatusSolicitacaoUsoSaldo" />
+  </class>
+</hibernate-mapping>

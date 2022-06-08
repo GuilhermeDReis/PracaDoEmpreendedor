@@ -1,0 +1,25 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas.Geral" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaGabaritoRuaCDL" table="FEESC.CA_GABARITO_RUA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_GABARITO_RUA</param>
+      </generator>
+    </id>
+    <property name="CodigoLogradouro" column="CODIGO_LOGRADOURO" type="System.Int32" />
+    <property name="TipoLogradouro" column="TIPO_LOGRADOURO" type="System.String" />
+    <property name="DescricaoLogradouro" column="DESCRICAO_LOGRADOURO" type="System.String" />
+    <property name="NumeroInicio" column="NUMERO_INICIO" type="System.Int32" />
+    <property name="NumeroFim" column="NUMERO_FIM" type="System.Int32" />
+    <property name="Localizacao" column="LOCALIZACAO" type="System.String" />
+    <property name="Largura" column="LARGURA" type="System.Double" />
+    <property name="PasseioEsquerdo" column="PASSEIO_ESQUERDO" type="System.Double" />
+    <property name="Pista" column="PISTA" type="System.Double" />
+    <property name="PasseioDireito" column="PASSEIO_DIREITO" type="System.Double" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <property name="Variavel" column="VARIAVEL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="VariavelConformeProjeto" column="variavel_conforme_projeto" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="DataAlteracao" column="DATA_ALTERACAO"/>
+    <property name="ObservacaoInterna" column="OBSERVACAO_INTERNA"/>    
+    <many-to-one name="UsuarioAlteracao" column="ID_USUARIO_ALTERACAO" class="FEESC.Framework.CDL.SisUsuarioCDL"></many-to-one>    
+  </class>
+</hibernate-mapping>

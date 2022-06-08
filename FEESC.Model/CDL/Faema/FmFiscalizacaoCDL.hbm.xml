@@ -1,0 +1,29 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmFiscalizacaoCDL" table="FEESC.FM_FISCALIZACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_FISCALIZACAO</param>
+      </generator>
+    </id>
+    <property name="DataCriacao" column="DATA_CRIACAO" />
+    <!--<many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" fetch="select" lazy="false"/>-->
+    <property name="IdGnProcesso" column="ID_GN_PROCESSO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscStatusFiscalizacaoCDL, FEESC.Model.CDL" name="SwFiscStatusFisc" column="ID_SW_FISC_STATUS_FISC" fetch="select" lazy="false"/>
+    <property name="CoordGeoLt" column="COORD_GEO_LT" />
+    <property name="CoordGeoLg" column="COORD_GEO_LG" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.BairroCDL, FEESC.Model.CDL" name="Bairro" column="ID_BAIRRO" fetch="select" lazy="false"/>
+    <many-to-one class="FEESC.Model.CDL.Siatu.LogradouroCDL, FEESC.Model.CDL"  name="Logradouro" column="ID_LOGRADOURO" fetch="select" lazy="false"/>   
+    <property name="Numero" column="NUMERO" />
+    <property name="Cep" column="CEP" />
+    <property name="Endereco" column="ENDERECO" />
+    <property name="Mes" column="MES" />
+    <property name="Ano" column="ANO" />
+
+    <bag name="Ocorrencias" table="FM_FISC_OCORRENCIA" fetch="select" lazy="false">
+      <key column="ID_FM_FISCALIZACAO" />
+      <one-to-many class="FmFiscOcorrenciaCDL"/>
+    </bag>
+    <property name="IndRetorno" column="IND_RETORNO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Visa.ViPessoaPfPjSiatuCDL, FEESC.Model.CDL" name="PessoaFiscalizada" column="ID_PESSOA_FISCALIZADA" fetch="select" lazy="false"/>    
+  </class>
+</hibernate-mapping>

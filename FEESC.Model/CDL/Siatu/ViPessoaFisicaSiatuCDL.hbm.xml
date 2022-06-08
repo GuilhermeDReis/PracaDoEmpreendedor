@@ -1,0 +1,27 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViPessoaFisicaSiatuCDL" table="VI_PESSOA_FISICA_SIATU" lazy="false" mutable="false">
+    <id name="Id" column="ID_PESSOA">
+      <generator class="assigned"/>
+    </id>
+    <property name="CpfCnpj" column="CPF_CNPJ" />    
+    <property name="RazaoSocial" column="RAZAO_SOCIAL" />
+    <property name="Numero" column="NUMERO" />
+    <property name="Complemento" column="COMPLEMENTO" />
+    <property name="CxPostal" column="CX_POSTAL" />    
+    <property name="Cep" column="CEP" />    
+    <property name="Email" column="EMAIL"/>
+    <property name="Telefone" column="TELEFONE" />
+    <property name="IdEstado" column="ID_ESTADO" />
+    <property name="IdMunicipio" column="ID_MUNICIPIO" />
+    <property name="IdLogradouro" column="ID_LOGRADOURO" />
+    <property name="IdBairro" column="ID_Bairro" />
+    <property name="NomeMae" column="NOME_MAE"/>
+    <property name="Rg" column="RG" />
+    <property name="DataNasc" column="DATA_NASC" />
+    <property name="CpfCnpjPesquisa" column="CPF_CNPJ_PESQUISA" />
+    <property name="Logradouro" column="LOGRADOURO" />
+    <property name="NumLograd" column="NUM_LOGRAD" />
+    <property name="Bairro" column="BAIRRO" />
+    <property name="CepLograd" column="CEP_LOGRAD" />    
+  </class>  
+</hibernate-mapping>

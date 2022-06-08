@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmParecerDespachoCDL" table="FEESC.FM_PARECER_DESPACHO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">sq_fm_parecer_despacho</param>
+      </generator>
+    </id>
+    <property name="Texto" column="TEXTO" type="AnsiString" />
+    <property name="DataDespacho" column="DATA_DESPACHO" />
+    <property name="Deferido" column="DEFERIDO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Faema.GnLicencaImovelCDL, FEESC.Model.CDL" name="ParecerTecnico" column="ID_LICENCA_IMOVEL" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL" name="Usuario" column="ID_USUARIO" />
+  </class>
+</hibernate-mapping>

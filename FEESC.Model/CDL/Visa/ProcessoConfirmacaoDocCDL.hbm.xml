@@ -1,0 +1,29 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Visa"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProcessoConfirmacaoDocCDL"
+         table="FEESC.VI_VS_PROCCONFIRMACAODOC" lazy="false" mutable="false">
+    <id name="IdProcesso" column="ID_PROCESSO">
+      <generator class="assigned"/>
+    </id>
+    <property name="TipoFiscalizacao" column="TIPO_FISC" />
+    <property name="IdPessoa" column="ID_PESSOA" />
+    <property name="IdImovelUnidade" column="ID_IMOVEL_UNIDADE" />
+    <property name="NumProcesso" column="NUM_PROCESSO" />
+    <property name="Numero" column="NUMERO" />
+    <property name="Exercicio" column="EXERCICIO" />
+    <property name="TipoProcesso" column="TIPO_PROCESSO" />
+    <property name="CpfCnpj" column="CPF_CNPJ" />
+    <property name="RazaoSocial" column="NOME" />
+    <property name="NomeFantasia" column="NOME_FANTASIA" />
+    <property name="IdAlvaraSanitario" column="ID_ALVARA_SANITARIO" />
+    <property name="IdLicencaTransporte" column="ID_LICENCA_TRANSPORTE" />
+    <property name="DataPeticao" column="DATA_PETICAO" />
+    <property name="Endereco" column="ENDERECO" />
+    <property name="CEP" column="CEP" />
+    <property name="DataRetorno" column="DATA_RETORNO" />
+    <property name="IdFiscalizacao" column="ID_FISCALIZACAO" />
+    <property name="NomeDepartamento" column="NOME_DEPARTAMENTO" />
+    <property name="CodigoDepartamento" column="CODIGO_DEPARTAMENTO" />    
+  </class>
+</hibernate-mapping>

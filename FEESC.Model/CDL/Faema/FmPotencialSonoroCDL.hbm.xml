@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmPotencialSonoroCDL" table="FEESC.FM_POTENCIAL_SONORO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_POTENCIAL_SONORO</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <bag name="ListaPorte" generic="true" inverse="true" lazy="true" table="ca_zona_pot_sonoro">
+      <key column="id_potencial_sonoro"></key>
+      <many-to-many class="FEESC.Model.CDL.Cartografia.Consultas.CaPorteCDL" column="id_porte"></many-to-many>
+    </bag>
+  </class>
+</hibernate-mapping>

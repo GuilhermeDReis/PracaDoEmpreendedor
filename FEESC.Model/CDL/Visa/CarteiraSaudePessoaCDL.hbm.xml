@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CarteiraSaudePessoaCDL" table="VS_CARTEIRA_SAUDE_PESSOA" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSCASP</param>
+      </generator>
+    </id>    
+    <property name="DataEmissao" column="DATA_EMISSAO" />
+    <property name="IdPessoa" column="ID_PF_SIATU" />
+    <property name="Situacao" column="SITUACAO" />
+  </class>
+</hibernate-mapping>

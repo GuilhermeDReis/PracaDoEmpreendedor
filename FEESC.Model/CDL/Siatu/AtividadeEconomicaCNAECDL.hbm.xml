@@ -1,0 +1,21 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="AtividadeEconomicaCNAECDL" table="siatublu.ATIVIDADE_ECONOMICA_CNAE" lazy="false">
+		<id name="Id" column="ID_ATIVIDADE_ECONOMICA_CNAE">
+      <generator class="assigned"/>
+    </id>    
+    <property name="Descricao" column="DESCRICAO" />
+    <property name="Codigo" column="CODIGO" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+   
+    <bag name="AtivCnaeFiscalizServico" table="SIATUBLU.ATIV_CNAE_FISCALIZ_SERVICO" cascade="all">
+      <key column="ID_ATIVIDADE_ECONOMICA_CNAE" foreign-key="ID_ATIVIDADE_ECONOMICA_CNAE" />
+      <one-to-many class="FEESC.Model.CDL.Siatu.AtivCnaeFiscalizServicoCDL, FEESC.Model.CDL " />
+    </bag>
+  
+    <bag name="Atos" table="FEESC.VS_ATO" cascade="all">
+			<key column="ID_ATIVIDADE_ECONOMICA_CNAE" foreign-key="ID_ATIVIDADE_ECONOMICA_CNAE" />
+			<one-to-many class="FEESC.Model.CDL.Visa.AtoCDL, FEESC.Model.CDL " />
+		</bag>
+    
+	</class>
+</hibernate-mapping>

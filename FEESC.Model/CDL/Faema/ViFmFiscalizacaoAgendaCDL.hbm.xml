@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Faema"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViFmFiscalizacaoAgendaCDL"
+         table="FEESC.VI_FM_FISCALIZACAO_AGENDA" lazy="false" mutable="false" >
+    <id name="Id" column="CONTADOR">
+      <generator class="assigned" />
+    </id>    
+    <property name="IdFiscalizacao" column="ID"/>
+    <property name="IdSisUsuTecnico" column="ID_SIS_USU_TECNICO"/>
+    <property name="IdSisUsuCoordenador" column="ID_SIS_USU_COORDENADOR"/>
+    <property name="IdDeterminacao" column="ID_DETERMINACAO"/>
+    <property name="IdOcorrencia" column="ID_OCORRENCIA"/>
+    <property name="Retorno" column="RETORNO"/>
+
+  </class>
+</hibernate-mapping>

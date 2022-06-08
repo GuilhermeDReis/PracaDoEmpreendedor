@@ -1,0 +1,13 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="ViEnderecoExtensoCDL" table="siatublu.VI_ENDERECO_EXTENSO" lazy="false" mutable="false">
+		<id name="Id" column="ID_ENDERECO">
+			<generator class="assigned"/>
+		</id>
+		<property name="EnderecoComplemento" column="LINHA01" />
+		<property name="BairroCep" column="LINHA02" />
+		<property name="MunicipioEstado" column="LINHA03" />
+		<property name="Bairro" column="BAIRRO" />
+		<property name="Cep" column="CEP" />    
+    
+  </class>
+</hibernate-mapping>

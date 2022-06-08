@@ -1,0 +1,20 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmConfiguracoesLicencaCDL" table="FEESC.FM_CONFIGURACOES_LICENCA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_CONFIGURACOES_LICENCA</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="Lo" column="ID_LO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="Li" column="ID_LI" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="Lp" column="ID_LP" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="Lpli" column="ID_LPLI" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="Lilo" column="ID_LILO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="Lplilo" column="ID_LPLILO" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="Aua" column="ID_AUA" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="Disp" column="ID_DISPLICENCA" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="CTA" column="CTA" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="DCTA" column="DCTA" />
+	<many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="AlvConstrucao" column="ID_ALVARA_CONSTRUCAO" />
+  </class>
+</hibernate-mapping>

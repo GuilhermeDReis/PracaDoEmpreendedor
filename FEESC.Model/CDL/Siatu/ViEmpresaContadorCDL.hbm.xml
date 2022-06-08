@@ -1,0 +1,18 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViEmpresaContadorCDL" table="siatublu.VI_EMPRESA_CONTADOR" lazy="false" mutable="false">
+    <id name="Id" column="ID_PESSOA">
+      <generator class="assigned"/>
+    </id>
+    <property name="Nome" column="NOME" />
+    <property name="CpfCnpj" column="CPF_CNPJ" />
+    <property name="CpfCnpjFormatado" column="CPF_CNPJ_FORMATADO" />
+    <property name="Cmc" column="CMC" />
+    <property name="Tipo" column="TIPO" />
+    <property name="Situacao" column="SITUACAO" />
+    <property name="IdPessoaSituacaoAlvara" column="ID_PESSOA_SITUACAO_ALVARA" />
+    <property name="IdPessoaContador" column="ID_PESSOA_CONTADOR" />
+    <many-to-one name="EnderecoFisico" class="FEESC.Model.CDL.Siatu.ViEnderecoCDL" column="ID_ENDERECO_FISICO" not-found="ignore"/>
+    <many-to-one name="EnderecoCorrespondencia" class="FEESC.Model.CDL.Siatu.ViEnderecoCDL" column="ID_ENDERECO_CORRESPONDENCIA" not-found="ignore"/>
+    <property name="RevaliadoAlvExercicio" column="REVALIDADO_ALV_EXERCICIO" />
+   </class> 
+</hibernate-mapping>

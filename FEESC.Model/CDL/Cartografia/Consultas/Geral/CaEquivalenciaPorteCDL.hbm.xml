@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas.Geral" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaEquivalenciaPorteCDL" table="FEESC.CA_EQUIVALENCIA_PORTE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_EQUIVALENCIA_PORTE</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaPorteCDL" name="Porte" column="ID_PORTE" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaPorteCDL" name="PorteEquivalente" column="ID_PORTE_EQUIVALENTE" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaTipoConsultaImobCDL" name="TipoConsulta" column="ID_TIPO_CONSULTA" />
+  </class>
+</hibernate-mapping>

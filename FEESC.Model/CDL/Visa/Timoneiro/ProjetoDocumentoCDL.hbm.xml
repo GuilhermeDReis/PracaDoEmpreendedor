@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa.Timoneiro" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProjetoDocumentoCDL" table="TIMONEIRO.PROJETO_DOCUMENTO" lazy="false">
+    <id name="Id" column="ID_PROJETO_DOCUMENTO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_PROJETO_DOCUMENTO</param>
+      </generator>
+    </id>
+    <many-to-one class="ProjetoCDL" name="Projeto" column="ID_PROJETO" />
+    <many-to-one class="SigTipoDocumentoCDL" name="SigTipoDocumento" column="ID_SIG_TIPO_DOCUMENTO" />
+    <property name="DescricaoDocumento" column="DESCRICAO_DOCUMENTO" type="System.String" />
+    <property name="Documento" column="DOCUMENTO" />
+    <property name="FileName" column="FILE_NAME" type="System.String" />
+  </class>
+</hibernate-mapping>

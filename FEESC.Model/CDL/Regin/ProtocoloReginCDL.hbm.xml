@@ -1,0 +1,14 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Regin" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProtocoloReginCDL" table="FEESC.PROTOCOLO_REGIN" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_PROTOCOLO_REGIN</param>
+      </generator>
+    </id>
+    <property name="Numero" column="NUMERO" />
+    <property name="Funcao" column="FUNCAO" type="PersistentEnumFuncaoProtocolo" />
+    <property name="DataRecebimento" column="DATA_RECEBIMENTO" />
+    <property name="XML" column="XML" type="AnsiString" />
+    <property name="Situacao" column="SITUACAO" type="PersistentEnumSituacaoProtocolo" />
+  </class>
+</hibernate-mapping>

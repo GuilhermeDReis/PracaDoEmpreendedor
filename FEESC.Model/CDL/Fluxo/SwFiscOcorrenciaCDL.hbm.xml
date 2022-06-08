@@ -1,0 +1,24 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Fluxo"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscOcorrenciaCDL" table="FEESC.SW_FISC_OCORRENCIA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_FISC_OCORRENCIA</param>
+      </generator>
+    </id>
+    <many-to-one class="SwFiscFiscalizacaoCDL" name="Fiscalizacao" column="ID_FISCALIZACAO" />
+    <many-to-one class="SwFiscTipoOcorrenciaCDL" name="TipoOcorrencia" column="ID_TIPO_OCORRENCIA" />
+    <property name="DataCriacao" column="DATA_CRIACAO" type="System.DateTime" />
+    <property name="DataFiscalizacao" column="DATA_FISCALIZACAO" type="System.DateTime" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <bag name="Notificacoes"  inverse="true" lazy="true" generic="true" order-by="Id desc" >
+      <key column="ID_FISC_OCORRENCIA"/>
+      <one-to-many class="SwFiscNotificacaoCDL" not-found="ignore" />
+    </bag>
+    <bag name="Fiscais"  inverse="true" lazy="true" generic="true" >
+      <key column="ID_OCORRENCIA"/>
+      <one-to-many class="SwFiscFiscalOcorrenciaCDL" not-found="ignore" />
+    </bag>
+  </class>
+</hibernate-mapping>

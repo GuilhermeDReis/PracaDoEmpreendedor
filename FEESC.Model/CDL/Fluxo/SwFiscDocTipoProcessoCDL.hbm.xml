@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Fluxo" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscDocTipoProcessoCDL" table="FEESC.SW_FISC_DOC_TIPO_PROCESSO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_FISC_DOC_TIPO_PROCESSO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Visa.DocumentoCDL, FEESC.Model.CDL" name="Documento" column="ID_DOCUMENTO" />
+    <many-to-one class="SwFiscTipoProcessoCDL" name="TipoProcesso" column="ID_TIPO_PROCESSO" />
+    <many-to-one class="FEESC.Model.CDL.Faema.FmModalidadeProcessoCDL, FEESC.Model.CDL" name="FmModalidadeProcesso" column="ID_FM_MODALIDADE_PROCESSO" />
+    <property name="Fase" column="ID_FASE_DOCUMENTO" />
+    <property name="Obrigatorio" column="OBRIGATORIO" type="System.Char" />
+  </class>
+</hibernate-mapping>

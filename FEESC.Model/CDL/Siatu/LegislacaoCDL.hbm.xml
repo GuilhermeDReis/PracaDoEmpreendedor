@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LegislacaoCDL" table="SIATUBLU.LEGISLACAO" lazy="false">
+    <id name="Id" column="ID_LEGISLACAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_LEGISLACAO</param>
+      </generator>
+    </id>
+    <property name="Numero" column="NUMERO" type="System.String" />
+    <property name="DataLegislacao" column="DATA_LEGISLACAO" type="System.DateTime" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="EmVigor" column="EM_VIGOR" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Legislacao" column="LEGISLACAO" type="System.String" />    
+  </class>
+</hibernate-mapping>

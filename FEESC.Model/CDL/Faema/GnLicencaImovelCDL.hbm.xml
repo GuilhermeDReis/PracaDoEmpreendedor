@@ -1,0 +1,26 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnLicencaImovelCDL" table="FEESC.GN_LICENCA_IMOVEL" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_LICENCA_IMOVEL</param>
+      </generator>
+    </id>    
+    <many-to-one class="FEESC.Model.CDL.Visa.ViPessoaPfPjSiatuCDL, FEESC.Model.CDL" name="Pessoa" column="ID_PESSOA" fetch="select" />
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" fetch="select"/>
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="SwFiscTipoProcesso" column="ID_SW_FISC_TIPO_PROCESSO" fetch="select"/>
+    <property name="DataCriacao" column="DATA_CRIACAO" type="System.DateTime" />
+    <property name="Hash" column="HASH" type="System.String" />
+    <property name="SaltNumber" column="SALT_NUMBER" type="System.String" />
+    <property name="IdTipoAlvara" column="ID_TIPO_ALVARA" />
+    <property name="IdArquivo" column="ID_ARQUIVO" type="System.Int32" />
+    <many-to-one class="GnProcessoCDL" name="GnProcessoRenovacao" column="ID_GN_PROCESSO_RENOVACAO" fetch="select"/>
+    <property name="Validade" column="VALIDADE" type="System.DateTime" />
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="IdImovel" column="ID_IMOVEL"/>
+    <many-to-one class="FmTipoParecerCDL" name="TipoParecer" column="ID_TIPO_PARECER" fetch="select"/>
+    <property name="OperacaoLicenca" column="OPERACAO_LICENCA"/>
+    <property name="DataEntrega" column="DATA_ENTREGA" type="System.DateTime" />
+    <property name="DataLiberacao" column="DATA_LIBERACAO" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

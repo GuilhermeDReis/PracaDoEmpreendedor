@@ -1,0 +1,50 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas.Construir" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaConsultaConstruirCDL" table="FEESC.CA_CONSULTA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_CONSULTA</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaTipoConsultaImobCDL" name="TipoConsultaImob" column="ID_TIPO_CONSULTA_IMOB" fetch="select"/>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaConsultaLocalizacaoCDL" name="Localizacao" column="ID_LOCALIZACAO" fetch="select"/>
+    <many-to-one class="FEESC.Model.CDL.Siatu.LancamentoCDL" column="ID_LANCAMENTO" name="Lancamento" fetch="select"/>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaSituacaoCDL" column="ID_SITUACAO" name="Situacao" fetch="select"/>
+
+    <property name="IdPessoa" column="ID_PESSOA" type="System.Int32" />
+    <property name="IdPessoaContador" column="ID_CONTADOR" type="System.Int32" />
+
+    <property name="NumeroConsulta" column="NUMERO_CONSULTA" type="System.String" />
+    <property name="ImagemMapa" column="MAPA"/>
+    <property name="Hash" column="Hash" type="System.String" />
+    <property name="DataConsulta" column="DATA_CONSULTA" type="System.DateTime" />
+    <property name="DataValidade" column="DATA_VALIDADE" type="System.DateTime" />
+    <property name="TipoConsultaFaema" column="tipo_consulta_faema" type="PersistentEnumTipoConsultaFAEMA"></property>
+    
+    <property name="TipoConsultaConstruir" column="tipo_consulta_construir" type="PersistentEnumTipoConsultaConstruir"></property>
+    
+    <property name="Finalizada" column="FINALIZADA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+
+
+    <bag name="AtividadesSeplan" table="CA_CONSULTA_ATIV_SEPLAN" inverse="true" fetch="select" lazy="true" >
+      <key column="ID_CONSULTA" />
+      <one-to-many class="FEESC.Model.CDL.Cartografia.Consultas.Construir.CaConsultaConstruirUsoSeplanCDL" />
+    </bag>
+
+    <bag name="AtividadesFaema" table="CA_CONSULTA_ATIV_FAEMA" inverse="true" fetch="select" lazy="true">
+      <key column="ID_CONSULTA"/>
+      <one-to-many class="FEESC.Model.CDL.Cartografia.Consultas.Construir.CaConsultaConstruirAtivFaemaCDL" />
+    </bag>
+
+    <bag name="AtividadesVisa" table="CA_CONSULTA_ATIV_VISA" inverse="true" fetch="select" lazy="true">
+      <key column="ID_CONSULTA"/>
+      <one-to-many class="FEESC.Model.CDL.Cartografia.Consultas.Construir.CaConsultaConstruirAtivVisaCDL" />
+    </bag>
+
+    <bag name="AtividadesSim" table="CA_CONSULTA_ATIV_SIM" inverse="true" fetch="select" lazy="true">
+      <key column="ID_CONSULTA"/>
+      <one-to-many class="FEESC.Model.CDL.Cartografia.Consultas.Construir.CaConsultaConstruirAtivSimCDL" />
+    </bag>
+    
+
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,30 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProcessoUnidadeCDL" table="SIATUBLU.PROCESSO_UNIDADE" lazy="false">
+    <id name="Id" column="ID_PROCESSO_UNIDADE" type="System.Int32">
+      <generator class="native">
+        <param name="sequence"> SIATUBLU.SQ_PROCESSO_UNIDADE</param>
+      </generator>
+    </id>
+    <property name="ImovelTipologia" column="ID_IMOVEL_TIPOLOGIA" />
+    <property name="ImovelTipoUso" column="ID_IMOVEL_TIPO_USO" />
+    <property name="AreaReal" column="AREA_REAL"  />
+    <property name="QtdUnidAval" column="QTD_UNID_AVAL" />
+    <property name="IdImovel" column="ID_IMOVEL"/>
+    <property name="IdCaractSubitConstrucao" column="ID_CARACT_SUBIT_CONSTRUCAO" type="System.Int32" />
+    <property name="IdCaractSubitCobertura" column="ID_CARACT_SUBIT_COBERTURA" type="System.Int32" />
+    <property name="IdCaractSubitsubConstrucao" column="ID_CARACT_SUBITSUB_CONSTRUCAO" type="System.Int32" />
+    <property name="IdCaractSubitsubCobertura" column="ID_CARACT_SUBITSUB_COBERTURA" type="System.Int32" />
+    <many-to-one class="ProcessoCDL" name="Processo" column="ID_PROCESSO" fetch="select" />
+    <property name="IdImovelTipoUsoSubitem" column="ID_IMOVEL_TIPO_USO_SUBITEM" type="System.Int32" />
+    <many-to-one class="ProcessoPisoCDL" name="ProcessoPiso" column="ID_PROCESSO_PISO" fetch="select" />
+    <property name="NumeroUnidade" column="NUMERO_UNIDADE" type="System.Int32" />
+    <property name="SituacaoAvaliacao" column="SITUACAO_AVALIACAO" />
+
+    <property name="IdCaractSubitemMaterial" column="ID_CARACT_SUBITEM_MATERIAL" type="System.Int32" />
+    <property name="IdCaractSubitemEstrutura" column="ID_CARACT_SUBITEM_ESTRUTURA" type="System.Int32" />
+    <property name="IdCaractSubitemRevestimento" column="ID_CARACT_SUBITEM_REVESTIM" type="System.Int32" />
+    <property name="IdCaractSubitemPintura" column="ID_CARACT_SUBITEM_PINTURA" type="System.Int32" />
+    <property name="IdCaractSubitemEsquadrias" column="ID_CARACT_SUBITEM_ESQUADRIAS" type="System.Int32" />
+    <property name="IdImovelPatrimonio" column="ID_IMOVEL_PATRIMONIO" type="System.Int32"/>
+  </class>
+</hibernate-mapping>

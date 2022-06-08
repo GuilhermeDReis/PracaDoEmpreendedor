@@ -1,0 +1,26 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema.Termo" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmTermoCDL" table="FEESC.FM_TERMO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_FM_TERMO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Siatu.PessoaCDL" name="Pessoa" column="ID_PESSOA" />
+    <many-to-one class="FmTermoMotivoCDL" name="FmTermoMotivo" column="ID_FM_TERMO_MOTIVO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.EnderecoCDL" name="Endereco" column="ID_ENDERECO" />
+    <property name="NumTermo" column="NUM_TERMO" type="System.Int32" />
+    <property name="DataCriacao" column="DATA_CRICAO" type="System.DateTime" />
+    <property name="DataAssinatura" column="DATA_ASSINATURA" type="System.DateTime" />
+    <property name="ValorTermo" column="VALOR_TERMO" type="System.Double" />
+    <property name="Observacao" column="OBSERVACAO" type="AnsiString" />
+    <property name="CumpriuChar" column="CUMPRIU" type="System.Char" />
+    <property name="NumDias" column="NUM_DIAS" type="System.Int32" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.UsuarioCDL" name="UsuarioCriacao" column="ID_USUARIO_CRIACAO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.UsuarioCDL" name="UsuarioCumpriu" column="ID_USUARIO_CUMPRIU" />
+    <property name="DataHoraCumpriu" column="DATA_HORA_CUMPRIU" type="System.DateTime" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.LancamentoCDL" name="Lancamento" column="ID_LANCAMENTO" />
+    <property name="DataCadastro" column="DATA_CADASTRO" type="System.DateTime" />
+    <property name="CanceladoChar" column="CANCELADO" type="System.Char"></property>
+    <property name="JustificativaCancelamento" column="JUSTIFICATIVA_CANCELAMENTO" type="System.String"></property>
+  </class>
+</hibernate-mapping>

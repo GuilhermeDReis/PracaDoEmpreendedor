@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfTituloCDL" table="SIATUBLU.IF_TITULO" lazy="false">
+    <id name="Id" column="ID_IF_TITULO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_IF_TITULO</param>
+      </generator>
+    </id>
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="EhTarifaObrigatoria" column="EH_TARIFA_OBRIGATORIA" type="System.String" />
+  </class>
+</hibernate-mapping>

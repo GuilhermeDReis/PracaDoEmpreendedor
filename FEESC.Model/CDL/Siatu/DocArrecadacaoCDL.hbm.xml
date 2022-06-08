@@ -1,0 +1,33 @@
+<hibernate-mapping assembly="FEESC.Model"
+                   namespace="FEESC.Model.CDL.Siatu"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FEESC.Model.CDL.Siatu.DocArrecadacaoCDL" table="SIATUBLU.VI_DOC_ARRECADACAO" 
+         lazy="false" mutable="false">
+    <id name="Id" column="ID_DOC_ARRECADACAO" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="Modalidade" column="MODALIDADE" type="System.Int32" />
+    <property name="NroDocumento" column="NRO_DOCUMENTO" type="System.Int32" />
+    <property name="DataProcessamento" column="DATA_PROCESSAMENTO" type="System.DateTime" />    
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <property name="DataVencimento" column="DATA_VENCIMENTO" type="System.DateTime" />    
+    <property name="NumeroControle" column="NUMERO_CONTROLE" type="System.String" />
+    <property name="CodigoBarras" column="CODIGO_BARRAS" type="System.String" />
+    <property name="CodigoBarrasSemDv" column="CODIGO_BARRAS_SEM_DV" type="System.String" />
+    <property name="NumeroDocumentoBoleto" column="NUMERO_DOCUMENTO_BOLETO" type="System.String" />
+    <property name="LinhaDigitavel" column="LINHA_DIGITAVEL" type="System.String" />
+    <property name="JurosPre" column="JUROS_PRE" type="System.Double" />       
+    <property name="MultaPre" column="MULTA_PRE" type="System.Double" />    
+    <property name="VlrPrincipal" column="VALOR_PRINCIPAL" type="System.Double" />
+    <property name="Desconto" column="DESCONTO" type="System.Double" />
+    <property name="CorrecaoPre" column="CORRECAO_PRE" type="System.Double" />
+    <property name="VlrTotal" column="VALOR_TOTAL" type="System.Double" />
+    <property name="Guia" column="ID_GUIA" />
+    <property name="Usuario" column="ID_USUARIO" />
+    <property name="ObsDocArrecadacao" column="OBS_DOC_ARRECADACAO" />
+    <property name="DocArrecadacaoOrigem" column="ID_DOC_ARRECADACAO_ORIGEM" />
+    <many-to-one class="ViPessoaTodasCDL" name="Pessoa" column="ID_PESSOA" fetch="select" />    
+    <property name="IdImovel" column="ID_IMOVEL" />
+  </class>
+</hibernate-mapping>

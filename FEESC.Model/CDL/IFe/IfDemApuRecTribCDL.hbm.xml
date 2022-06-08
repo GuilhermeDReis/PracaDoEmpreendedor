@@ -1,0 +1,19 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfDemApuRecTribCDL" table="SIATUBLU.IF_DEM_APU_REC_TRIB" lazy="false">
+    <id name="Id" column="ID_IF_DEM_APU_REC_TRIB" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_DEM_APU_REC_TRIB</param>
+      </generator>
+    </id>
+    <property name="CodDepe" column="COD_DEPE" type="System.String" />
+    <many-to-one class="IfPgccCDL" name="IfPgcc" column="ID_IF_PGCC" />    
+    <property name="ValrCredMens" column="VALR_CRED_MENS" type="System.Int32" />
+    <property name="ValrDebtMens" column="VALR_DEBT_MENS" type="System.Int32" />
+    <property name="ReceDecl" column="RECE_DECL" type="System.Int32" />
+    <property name="MotvNaoExig" column="MOTV_NAO_EXIG" type="System.Int32" />
+    <property name="ProcMotvNaoExig" column="PROC_MOTV_NAO_EXIG" type="System.String" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.PessoaPjContribuinteCDL" name="PessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" />
+    <property name="DataHoraInclusao" column="DATA_HORA_INCLUSAO" type="System.DateTime" />
+    <property name="AnoMesCmpe" column="ANO_MES_CMPE" type="System.String" />
+  </class>
+</hibernate-mapping>

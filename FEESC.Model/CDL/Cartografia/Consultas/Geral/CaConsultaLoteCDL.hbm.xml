@@ -1,0 +1,23 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas.Geral" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaConsultaLoteCDL" table="FEESC.CA_CONSULTA_LOTE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_CONSULTA_LOTE</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.ClasseBase.ConsultaCDL" name="Consulta" lazy="proxy" column="ID_CONSULTA" />
+    <!--<many-to-one class="FEESC.Model.CDL.Siatu.ViLoteCDL" name="Lote"  column="ID_LOTE" fetch="join" />-->
+    <!--<many-to-one class="FEESC.Model.CDL.Siatu.ViImovelCDL" name="Imovel" column="ID_IMOVEL" fetch="join" />-->
+
+    <property column="ID_LOTE" name="Lote" type="System.Int32"></property>
+    <property column="ID_IMOVEL" name="Imovel" type="System.Int32"></property>
+    <property column="AREA_UTILIZADA_LOTE" name="AreaUtilizadaLote" type="System.Double"></property>
+    <property column="DEMOLICAO" name="Demolicao" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+
+    <bag name="Zonas" table="CA_CONSULTA_LOTE_ZONA" lazy="true" inverse="true">
+      <key column="ID_CONSULTA_LOTE"></key>
+      <many-to-many class="FEESC.Model.CDL.Cartografia.Consultas.CaZonaCDL" column="ID_ZONA"/>
+    </bag>
+
+  </class>
+</hibernate-mapping>

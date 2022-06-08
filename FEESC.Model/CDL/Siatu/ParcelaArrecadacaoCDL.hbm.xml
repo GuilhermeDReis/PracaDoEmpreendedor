@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ParcelaArrecadacaoCDL" table="SIATUBLU.PARCELA_ARRECADACAO" lazy="false">
+    <id name="Id" column="ID_PARCELA_ARRECADACAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_PARCELA_ARRECADACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="ParcelaCDL" name="Parcela" column="ID_PARCELA" />
+    <many-to-one class="ParcelaDocArrecadacaoCDL" name="ParcelaDocArrecadacao" column="ID_PARCELA_DOC_ARRECADACAO" />
+    <property name="DataPgto" column="DATA_PGTO" type="System.DateTime" />
+  </class>
+</hibernate-mapping>

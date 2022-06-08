@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnDocEquivalenteTipoProcCDL" table="FEESC.GN_DOC_EQUIVALENTE_TIPO_PROC" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_DOC_EQUIVALENTE_TIPO_PROC</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL, FEESC.Model.CDL" name="SwFiscTipoProcesso" column="ID_SW_FISC_TIPO_PROCESSO" />
+    <many-to-one class="FEESC.Model.CDL.Visa.DocumentoCDL, FEESC.Model.CDL" name="Documento" column="ID_DOCUMENTO" />
+  </class>
+</hibernate-mapping>

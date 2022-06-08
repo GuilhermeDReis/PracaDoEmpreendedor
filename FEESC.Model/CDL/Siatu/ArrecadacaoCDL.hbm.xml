@@ -1,0 +1,35 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ArrecadacaoCDL" table="SIATUBLU.ARRECADACAO" lazy="false">
+    <id name="Id" column="ID_ARRECADACAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_ARRECADACAO</param>
+      </generator>
+    </id>
+    <property name="Nsr" column="NSR" type="System.Double" />
+    <property name="DataVencimento" column="DATA_VENCIMENTO" type="System.DateTime" />
+    <property name="DataPagamento" column="DATA_PAGAMENTO" type="System.DateTime" />
+    <property name="DataConciliacao" column="DATA_CONCILIACAO" type="System.DateTime" />
+    <property name="DataAutenticacao" column="DATA_AUTENTICACAO" type="System.DateTime" />
+    <property name="VlrPagar" column="VLR_PAGAR" type="System.Double" />
+    <property name="VlrTarifa" column="VLR_TARIFA" type="System.Double" />
+    <property name="NroParcela" column="NRO_PARCELA" type="System.Double" />
+    <property name="Modalidade" column="MODALIDADE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="VlrAutenticado" column="VLR_AUTENTICADO" type="System.Double" />
+    <many-to-one class="BancoCDL" name="Banco" column="ID_BANCO" />
+    <property name="BancoAgencia" column="BANCO_AGENCIA" type="System.String" />
+    <property name="NumeroControle" column="NUMERO_CONTROLE" type="System.String" />
+    <many-to-one class="TributoCDL" name="Tributo" column="ID_TRIBUTO" />
+    <many-to-one class="PessoaCDL" name="Pessoa" column="ID_PESSOA" />
+    <many-to-one class="ViImovelCDL" name="Imovel" column="ID_IMOVEL" />
+    <many-to-one class="DaParcelamentoCDL" name="DaParcelamento" column="ID_DA_PARCELAMENTO" />
+    <property name="AnoReferencia" column="ANO_REFERENCIA" type="System.Double" />
+    <property name="MesReferencia" column="MES_REFERENCIA" type="System.Double" />
+    <property name="Temp" column="TEMP" type="System.Double" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <property name="VlrArrecadacao" column="VLR_ARRECADACAO" type="System.Double" />
+    <property name="TmpReprocessado" column="TMP_REPROCESSADO" type="System.String" />
+    <property name="TempVlrPagar" column="TEMP_VLR_PAGAR" type="System.Double" />
+    <many-to-one class="UsuarioCDL" name="Usuario" column="ID_USUARIO" />
+    <property name="IdModalidadeParcelamento" column="ID_MODALIDADE_PARCELAMENTO" type="System.Double" />
+  </class>
+</hibernate-mapping>

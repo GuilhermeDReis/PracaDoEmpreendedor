@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsSolicitCadastroMedicoDocCDL" table="FEESC.VS_SOLICIT_CADASTRO_MEDICO_DOC" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_CONF_DOC_SOLICI_MEDICO</param>
+      </generator>
+    </id>
+    <many-to-one class="DocumentoCDL" name="Documento" column="ID_DOCUMENTO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ArquivoCDL" name="Arquivo" column="ID_ARQUIVO" />
+    <many-to-one class="VsSolicitacaoCadastroMedicoCDL" name="Solicitacao" column="ID_SOLICITACAO" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ConPub" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ConcursoPublicoLogCDL" table="SIATUBLU.CONCURSO_PUBLICO_LOG" lazy="false">
+    <id name="Id" column="ID_CONCURSO_PUBLICO_LOG" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_CONCURSO_PUBLICO_LOG</param>
+      </generator>
+    </id>
+    <property name="DescricaoErro" column="DESCRICAO_ERRO" type="System.String" />   
+    <property name="DataHoraRegistroLog" column="DATA_HORA_REGISTRO_LOG" type="System.DateTime" />    
+  </class>
+</hibernate-mapping>
+

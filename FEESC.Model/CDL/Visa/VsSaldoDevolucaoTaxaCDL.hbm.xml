@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsSaldoDevolucaoTaxaCDL" table="FEESC.VS_SALDO_DEVOLUCAO_TAXA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_SALDO_DEVOLUCAO_TAXA</param>
+      </generator>
+    </id>
+    <many-to-one class="ViPessoaPfPjSiatuCDL" name="Pessoa" column="ID_PESSOA" />
+    <property name="Saldo" column="SALDO" type="System.Double" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.PracaEmpreendedor" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="BcBoletimDocumentoUploadCDL" table="FEESC.BC_BOLETIM_DOCUMENTO_UPLOAD" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.sq_bc_boletim_doc_upload</param>
+      </generator>
+    </id>
+    <many-to-one class="BcBoletimDocumentoCDL" name="BoletimDocumento" column="ID_BOLETIM_DOCUMENTO" />
+    <property name="IdArquivo" column="ID_ARQUIVO" type="System.Int32" />
+    <property name="DataEnvio" column="DATA_ENVIO" type="System.DateTime" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <property name="Parecer" column="PARECER" type="System.String" />
+    <property name="Deferido" column="DEFERIDO" type="PersistentEnumDeferidoBcBoletimDocumentoUpload" />
+  </class>
+</hibernate-mapping>

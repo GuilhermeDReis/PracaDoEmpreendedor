@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ImovelTipologiaCDL" table="SIATUBLU.IMOVEL_TIPOLOGIA" lazy="false" mutable="false">
+    <id name="Id" column="ID_IMOVEL_TIPOLOGIA" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_IMOVEL_TIPOLOGIA</param>
+      </generator>
+    </id>
+    <property name="Codigo" column="CODIGO" type="System.Int32" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="DataDesativacao" column="DATA_DESATIVACAO" type="System.DateTime" />
+    <property name="UsuarioDesativacao" column="ID_USUARIO_DESATIVACAO" />
+    <property name="Tributavel" column="TRIBUTAVEL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

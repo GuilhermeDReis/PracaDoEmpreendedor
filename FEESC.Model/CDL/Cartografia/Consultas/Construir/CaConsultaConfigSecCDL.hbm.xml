@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas.Construir" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaConsultaConfigSecCDL" table="FEESC.CA_CONSULTA_CONFIG_SEC" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">sq_ca_consulta_config_sec</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.Construir.CaConsultaConstruirCDL" name="Consulta" column="ID_CONSULTA" />
+    <many-to-one name="Secretaria" column="ID_SECRETARIA" class="FEESC.Model.CDL.Integracao.GnSecretariaCDL"></many-to-one>
+    <property name="AtividadeNaoDefinida" column="ATIVIDADE_NAO_DEFINIDA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL"></property>
+    <property name="AtividadeNaoSeEnquadra" column="ATIVIDADE_NAO_ENQUADRADA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL"></property>
+  </class>
+</hibernate-mapping>

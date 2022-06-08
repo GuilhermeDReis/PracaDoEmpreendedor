@@ -1,0 +1,23 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="BancoCDL" table="SIATUBLU.BANCO" lazy="false">
+    <id name="Id" column="ID_BANCO">
+      <generator class="assigned"/>
+    </id>    
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="Sigla" column="SIGLA" type="System.String" />
+    <property name="Conta" column="CONTA" type="System.String" />
+    <property name="ContaContabil" column="CONTA_CONTABIL" type="System.Int32" />
+    <property name="NomeContato" column="NOME_CONTATO" type="System.String" />
+    <property name="TelefoneContato" column="TELEFONE_CONTATO" type="System.String" />
+    <property name="EmailContato" column="EMAIL_CONTATO" type="System.String" />
+    <property name="DirRemessa" column="DIR_REMESSA" type="System.String" />
+    <property name="DirRetorno" column="DIR_RETORNO" type="System.String" />
+    <property name="DirArquivoProcessado" column="DIR_ARQUIVO_PROCESSADO" type="System.String" />
+    <property name="BancoExercicio" column="BANCO_EXERCICIO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="NsaRetorno" column="NSA_RETORNO" type="System.Int32" />
+    <property name="DigitoBanco" column="DIGITO_BANCO" type="System.Int32" />
+    <property name="DirImagemBanco" column="DIR_IMAGEM_BANCO" type="System.String" />
+  </class>
+</hibernate-mapping>

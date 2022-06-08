@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.SiatuWeb" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwExecIntimacaoNumerosCDL" table="FEESC.SW_EXEC_INTIMACAO_NUMEROS" lazy="false">
+    <id name="Id" column="ID_SW_EXEC_INTIMACAO_NUMEROS" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_EXEC_INTIMACAO_NUMEROS</param>
+      </generator>
+    </id>
+    <many-to-one class="SwExecIntimacaoCDL" name="SwExecIntimacao" column="ID_SW_EXEC_INTIMACAO" />
+    <property name="OutrosNumeros" column="OUTROS_NUMEROS" type="System.Int32" />
+  </class>
+</hibernate-mapping>

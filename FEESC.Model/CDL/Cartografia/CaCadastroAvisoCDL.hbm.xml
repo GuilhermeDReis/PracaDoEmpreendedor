@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaCadastroAvisoCDL" table="FEESC.CA_CADASTRO_AVISO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_CA_CADASTRO_AVISO</param>
+      </generator>
+    </id>
+    <property name="Conteudo" column="CONTEUDO" />
+    <property name="DataInicial" column="DATA_VIGENCIA_INICIAL" type="System.DateTime" />
+    <property name="DataFinal" column="DATA_VIGENCIA_FINAL" type="System.DateTime" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,73 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViPessoaTodasCDL" table="siatublu.VI_PESSOA_TODAS" lazy="false" mutable="false">
+    <id name="Id" column="ID_PESSOA">
+      <generator class="assigned"/>
+    </id>
+    <property name="Nome" column="NOME" />
+    <property name="CpfCnpj" column="CPF_CNPJ" />
+    <property name="CpfCnpjFormatado" column="CPF_CNPJ_FORMATADO" />
+    <property name="InscricaoEstadual" column="INSCRICAO_ESTADUAL" />
+    <property name="Cmc" column="CMC" />
+    <property name="Crc" column="CRC" />
+    <property name="Tipo" column="TIPO" />
+    <property name="DataInicioAtividades" column="DATA_INICIO_ATIVIDADES" />
+    <property name="Logradouro" column="LOGRADOURO" />
+    <property name="Numero" column="NUMERO" />
+    <property name="Complemento" column="COMPLEMENTO" />
+    <property name="Bairro" column="BAIRRO" />
+    <property name="Cep" column="CEP" />
+    <property name="CxPostal" column="CX_POSTAL" />
+    <property name="Email" column="EMAIL" />
+    <property name="Telefone" column="TELEFONE" />
+    <property name="Fax" column="FAX" />
+    <property name="Situacao" column="SITUACAO" />
+    <property name="NomeFantasia" column="NOME_FANTASIA" />
+    <property name="Municipio" column="MUNICIPIO" />
+    <property name="Estado" column="ESTADO" />
+    <property name="IdPessoaSituacaoAlvara" column="ID_PESSOA_SITUACAO_ALVARA" />
+    
+    
+    <bag name="AtividadesCNAE" table="SIATUBLU.PESSOA_PJ_CONT_ATIV_CNAE" inverse="true" fetch="select">
+      <key column="ID_PESSOA_PJ_CONTRIBUINTE"/>
+      <many-to-many column="ID_ATIVIDADE_ECONOMICA_CNAE" class="FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL"/>
+    </bag>      
+    <bag name="Socios" table="SIATUBLU.PESSOA_PJ_CONT_SOCIO" inverse="true" fetch="select">
+      <key column="ID_PESSOA_PJ_CONTRIBUINTE"/>
+      <many-to-many column="ID_PESSOA" class="ViPessoaTodasCDL" />
+    </bag>
+
+    <property name="IdEnderecoFisico" column="ID_ENDERECO_FISICO" />
+    <property name="IdEnderecoCorrespondencia" column="ID_ENDERECO_CORRESPONDENCIA" />    
+    <property name="NomeResponsavel" column="NOME_RESPONSAVEL" />
+    <property name="Socio" column="SOCIO" />
+    <property name="CodigoBanco" column="CODIGOBANCO" />
+    <property name="ChaveErp" column="CHAVE_ERP" />
+  </class>
+  <sql-query name="ValidaPessoaERP">
+    <return-scalar column="resultado" type="String"/>
+    select feesc.pk_feesc.valida_pessoa(?, ?) resultado from dual
+  </sql-query>
+  <sql-query name="AlvaraLocalizacaoValido">
+    <return-scalar column="resultado" type="Int32"/>
+    SELECT count(*) resultado
+    FROM siatublu.pessoa pess
+    LEFT OUTER JOIN siatublu.pessoa_pj_contribuinte pepjco
+    ON pess.id_pessoa = pepjco.id_pessoa_pj_contribuinte
+    LEFT OUTER JOIN siatublu.pessoa_pf_contribuinte pepfco
+    ON pess.id_pessoa = pepfco.id_pessoa_pf_contribuinte
+    INNER JOIN siatublu.lancamento lanc
+    ON lanc.id_pessoa = pess.id_pessoa
+    WHERE ((lanc.exercicio = TO_CHAR (SYSDATE, 'yyyy'))
+    OR (lanc.exercicio = TO_CHAR (SYSDATE, 'yyyy') - 1))
+    AND lanc.id_lancamento_situacao_motivo IN (25, 2, 19, 20, 102)
+    AND lanc.id_lancamento_situacao = 2
+    AND (   (pepjco.id_pessoa_situacao_alvara = 1)
+    OR (pepfco.id_pessoa_situacao_alvara = 1)
+    )
+    AND (   (pepjco.data_encerramento IS NULL)
+    OR (pepfco.data_encerramento IS NULL)
+    )
+    AND lanc.id_tributo = 3
+    AND pess.id_pessoa = ?
+  </sql-query>
+</hibernate-mapping>

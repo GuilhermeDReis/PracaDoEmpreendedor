@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnPermissaoVisualizacaoProcCDL" table="FEESC.GN_PERMISSAO_VISUALIZACAO_PROC" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_PERMISSAO_VISUALIZ_PROC</param>
+      </generator>
+    </id>
+    <property name="IdPessoaSiatu" column="ID_PESSOA"/>
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroTypeNullable, FEESC.Framework.DAL"/>
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+  </class>
+</hibernate-mapping>

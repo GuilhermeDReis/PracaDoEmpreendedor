@@ -1,0 +1,10 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaPermissaoAvaliacaoDpvCDL" table="FEESC.CA_PERMISSAO_AVALIACAO_DPV" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_PERMISSAO_AVALIACAO_DPV</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework" name="Usuario" column="ID_USUARIO" />
+  </class>
+</hibernate-mapping>

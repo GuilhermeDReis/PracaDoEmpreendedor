@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaParecerArquivoCDL" table="FEESC.CA_PARECER_ARQUIVO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_PARECER_ARQUIVO</param>
+      </generator>
+    </id>
+    <many-to-one class="CaConsultaInterferenciasCDL" name="ConsultaInterferencia" column="ID_CONSULTA_INTERFERENCIA" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ArquivoCDL" name="Arquivo" column="ID_ARQUIVO" />
+  </class>
+</hibernate-mapping>

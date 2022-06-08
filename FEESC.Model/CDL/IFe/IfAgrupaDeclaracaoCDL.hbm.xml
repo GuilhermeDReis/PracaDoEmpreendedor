@@ -1,0 +1,20 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfAgrupaDeclaracaoCDL" table="SIATUBLU.IF_AGRUPA_DECLARACAO" lazy="false">
+    <id name="Id" column="ID_IF_AGRUPA_DECLARACAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_AGRUPA_DECLARACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="IfIdentificacaoDeclaracaoCDL" name="IfIdentificacaoDeclaracao" column="ID_IF_IDENTIFICACAO_DECLARACAO" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.PessoaPjContribuinteCDL" name="PessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" />
+    <many-to-one class="IfModuloDeclaracaoCDL" name="IfModuloDeclaracao" column="ID_IF_MODULO_DECLARACAO" />
+    <many-to-one class="IfTipoDeclaracaoCDL" name="IfTipoDeclaracao" column="ID_IF_TIPO_DECLARACAO" />
+    <many-to-one class="IfTipoSituacaoCDL" name="IfTipoSituacao" column="ID_IF_TIPO_SITUACAO" />
+    <property name="DataHoraInclusao" column="DATA_HORA_INCLUSAO" type="System.DateTime" />
+    <property name="IdnVersao" column="IDN_VERSAO" type="System.String" />
+    <property name="AnoCompetencia" column="ANO_COMPETENCIA" type="System.String" />
+    <property name="MesCompetencia" column="MES_COMPETENCIA" type="System.String" />
+    <property name="NumeroDeclaracao" column="NUMERO_DECLARACAO" type="System.String" />
+    <property name="NomeArquivo" column="NOME_ARQUIVO" type="System.String" />    
+  </class>
+</hibernate-mapping>

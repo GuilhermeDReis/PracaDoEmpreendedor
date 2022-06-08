@@ -1,0 +1,20 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Fluxo"
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="SwFiscTipoProcessoCDL" table="FEESC.SW_FISC_TIPO_PROCESSO" lazy="false" mutable ="false" >
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_SW_FISC_TIPO_PROCESSO</param>
+      </generator>
+    </id>    
+    <property name="IdGrupoProtErp" column="ID_GRUPO_PROT_ERP" type="System.Int32" />
+    <many-to-one class="FEESC.Model.CDL.Erp.ErpAssuntoCDL, FEESC.Model.CDL" name="AssuntoErp" column="ID_ASSUNTO_ERP" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+
+    <bag name="Documentos" table="SW_FISC_DOC_TIPO_PROCESSO" lazy="true" inverse="true">
+      <key column="ID_TIPO_PROCESSO"/>
+      <many-to-many class="FEESC.Model.CDL.Visa.DocumentoCDL" column="ID_DOCUMENTO"/>
+    </bag>
+    <property name="OrientacaoPortal" column="ORIENTACAO_PORTAL"/>    
+  </class>
+</hibernate-mapping>

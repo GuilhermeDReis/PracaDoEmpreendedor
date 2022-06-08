@@ -1,0 +1,30 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+	<class name="EnvioPessoaProdamCDL" table="siatublu.VI_PESSOA_PRODAM" lazy="false" mutable="false">
+		<id name="Id" column="ID_PESSOA" >
+			<generator class="assigned"/>
+		</id>
+    <property column="COD_CTBU_MOBI" name="CodCtbuMobi" />       
+    <property column="COD_TIP_CTBU_MOBI" name="CodTipCtbuMobi" />
+    <property column="NOM_RZAO_SOCI_CTBU" name="NomRzaoSociCtbu" />
+    <property column="COD_NRO_CGC_CPF" name="CodNroCgcCpf" />
+    <property column="DATA_INICIO_ATIVIDADE"  name="DataInicioAtividade" />
+    <property column="STATUS"  name="Status" />
+    <property column="COD_TIP_LOG_CTBU"  name="CodTipLogCtbu" />
+    <property column="TXT_NOME_LOG_CTBU"  name="TxtNomeLogCtbu" />
+    <property column="COD_NRO_IMOV"  name="CodNroImov" />   
+    <property column="TXT_CPLM_ENDE_CTBU"  name="TxtCplmEndeCtbu" />    
+    <property column="NOM_BAI_CTBU"  name="NomBaiCtbu" />    
+    <property column="NOM_MUNC_CTBU"  name="NomMuncCtbu" />
+    <property column="COD_CEP"  name="CodCep" />
+    <property column="UF"  name="Uf" />   
+    <property column="CODIGO_MUNICIPIO"  name="CodigoMunicipio" />
+    <property column="ORGAO_PUBLICO"  name="OrgaoPublico" />
+    <property column="DATA_INI_SN"  name="DataIniSn" />
+    <property column="DATA_FIM_SN"  name="DataFimSn" />
+    <property column="EH_SIMPLES_NACIONAL"  name="EhSimplesNacional" />
+    <property column="DATA_MEI"  name="DataMei" />
+    <property column="DATA_FIM_MEI"  name="DataFimMei" />
+    <property column="EH_MEI"  name="EhMei" />
+    <property column="CONDOMINIO_RESIDENCIAL"  name="CondominioResidencial" />    
+  </class>	
+</hibernate-mapping>

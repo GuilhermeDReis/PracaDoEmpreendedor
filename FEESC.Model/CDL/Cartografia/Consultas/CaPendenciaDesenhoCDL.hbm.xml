@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaPendenciaDesenhoCDL" table="FEESC.CA_PENDENCIA_DESENHO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_PENDENCIA_DESENHO</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Siatu.ViImovelCDL, FEESC.Model" name="Imovel" column="ID_IMOVEL" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ArquivoCDL, FEESC.Model" name="Arquivo" column="ID_ARQUIVO" />
+    <property name="Concluido" column="CONCLUIDO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.ClasseBase.ConsultaCDL, FEESC.Model" name="Consulta" column="ID_CONSULTA" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework" name="Responsavel" column="ID_RESPONSAVEL" />
+    <many-to-one class="FEESC.Model.CDL.Integracao.GnSecretariaCDL, FEESC.Model" name="Secretaria" column="ID_SECRETARIA" />
+  </class>
+</hibernate-mapping>

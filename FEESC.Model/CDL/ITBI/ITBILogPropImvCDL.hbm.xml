@@ -1,0 +1,12 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ITBILogPropImvCDL" table="siatublu.ITBI_LOG_PROP_IMV" lazy="false" mutable="false">
+    <id name="Id" column="ID_ITBI_LOG_PROP_IMV">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_ITBI_LOG_PROP_IMV</param>
+      </generator>
+    </id>    
+    <property name="IdItbi" column="ID_ITBI" />
+    <property name="DataHora" column="DATA_HORA" />
+    <property name="IdUsuarioPortal" column="ID_USUARIO_PORTAL" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmResolucaoConsemaCDL" table="FEESC.FM_RESOLUCAO_CONSEMA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_RESOLUCAO_CONSEMA</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="NumeroDecreto" column="NUMERO_DECRETO" type="System.String" />
+    <property name="Lei" column="LEI" type="System.String" />
+    <property name="DataLeiDecreto" column="DATA_LEI_DECRETO" type="System.DateTime" />
+    <property name="DataAtivacaoSistema" column="DATA_ATIVACAO_SISTEMA" type="System.DateTime" />
+    <property name="DataDesativacaoSistema" column="DATA_DESATIVACAO_SISTEMA" type="System.DateTime" />
+    <property name="Ativo" column="ATIVO" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

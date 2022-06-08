@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Regin.Retorno" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProtocoloReginAnaliseCDL" table="FEESC.protocolo_regin_analise" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.sq_protocolo_regin_analise</param>
+      </generator>
+    </id>
+    <property name="IdProtocoloReginResposta" column="ID_RESPOSTA" />
+    <property name="CodigoArea" column="CODIGO_AREA" />
+    <property name="Data" column="DATA_ANALISE" />
+    <property name="Status" column="STATUS_ANALISE" type="PersistentEnumStatusAnalise" />
+    <property name="TipoAnalise" column="TipoAnalise" type="System.String" />
+    <property name="Justificativa" column="JUSTIFICATIVA_ANALISE" />
+  </class>
+</hibernate-mapping>

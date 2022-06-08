@@ -1,0 +1,9 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="WebCNDFinalidadeCDL" table="siatublu.WEB_CND_FINALIDADE" lazy="false" mutable="false">
+    <id name="Id" column="ID_WEB_CND_FINALIDADE">
+      <generator class="assigned"/>
+    </id>
+    <property name="Descricao" column="DESCRICAO" />
+    <property name="IndOrigem" column="IND_ORIGEM" />
+  </class>
+</hibernate-mapping>

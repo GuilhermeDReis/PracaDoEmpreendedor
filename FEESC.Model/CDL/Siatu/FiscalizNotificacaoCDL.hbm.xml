@@ -1,0 +1,34 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FiscalizNotificacaoCDL" table="SIATUBLU.FISCALIZ_NOTIFICACAO" lazy="false">
+    <id name="Id" column="ID_FISCALIZ_NOTIFICACAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FISCALIZ_NOTIFICACAO</param>
+      </generator>
+    </id>
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <many-to-one class="FiscalizacaoCDL" name="Fiscalizacao" column="ID_FISCALIZACAO" />
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <property name="ComplementoFatos" column="COMPLEMENTO_FATOS" type="System.String" />
+    <property name="ComposicaoReceita" column="COMPOSICAO_RECEITA" type="System.String" />
+    <property name="ReceitaArbitrada" column="RECEITA_ARBITRADA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="ReceitaInciso" column="RECEITA_INCISO" type="System.String" />
+    <property name="MultaInfracao" column="MULTA_INFRACAO" type="System.Int32" />
+    <property name="Observacoes" column="OBSERVACOES" type="System.String" />
+    <property name="DataEntrega" column="DATA_ENTREGA" type="System.DateTime" />
+    <property name="HoraEntrega" column="HORA_ENTREGA" type="System.String" />
+    <property name="ObsEntrega" column="OBS_ENTREGA" type="System.String" />
+    <property name="NumeroNotificacao" column="NUMERO_NOTIFICACAO" type="System.Int32" />
+    <many-to-one class="AtividadeEconomicaAtualCDL" name="AtividadeEconomicaAtual" column="ID_ATIVIDADE_ECONOMICA_ATUAL" />
+    <many-to-one class="AtividadeEconomicaCNAECDL" name="AtividadeEconomicaCnae" column="ID_ATIVIDADE_ECONOMICA_CNAE" />
+    <many-to-one class="FiscalizDispositivoLegalCDL" name="FiscalizDispositivoLegal" column="ID_FISCALIZ_DISPOSITIVO_LEGAL" />
+    <many-to-one class="FiscalizServicoCDL" name="FiscalizServico" column="ID_FISCALIZ_SERVICO" />
+    <property name="EhInclussaoDireta" column="EH_INCLUSSAO_DIRETA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="VrlImpostoRecolher" column="VRL_IMPOSTO_RECOLHER" type="System.Int32" />
+    <property name="VrlCorrecao" column="VRL_CORRECAO" type="System.Int32" />
+    <property name="VlrJurosMora" column="VLR_JUROS_MORA" type="System.Int32" />
+    <property name="VrlMultaInfracao" column="VRL_MULTA_INFRACAO" type="System.Int32" />
+    <property name="VrlReceitaTotal" column="VRL_RECEITA_TOTAL" type="System.Int32" />
+    <many-to-one class="LancamentoCDL" name="Lancamento" column="ID_LANCAMENTO" />
+    <property name="IdProcessoOrigem" column="ID_PROCESSO_ORIGEM" type="System.String" />
+  </class>
+</hibernate-mapping>

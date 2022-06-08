@@ -1,0 +1,16 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Erp" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProtocoloConsultaERPCDL" table="erp.erp$_protocolo_consulta_v" lazy="false" mutable="false">
+    <id name="Id" column="CHAVE_UNICA" type="System.Int32">
+      <generator class="assigned"/>
+    </id>    
+    <property name="Numero" column="NUMERO" type="System.Int32"/>
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32"/>
+    <property name="TipoProtocolo" column="TIPO_PROTOCOLO" type="System.Int32" />
+    <property name="UltimaSequencia" column="ULTIMA_SEQUENCIA" type="System.Int32"/>
+    <property name="CodigoGrupo" column="CODIGO_GRUPO" type="System.Int32"/>    
+    <property name="Grupo" column="GRUPO" type="System.String" />    
+    <property name="CodigoAssunto" column="CODIGO_ASSUNTO" type="System.Int32"/>
+    <property name="NomeAssunto" column="NOME_ASSUNTO" type="System.String" />    
+    <property name="Sintese" column="SINTESE" type="System.String" />    
+  </class>
+</hibernate-mapping>

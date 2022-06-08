@@ -1,0 +1,9 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnTempoDiasProcessoCDL" table="FEESC.GN_VIEW_TEMPO_PROCESSO" lazy="false">
+    <id name="IdGnProcesso" column="ID_GN_PROCESSO" type="System.Int32">
+      <generator class="assigned" />
+    </id>
+    <property name="DiasPmb" column="DIAS_PMB" />
+    <property name="DiasRequerente" column="DIAS_REQUERENTE" />
+  </class>
+</hibernate-mapping>

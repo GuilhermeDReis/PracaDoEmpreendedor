@@ -1,0 +1,56 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmAcaoFiscalizacaoCDL" table="FEESC.FM_ACAO_FISCALIZACAO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_ACAO_FISCALIZACAO</param>
+      </generator>
+    </id>
+    <many-to-one class="FmFiscOcorrenciaCDL" name="FmFiscOcorrencia" column="ID_FM_FISC_OCORRENCIA" fetch="select" lazy="false"/>    
+    <many-to-one class="FmTipoFiscalizacaoCDL" name="FmTipoFiscalizacao" column="ID_FM_TIPO_FISCALIZACAO" fetch="select" lazy="false"/>    
+    <bag name="FmFatoGerador" table="FM_FISC_FATO_GERADOR_QUESTAO" lazy="false">
+      <key column="ID_FM_ACAO " />
+      <many-to-many column="ID_FM_FATO_GERADOR" class="FmFatoGeradorCDL"></many-to-many>
+    </bag>
+    <bag name="FmCategoria" table="FM_FISC_ACAO_FATO_GERADOR" lazy="false">
+      <key column="ID_FM_ACAO " />
+      <many-to-many column="ID_FM_FATO_GERADOR" class="FmFatoGeradorFiscCDL"></many-to-many>
+    </bag>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+    <property name="Numero" column="NUMERO" type="System.Int32" />
+    <property name="Exercicio" column="EXERCICIO" type="System.Int32" />
+    <property name="DataAcao" column="DATA_ACAO" type="System.DateTime" />
+    <property name="DataRetorno" column="DATA_RETORNO" type="System.DateTime" />
+    <property name="ValorMulta" column="VALOR_MULTA" type="System.Double" />
+
+    <bag name="DispLegais" table="FM_FISC_DISP_LEGAL_OCOR" inverse="true" lazy="false" fetch="select">
+      <key column="ID_FM_ACAO_FISCALIZACAO" />
+      <many-to-many column="ID_DISP_LEGAL" class="FEESC.Model.CDL.Visa.DispositivoLegalCDL"/>
+    </bag>
+
+    <bag name="Determinacao" table="FM_FISC_DETERMINACAO_ACAO" inverse="true" lazy="false" fetch="select">
+      <key column="ID_FM_ACAO_FISCALIZACAO" />
+      <one-to-many class="FmFiscDeterminacaoAcaoCDL"/>
+    </bag>
+    <property name="CpfCnpjAutuado" column="CPF_CNPJ_AUTUADO"/>
+    <property name="NomeAutuado" column="NOME_AUTUADO" />
+    <property name="RgAutuado" column="RG_AUTUADO" />
+    <property name="FoneAutuado" column="FONE_AUTUADO"/>
+    <many-to-one class="FEESC.Model.CDL.Siatu.BairroCDL, FEESC.Model.CDL" name="BairroAutuado" column="ID_BAIRRO_AUTUADO" fetch="select" lazy="false"/>
+    <many-to-one class="FEESC.Model.CDL.Siatu.LogradouroCDL, FEESC.Model.CDL"  name="LogradouroAutuado" column="ID_LOGRADOURO_AUTUADO" fetch="select" lazy="false"/>
+    <property name="CepAutuado" column="CEP_AUTUADO" />
+    <property name="EnderecoPessoaAutuado" column="ENDERECO_PESSOA_AUTUADO" />
+    <property name="PessoaAcaoNotificada" column="PESSOA_ACAO_NOTIFICADA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="CpfCnpjNotificada" column="CPF_CNPJ_NOTIFICADA" />
+    <property name="NomeNotificada" column="NOME_NOTIFICADA"  />
+    <property name="RgNotificada" column="RG_NOTIFICADA" />
+    <property name="FoneNotificada" column="FONE_NOTIFICADA"/>
+    <many-to-one class="FEESC.Model.CDL.Siatu.BairroCDL, FEESC.Model.CDL" name="BairroNotificada" column="ID_BAIRRO_NOTIFICADA" fetch="select"  lazy="false"/>
+    <many-to-one class="FEESC.Model.CDL.Siatu.LogradouroCDL, FEESC.Model.CDL"  name="LogradouroNotificada" column="ID_LOGRADOURO_NOTIFICADA" fetch="select" lazy="false"/>
+    <property name="CepNotificada" column="CEP_NOTIFICADA" />
+    <property name="EnderecoPessoaNotificada" column="ENDERECO_PESSOA_NOTIFICADA"/>
+    <property name="PessoaNotificadoCiente" column="PESSOA_NOTIFICADO_CIENTE" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="PostadoAr" column="POSTADO_AR" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="NumeroNotificada" column="NUMERO_NOTIFICADA" />
+    <property name="NumeroAutuado" column="NUMERO_AUTUADO" />  
+  </class>
+</hibernate-mapping>

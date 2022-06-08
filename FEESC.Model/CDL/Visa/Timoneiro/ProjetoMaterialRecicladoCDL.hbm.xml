@@ -1,0 +1,10 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa.Timoneiro" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ProjetoMaterialRecicladoCDL" table="TIMONEIRO.PROJETO_MATERIAL_RECICLADO" lazy="false">
+    <id name="Id" column="ID_PROJETO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_PROJETO_MATERIAL_RECICLADO</param>
+      </generator>
+    </id>
+    <many-to-one class="MaterialRecicladoCDL" name="MaterialReciclado" column="ID_MATERIAL_RECICLADO" />
+  </class>
+</hibernate-mapping>

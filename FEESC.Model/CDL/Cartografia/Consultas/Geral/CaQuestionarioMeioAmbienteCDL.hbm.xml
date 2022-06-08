@@ -1,0 +1,14 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas.Geral" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaQuestionarioMeioAmbienteCDL" table="FEESC.CA_QUESTIONARIO_MEIO_AMBIENTE" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_ca_quest_meio_ambiente</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaQuestionarioCDL" name="Questionario" column="ID_QUESTAO" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaRespostaCDL" name="Resposta" column="ID_RESPOSTA" />
+    <many-to-one class="FEESC.Model.CDL.Cartografia.Consultas.CaZonaInterferenciaCDL" name="ZonaInterferencia" column="ID_ZONA_INTERFERENCIA" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscTipoProcessoCDL" name="FiscTipoProcesso" column="ID_SW_FISC_TIPO_PROCESSO" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String"></property>
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.IFe" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="IfServRemunVariavelCDL" table="SIATUBLU.IF_SERV_REMUN_VARIAVEL" lazy="false">
+    <id name="Id" column="ID_IF_SERV_REMUN_VARIAVEL" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_IF_SERV_REMUN_VARIAVEL</param>
+      </generator>
+    </id>
+    <property name="Codigo" column="CODIGO" type="System.String" />
+    <property name="Servico" column="SERVICO" type="System.String" />
+    <property name="DescricaoServico" column="DESCRICAO_SERVICO" type="System.String" />
+    <property name="ObrigatorioDescComplementar" column="OBRIGATORIO_DESC_COMPLEMENTAR" type="System.String" />
+  </class>
+</hibernate-mapping>

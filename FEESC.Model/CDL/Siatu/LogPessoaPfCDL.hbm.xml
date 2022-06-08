@@ -1,0 +1,25 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="LogPessoaPfCDL" table="SIATUBLU.LOG_PESSOA_PF" lazy="false">
+    <id name="Id" column="ID_PESSOA_PF" type="System.Int32">
+      <generator class="assigned" />
+    </id>
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="DataNascimento" column="DATA_NASCIMENTO" type="System.DateTime" />
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="NomeMae" column="NOME_MAE" type="System.String" />
+    <property name="Rg" column="RG" type="System.String" />
+    <property name="OrgaoExpedidor" column="ORGAO_EXPEDIDOR" type="System.String" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+    <property name="Fax" column="FAX" type="System.String" />
+    <property name="TituloInscricao" column="TITULO_INSCRICAO" type="System.String" />
+    <property name="TituloZona" column="TITULO_ZONA" type="System.String" />
+    <property name="ProfissionalLiberal" column="PROFISSIONAL_LIBERAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="TituloSecao" column="TITULO_SECAO" type="System.String" />
+    <property name="MatriculaOrgaoRegistro" column="MATRICULA_ORGAO_REGISTRO" type="System.String" />
+    <property name="Tipo" column="TIPO" type="System.Int32" />
+    <property name="NumeroCadastro" column="NUMERO_CADASTRO" type="System.Int32" />
+    <property name="Cmc" column="ID_CMC" type="System.String" />
+    <property name="NcOld" column="NC_OLD" type="System.Int32" />
+  </class>
+</hibernate-mapping>

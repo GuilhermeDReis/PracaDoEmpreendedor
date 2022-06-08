@@ -1,0 +1,13 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaIndiceUrbanisticoCDL" table="FEESC.CA_INDICE_URBANISTICO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_INDICE_URBANISTICO</param>
+      </generator>
+    </id>
+    <many-to-one class="CaZonaCDL" name="Zona" column="ID_ZONA" />
+    <property name="Pavimentos" column="PAVIMENTOS" type="System.String" />
+    <property name="Aproveitamento" column="APROVEITAMENTO" type="System.String" />
+    <property name="Ocupacao" column="OCUPACAO" type="System.String" />
+  </class>
+</hibernate-mapping>

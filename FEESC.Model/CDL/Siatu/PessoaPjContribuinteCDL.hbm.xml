@@ -1,0 +1,70 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PessoaPjContribuinteCDL" table="SIATUBLU.PESSOA_PJ_CONTRIBUINTE" lazy="false">
+    <id name="Id" column="ID_PESSOA_PJ_CONTRIBUINTE" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <property name="Cmc" column="CMC" type="System.String" />
+    <property name="NumeroEmpregados" column="NUMERO_EMPREGADOS" type="System.Int32" />
+    <property name="AreaUtilizada" column="AREA_UTILIZADA" type="System.Double" />
+    <property name="AreaUtilizadaUnidadesAv" column="AREA_UTILIZADA_UNIDADES_AV" type="System.Double" />
+    <property name="EnviaAlvaraContador" column="ENVIA_ALVARA_CONTADOR" type="System.Char" />
+    <property name="StatusNfse" column="STATUS_NFSE" type="System.String" />
+    <property name="DataAlteracaoStatusNfse" column="DATA_ALTERACAO_STATUS_NFSE" type="System.DateTime" />
+    <property name="IdNaturezaJuridica" column="ID_PESSOA_NATUREZA_JURIDICA" type="System.Int32" />
+    <property name="EhMei" column="EH_MEI"  type="System.String" />
+    <property name="DataMei" column="DATA_MEI"  type="System.DateTime" />
+    <property name="DataFimMei" column="DATA_FIM_MEI"   type="System.DateTime"/>
+    <property name="EhSimplesNacional" column="EH_SIMPLES_NACIONAL" type="System.String" />
+    <property name="IdIfBancoFebraban" column="ID_IF_BANCO_FEBRABAN" type="System.Int32" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="IdIfTitulo" column="ID_IF_TITULO" type="System.Int32" />
+    <property name="IdPessoaAtividadeEconomica" column="id_pessoa_atividade_economica" not-null="false" />
+    <property name="IdPessoaSituacaoMotivo" column="ID_PESSOA_SITUACAO_MOTIVO" not-null="false" />
+    <property name="CpfCnpj" column="CPF_CNPJ" type="System.String" />
+    <property name="DataAbertura" column="DATA_ABERTURA" type="System.DateTime" />
+    <property name="DataEncerramento" column="DATA_ENCERRAMENTO" type="System.DateTime" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="NomeFantasia" column="NOME_FANTASIA" type="System.String" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+    <property name="IdPessoaContador" column="ID_PESSOA_CONTADOR" type="System.Int32" not-null="false" />
+    <property name="IdPessoaAtividadeTributacao" column="ID_PESSOA_ATIVIDADE_TRIBUTACAO" type="System.Int32" />
+    <property name="NumeroEmpregadores" column="NUMERO_EMPREGADORES" type="System.Int32" />
+    <property name="IdPessoaTipoAlvara" column="ID_PESSOA_TIPO_ALVARA" type="System.Int32" not-null="false" />
+    <property name="AtividadeAtualConvertida" column="ATIVIDADE_ATUAL_CONVERTIDA" type="System.Char" />
+    <property name="IdPessoaSituacaoAlvara" column="ID_PESSOA_SITUACAO_ALVARA" type="System.Int32" not-null="false" />
+    <property name="DataIniSn" column="DATA_INI_SN" type="System.DateTime" not-null="false" />
+    <property name="TipoAlvara" column="TIPO_ALVARA" type="System.Int32" not-null="false" />
+    <property name="DataHabilitacao" column="DATA_HABILITACAO" type="System.DateTime" not-null="false" />
+    <property name="RegimeEmpresa" column="REGIME_EMPRESA" type="System.String" />
+    <property name="DataCadastro" column="DATA_CADASTRO" type="System.DateTime" not-null="false" />
+    <property name="IdPessoaCaracteristica" column="ID_PESSOA_CARACTERISTICA" type="System.Int32" not-null="false" />
+    <property name="NroAlvaraVigSanitaria" column="NRO_ALVARA_VIG_SANITARIA" type="System.String" />
+    <property name="IdTituloAlvara" column="ID_TITULO_ALVARA" type="System.Int32" not-null="false" />
+    <property name="EhMe" column="EH_ME" type="System.Char" not-null="false" />
+    <property name="Porte" column="PORTE" type="System.String" />
+    
+    <!--
+     /* NÃO HABILITAR OS CAMPOS SEM TESTAR ANTES - POR FAVOR - POR FAVOR*/   
+    <property name="CmcDv" column="CMC_DV" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="InscricaoEstadual" column="INSCRICAO_ESTADUAL" type="System.String" />        
+    <property name="Observacoes" column="OBSERVACOES" type="System.String" />
+    <property name="Fax" column="FAX" type="System.String" />        
+    
+    
+    <property name="DescConsultaViabil" column="DESC_CONSULTA_VIABIL" type="System.String" />    
+    <property name="CmcContador" column="CMC_CONTADOR" type="System.String" />
+    
+    <property name="MatriculaOrgaoRegistro" column="MATRICULA_ORGAO_REGISTRO" type="System.String" />
+    <property name="SituacaoEstado" column="SITUACAO_ESTADO" type="System.String" />
+    <property name="DataInicioSuspensao" column="DATA_INICIO_SUSPENSAO" type="System.DateTime" />
+    <property name="DataFimSuspensao" column="DATA_FIM_SUSPENSAO" type="System.DateTime" />
+    <property name="NroLicenFaema" column="NRO_LICEN_FAEMA" type="System.String" />
+    <property name="NroLicenBombeiros" column="NRO_LICEN_BOMBEIROS" type="System.String" />
+    <property name="NroInspMunicipal" column="NRO_INSP_MUNICIPAL" type="System.String" />
+    <property name="StatusEmpresa" column="STATUS_EMPRESA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="AreaUtilizadaUnidadesAv" column="AREA_UTILIZADA_UNIDADES_AV" type="System.Double" />
+   
+    -->
+
+  </class>
+</hibernate-mapping>

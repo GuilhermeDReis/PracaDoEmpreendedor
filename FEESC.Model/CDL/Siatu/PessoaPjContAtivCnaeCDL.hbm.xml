@@ -1,0 +1,23 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="PessoaPjContAtivCnaeCDL" table="SIATUBLU.PESSOA_PJ_CONT_ATIV_CNAE" lazy="false">
+    <id name="Id" column="ID_PESSOA_PJ_CONT_ATIV_CNAE" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_PESSOA_PJ_CONT_ATIV_CNAE</param>
+      </generator>
+    </id>
+    <property name="Participacao" column="PARTICIPACAO" type="System.Int32" not-null="false" />
+    <many-to-one class="PessoaPjContribuinteCDL" name="PessoaPjContribuinte" column="ID_PESSOA_PJ_CONTRIBUINTE" />
+    <many-to-one class="AtividadeEconomicaCNAECDL" name="AtividadeEconomicaCnae" column="ID_ATIVIDADE_ECONOMICA_CNAE" />
+    <property name="Cmc" column="CMC" type="System.String" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+
+    <many-to-one class="AtividadeCnaeAuxiliarCDL" name="AtividadeCnaeAuxiliar" column="ID_ATIVIDADE_CNAE_AUXILIAR" />
+    <property name="Principal" column="PRINCIPAL" type="System.Char" />
+    <property name="TipoAtividade" column="TIPO_ATIVIDADE" type="System.Int32" />
+    <property name="DataInicioAtividade" column="DATA_INICIO_ATIVIDADE" type="System.DateTime" />
+    <property name="DataFimAtividade" column="DATA_FIM_ATIVIDADE" type="System.DateTime" />
+    <property name="ObservacaoAuditorFiscal" column="OBSERVACAO_AUDITOR_FISCAL" type="System.String" />
+    <property name="ObservacaoContribuinte" column="OBSERVACAO_CONTRIBUINTE" type="System.String" />
+    <property name="ExecutaAtividadeLocal" column="EXECUTA_ATIVIDADE_LOCAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroTypeNullable, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

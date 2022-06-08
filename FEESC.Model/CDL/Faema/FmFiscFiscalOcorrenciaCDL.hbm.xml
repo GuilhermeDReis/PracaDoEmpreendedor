@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmFiscFiscalOcorrenciaCDL" table="FEESC.Fm_Fisc_Fiscal_Ocorrencia" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_fISC_FISCAL_OCORRENCIA</param>
+      </generator>
+    </id>
+    <many-to-one class="FmFiscOcorrenciaCDL" name="FmFiscOcorrencia" column="ID_FM_FISC_OCORRENCIA" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework.CDL" name="SisUsuario" column="ID_SIS_USUARIO" />    
+  </class>
+</hibernate-mapping>

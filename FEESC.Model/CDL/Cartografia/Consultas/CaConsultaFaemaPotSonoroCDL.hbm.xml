@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Cartografia.Consultas" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="CaConsultaFaemaPotSonoroCDL" table="FEESC.CA_CONSULTA_FAEMA_POT_SONORO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_CA_CONSULTA_FAEMA_POT_SON</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Faema.FmGrupoPotencialSonoroCDL" name="GrupoPotencialSonoro" column="ID_GRUPO_POTENCIAL_SONORO" />
+    <many-to-one class="CaConsultaAtivFaemaCDL" name="ConsultaAtivFaema" column="ID_CONSULTA_ATIV_FAEMA" />    
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,23 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FiscalizacaoOcorrenciaCDL" table="VS_FISCALIZACAO_OCORRENCIA" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VSFIOC</param>
+      </generator>
+    </id>
+    <many-to-one class="VsFiscalizacaoCDL" name="Fiscalizacao" column="ID_FISCALIZACAO" fetch="select" />
+    <property name="DataCriacao" column="DATA_CRIACAO" type="System.DateTime" />
+    <property name="DataFiscalizacao" column="DATA_FISCALIZACAO" type="System.DateTime" />
+    <property name="Observacao" column="OBSERVACAO" type="System.String" />
+    <many-to-one class="FiscalCDL" name="Fiscal" column="ID_FISCAL" />
+    <bag name="Intimacoes" table="VS_AUTO_INTIMACAO" lazy="true" inverse="true">
+      <key column="ID_FISCALIZACAO_OCORRENCIA"/>
+      <one-to-many class="FEESC.Model.CDL.Visa.AutoIntimacaoCDL, FEESC.Model.CDL"/>      
+    </bag>
+
+    <bag name="Infracoes" table="VS_AUTO_INFRACAO" lazy="true" inverse="true">
+      <key column="ID_FISCALIZACAO_OCORRENCIA"/>
+      <one-to-many class="FEESC.Model.CDL.Visa.AutoInfracaoCDL, FEESC.Model.CDL"/>
+    </bag>
+  </class>
+</hibernate-mapping>

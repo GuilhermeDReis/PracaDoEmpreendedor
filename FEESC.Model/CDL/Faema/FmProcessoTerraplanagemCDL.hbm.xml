@@ -1,0 +1,17 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Faema" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="FmProcessoTerraplanagemCDL" table="FEESC.FM_PROCESSO_TERRAPLANAGEM" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_FM_PROCESSO_TERRAPLANAGEM</param>
+      </generator>
+    </id>
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" />
+    <property name="NumeroIncra" column="NUMERO_INCRA" type="System.String" />
+    <property name="LogradouroRural" column="LOGRADOURO_RURAL" type="System.String" />
+    <property name="ComplementoRural" column="COMPLEMENTO_RURAL" type="System.String" />
+    <property name="AreaLote" column="AREA_LOTE" type="System.Double" />
+    <property name="AreaSolicitada" column="AREA_SOLICITADA" type="System.Double" />
+    <property name="AreaAutorizada" column="AREA_AUTORIZADA" type="System.Double" />
+    <property name="DescricaoFinalidadeOutros" column="DESCRICAO_FINALIDADE_OUTROS" type="System.String" />
+  </class>
+</hibernate-mapping>

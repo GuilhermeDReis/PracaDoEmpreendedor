@@ -1,0 +1,10 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Erp" 
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ErpDepartamentoCDL" table="SW_VIEW_DEPARTAMENTO_ERP" lazy="false" mutable="false">
+    <id name="Id" column="CODIGO_DEPARTAMENTO" type="System.Int32">
+      <generator class="assigned"/>
+    </id>
+    <property name="Departamento" column="NOME_DEPARTAMENTO" type="System.String" />
+  </class>
+</hibernate-mapping>

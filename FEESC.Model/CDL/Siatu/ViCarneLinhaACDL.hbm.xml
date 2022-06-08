@@ -1,0 +1,59 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Siatu" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ViCarneLinhaACDL" table="siatublu.vi_carne_linha_a" lazy="false" mutable="false">
+    <id name="Id" column="ID_IMOVEL">
+      <generator class="assigned"/>
+    </id>
+        <property name="LINHA_A" column="LINHA_A" />
+        <property name="EXERCICIO" column="EXERCICIO" />
+        <property name="NOME_CONTRIBUINTE" column="NOME_CONTRIBUINTE" />
+        <property name="NUMERO_CADASTRO" column="NUMERO_CADASTRO" />
+        <property name="INSCRICAO_CADASTRAL" column="INSCRICAO_CADASTRAL" />
+        <property name="LOGRADOURO_IMOVEL" column="LOGRADOURO_IMOVEL" />
+        <property name="NUMERO_IMOVEL" column="NUMERO_IMOVEL" />
+        <property name="COMPLEMENTO_IMOVEL" column="COMPLEMENTO_IMOVEL" />
+        <property name="CAIXA_POSTAL_IMOVEL" column="CAIXA_POSTAL_IMOVEL" />
+        <property name="BAIRRO_IMOVEL" column="BAIRRO_IMOVEL" />
+        <property name="CEP_IMOVEL" column="CEP_IMOVEL" />
+        <property name="CIDADE_IMOVEL" column="CIDADE_IMOVEL" />
+        <property name="UF_IMOVEL" column="UF_IMOVEL" />
+        <property name="LOGRADOURO_ENTREGA" column="LOGRADOURO_ENTREGA" />
+        <property name="NUMERO_ENTREGA" column="NUMERO_ENTREGA" />
+        <property name="COMPLEMENTO_ENTREGA" column="COMPLEMENTO_ENTREGA" />
+        <property name="CAIXA_POSTAL_ENTREGA" column="CAIXA_POSTAL_ENTREGA" />
+        <property name="BAIRRO_ENTREGA" column="BAIRRO_ENTREGA" />
+        <property name="CEP_ENTREGA" column="CEP_ENTREGA" />
+        <property name="CIDADE_ENTREGA" column="CIDADE_ENTREGA" />
+        <property name="UF_ENTREGA" column="UF_ENTREGA" />
+        <property name="AREA_TERRENO" column="AREA_TERRENO" />
+        <property name="FRACAO_IDEAL" column="FRACAO_IDEAL" />
+        <property name="ZONA_FISCAL" column="ZONA_FISCAL" />
+        <property name="SETOR" column="SETOR" />
+        <property name="VALOR_VENAL_TERRENO" column="VALOR_VENAL_TERRENO" />
+        <property name="VALOR_VENAL_PREDIAL" column="VALOR_VENAL_PREDIAL" />
+        <property name="VALOR_VENAL_IMOVEL" column="VALOR_VENAL_IMOVEL" />
+        <property name="VALOR_IMPOSTO_TERRENO" column="VALOR_IMPOSTO_TERRENO" />
+        <property name="VALOR_IMPOSTO_PREDIAL" column="VALOR_IMPOSTO_PREDIAL" />
+        <property name="TAXA_ILUMINACAO" column="TAXA_ILUMINACAO" />
+        <property name="VALOR_IMPOSTO_TOTAL" column="VALOR_IMPOSTO_TOTAL" />
+        <property name="TESTADA_PRINCIPAL" column="TESTADA_PRINCIPAL" />
+        <property name="SITUACAO" column="SITUACAO" />
+        <property name="TOPOGRAFIA" column="TOPOGRAFIA" />
+        <property name="PEDOLOGIA" column="PEDOLOGIA" />
+        <property name="QUOTA_INUNDACAO" column="QUOTA_INUNDACAO" />
+        <property name="GEOMETRIA" column="GEOMETRIA" />
+        <property name="NOME_PROPRIETARIO" column="NOME_PROPRIETARIO" />
+        <property name="TOTAL_GERAL_IMPOSTO" column="TOTAL_GERAL_IMPOSTO" />
+        <property name="TOTAL_AREA_UNIDADES" column="TOTAL_AREA_UNIDADES" />
+        <property name="MENSAGEM" column="MENSAGEM" />
+        <property name="CPF_CNPJ_NOME_CONTRIBUINTE" column="CPF_CNPJ_NOME_CONTRIBUINTE" />
+        <property name="DESCONTO_BOM_PAGADOR" column="DESCONTO_BOM_PAGADOR" />
+        <property name="NOTIFICACAO_CODIGO_BARRAS" column="NOTIFICACAO_CODIGO_BARRAS" />
+        <property name="INSTRUCAO_GUIA" column="INSTRUCAO_GUIA" />
+        <property name="AGENCIA_CEDENTE" column="AGENCIA_CEDENTE" />
+        <property name="COD_BANCO_FICHA" column="COD_BANCO_FICHA" />
+        <property name="NOME_BANCO" column="NOME_BANCO" />
+        <property name="DESCONTO_NOTA_BLU" column="DESCONTO_NOTA_BLU" />
+        <property name="OBSERVACOES_PREDIAIS" column="OBSERVACOES_PREDIAIS" />
+
+  </class>
+</hibernate-mapping>

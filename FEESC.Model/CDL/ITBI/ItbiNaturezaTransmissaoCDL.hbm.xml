@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.ITBI" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ItbiNaturezaTransmissaoCDL" table="SIATUBLU.ITBI_NATUREZA_TRANSMISSAO" lazy="false">
+    <id name="Id" column="ID_ITBI_NATUREZA_TRANSMISSAO" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SIATUBLU.SQ_ITBI_NATUREZA_TRANSMISSAO</param>
+      </generator>
+    </id>
+    <property name="Codigo" column="CODIGO" type="System.Double" />
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+  </class>
+</hibernate-mapping>

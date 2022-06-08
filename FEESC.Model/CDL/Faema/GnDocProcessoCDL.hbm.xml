@@ -1,0 +1,24 @@
+<hibernate-mapping assembly="FEESC.Model" 
+                   namespace="FEESC.Model.CDL.Faema" 
+                   xmlns="urn:nhibernate-mapping-2.2">
+  <class name="GnDocProcessoCDL" table="FEESC.GN_DOC_PROCESSO" lazy="false" >
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_GN_DOC_PROCESSO</param>
+      </generator>
+    </id>
+    <many-to-one class="FmAnaliseProcessoCDL" name="FmAnalise" column="ID_FM_ANALISE_PROCESSO" lazy="false"/>
+    <many-to-one class="GnProcessoCDL" name="GnProcesso" column="ID_GN_PROCESSO" lazy="no-proxy"/>
+    <many-to-one class="FEESC.Model.CDL.Visa.DocumentoCDL, FEESC.Model.CDL" name="Documento" column="ID_DOCUMENTO" lazy="false"/>
+    <property name="Arquivo" column="ID_ARQUIVO" type="System.Int32" />
+    <property name="DataRecebimento" column="DATA_RECEBIMENTO" type="System.DateTime" />
+    <property name="Deferido" column="DEFERIDO"/>
+    <property name="SolicitadoNovaCopia" column="SOLICITADO_NOVA_COPIA" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="SolicitadoPortal" column="SOLICITADO_PORTAL" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <many-to-one class="FEESC.Model.CDL.Fluxo.SwFiscSetorCDL,FEESC.Model.CDL.Fluxo" name="Setor" column="ID_SETOR" lazy="false"/>
+    <many-to-one class="FEESC.Model.CDL.Integracao.GnSecretariaCDL" name="Secretaria" column="ID_SECRETARIA" lazy="false"/>
+	  <property name="Situacao" column="SITUACAO"/>
+    <property name="Observacao" column="OBSERVACAO"/>
+    <property name="DescricaoDocumento" column="DESCRICAO_DOCUMENTO"/>
+  </class>
+</hibernate-mapping>

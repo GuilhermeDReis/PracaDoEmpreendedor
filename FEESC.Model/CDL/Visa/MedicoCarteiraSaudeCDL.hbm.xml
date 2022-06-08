@@ -1,0 +1,15 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="MedicoCarteiraSaudeCDL" table="VS_MEDICO_CARTEIRA_SAUDE" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSMECS</param>
+      </generator>
+    </id>
+    <many-to-one class="FEESC.Model.CDL.Visa.ViPessoaPfPjSiatuCDL" name="PfSiatu" column="ID_PF_SIATU"/>
+    <property name="Crm" column="CRM" />
+    <property name="DataInclusao" column="DATA_INCLUSAO" />
+    <property name="Ativo" column="ATIVO" />
+    <property name="Fone" column="FONE" />
+    <property name="Celular" column="CELULAR" />   
+  </class>
+</hibernate-mapping>

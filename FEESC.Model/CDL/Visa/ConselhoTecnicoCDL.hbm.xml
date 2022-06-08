@@ -1,0 +1,11 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="ConselhoTecnicoCDL" table="VS_CONSELHO_TECNICO" lazy="false">
+    <id name="Id" column="ID">
+      <generator class="native">
+        <param name="sequence">SQ_VSCOTE</param>
+      </generator>
+    </id>
+    <property name="Nome" column="NOME" />
+    <property name="Sigla" column="SIGLA" />
+  </class>
+</hibernate-mapping>

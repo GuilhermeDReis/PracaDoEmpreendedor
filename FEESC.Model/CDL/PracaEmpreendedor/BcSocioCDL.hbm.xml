@@ -1,0 +1,31 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.PracaEmpreendedor" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="BcSocioCDL" table="FEESC.BC_SOCIO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_BC_SOCIO</param>
+      </generator>
+    </id>
+    <many-to-one class="BcBoletimInformacaoCDL" name="BoletimInformacao" column="ID_BOLETIM_INFORMACAO" />
+    <property name="Nome" column="NOME" type="System.String" />
+    <property name="Cpf" column="CPF" type="System.String" />
+    <property name="NomeMae" column="NOME_MAE" type="System.String" />
+    <property name="DataNascimento" column="DATA_NASCIMENTO" type="System.DateTime" />
+    <property name="Rg" column="RG" type="System.String" />
+    <property name="OrgaoExpedidor" column="ORGAO_EXPEDIDOR" type="System.String" />
+    <property name="Telefone" column="TELEFONE" type="System.String" />
+    <property name="IdLogradouro" column="ID_LOGRADOURO" type="System.Int32" not-null="false" />
+    <property name="IdBairro" column="ID_BAIRRO" type="System.Int32" not-null="false" />
+    <property name="IdMunicipio" column="ID_MUNICIPIO" type="System.Int32" not-null="false" />
+    <property name="IdEstado" column="ID_ESTADO" type="System.Int32" not-null="false" />
+    <property name="DescLogradouro" column="DESC_LOGRADOURO" type="System.String" />
+    <property name="Numero" column="NUMERO" type="System.String" />
+    <property name="DescBairro" column="DESC_BAIRRO" type="System.String" />
+    <property name="Complemento" column="COMPLEMENTO" type="System.String" />
+    <property name="Cep" column="CEP" type="System.String" not-null="false" />
+    <property name="Participacao" column="PARTICIPACAO" type="System.Double" />
+    <property name="SocioAdministrador" column="SOCIO_ADMINISTRADOR" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+    <property name="IdQualificacao" column="ID_QUALIFICACAO" type="System.Int32" not-null="false" />
+    <property name="Email" column="EMAIL" type="System.String" />
+    <property name="ApenasAdministrador" column="APENAS_ADMINISTRADOR" type="FEESC.Framework.DAL.NHibernateType.OneOrZeroType, FEESC.Framework.DAL" />
+  </class>
+</hibernate-mapping>

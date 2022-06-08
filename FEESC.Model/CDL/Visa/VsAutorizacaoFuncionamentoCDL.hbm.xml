@@ -1,0 +1,33 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsAutorizacaoFuncionamentoCDL" table="FEESC.VS_AUTORIZACAO_FUNCIONAMENTO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">SQ_VS_AUTORIZACAO_FUNCIONAMENT</param>
+      </generator>
+    </id>
+    <many-to-one class="ViPessoaPfPjSiatuCDL" name="Pessoa" column="ID_PESSOA" />
+    <many-to-one class="FEESC.Model.CDL.Siatu.ProcessoCDL, FEESC.Model" name="Processo" column="ID_PROCESSO" />
+    <property name="DataEmissao" column="DATA_EMISSAO" type="System.DateTime" />
+    <many-to-one class="FEESC.Framework.CDL.SisUsuarioCDL, FEESC.Framework" name="Usuario" column="ID_USUARIO" />
+    <property name="NrLicencaFunc" column="NR_LICENCA_FUNC" type="System.Int32" />
+    <property name="DataLicencaFunc" column="DATA_LICENCA_FUNC" type="System.DateTime" />
+    <property name="NrAutEspecial" column="NR_AUT_ESPECIAL" type="System.Int32" />
+    <property name="DataAutEspecial" column="DATA_AUT_ESPECIAL" type="System.DateTime" />
+    <property name="NrAutFunc" column="NR_AUT_FUNC" type="System.Int32" />
+    <property name="DataAutFunc" column="DATA_AUT_FUNC" type="System.DateTime" />
+    <property name="TipoEmpresa" column="TIPO_EMPRESA" type="System.String" />
+    <property name="ClasseProduto" column="CLASSE_PRODUTO" type="System.String" />
+    <!--<property name="TipoInspecao" column="TIPO_INSPECAO" type="System.String" />-->
+    <property name="NrRelatAno" column="NR_RELAT_ANO" type="System.String" />
+    <property name="Periodo" column="PERIODO" type="System.String" />
+    <property name="DataRelatorio" column="DATA_RELATORIO" type="System.DateTime" />
+    <property name="ClasseProdInsp" column="CLASSE_PROD_INSP" type="System.String" />
+    <property name="Objetivo" column="OBJETIVO" type="System.String" />
+    <property name="PessoasContactadas" column="PESSOAS_CONTACTADAS" type="System.String" />
+    <property name="RelatoSituacao" column="RELATO_SITUACAO" type="AnsiString" />
+    <property name="Providencia" column="PROVIDENCIA" type="System.String" />
+    <property name="Consideracoes" column="CONSIDERACOES" type="System.String" />
+    <property name="Conclusao" column="CONCLUSAO" type="System.String" />
+    <property name="TipoInspecao" column="TIPO_INSPECAO" type="PersistentEnumTipoInspecao" />
+  </class>
+</hibernate-mapping>
